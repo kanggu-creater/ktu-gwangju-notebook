@@ -578,6 +578,68 @@ svg{width:1em;height:1em;flex-shrink:0}
   .mgrid .dow{font-size:10px}
 }
 
+/* ───────── 개인 일정 — 오늘 · 월별 · 반복 ───────── */
+.seg.priv-tabs{display:flex;width:100%;margin:1px 0 10px;padding:3px}
+.seg.priv-tabs button{flex:1;padding:7px 4px;font-size:12.5px;letter-spacing:-.02em}
+.pcal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px;box-shadow:var(--shadow-sm)}
+.pcal .dow{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:2px 0 4px}
+.pcal .dow.sun{color:var(--red)}
+.pcal .dow.sat{color:var(--blue)}
+.pcell{min-height:62px;border:1px solid var(--line2);border-radius:7px;background:#fff;padding:3px;display:flex;flex-direction:column;gap:2px;cursor:pointer;overflow:hidden;transition:background .12s,border-color .12s}
+.pcell:hover{background:#fffdf8;border-color:#dcd3c2}
+.pcell.out{background:#fdfbf6;opacity:.6}
+.pcell.today{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:#f2fafc}
+.pcell .pnum{font-size:11px;font-weight:700;color:var(--ink2);line-height:1.2;display:flex;align-items:center;gap:3px}
+.pcell.sun .pnum .n{color:var(--red)}
+.pcell.sat .pnum .n{color:var(--blue)}
+.pcell.today .pnum .n{color:var(--teal-700)}
+.pcell .pnum .pn{margin-left:auto;font-size:9px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.pchip{display:block;font-size:9.5px;line-height:1.35;background:#eef2f8;color:#274565;border-radius:3px;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pchip.rec{background:#e9f6f2;color:#276850}
+.pchip.done{background:#f3f6f3;color:#96a29c;text-decoration:line-through;text-decoration-color:#b9c4bf}
+.pmore{font-size:9px;color:var(--muted);font-weight:700}
+@media (max-width:560px){
+  .pcal{padding:5px;gap:2px}
+  .pcal .dow{font-size:10px}
+  .pcell{min-height:44px;padding:2px;border-radius:6px;gap:1px}
+  .pcell .pnum{font-size:10px;margin-bottom:1px}
+  .pcell .pnum .pn{font-size:8px}
+  .pcell .pchip{font-size:0;height:4px;border-radius:2px;padding:0;margin:0 1px;flex:0 0 auto;background:#4d78a8}
+  .pcell .pchip.rec{background:#3a9276}
+  .pcell .pchip.done{background:#c3d0ca}
+  .pchip.done{text-decoration:none}
+  .pcell .pmore{display:none}
+}
+.priv-empty{padding:10px 2px 12px;font-size:12.5px;color:var(--muted);line-height:1.65}
+.priv-empty b{color:var(--ink2)}
+.rform{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:10px 11px;margin-bottom:10px}
+.seg.rseg{display:flex;width:100%;margin-bottom:2px}
+.seg.rseg button{flex:1;padding:7px 4px;font-size:12.5px}
+.rrule{display:flex;align-items:flex-start;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line2);list-style:none}
+.rrule:last-child{border-bottom:0}
+.rrule .rb{flex:0 0 auto;font-size:10px;font-weight:800;color:#276850;background:#e9f6f2;border-radius:5px;padding:2px 6px;margin-top:2px;white-space:nowrap}
+.rrule .rt{flex:1;min-width:0;font-size:13.5px;line-height:1.45;white-space:pre-line;word-break:break-word}
+.rrule .rmeta{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.rrule .row-actions{display:flex;gap:0;opacity:.75;flex-shrink:0}
+.rbadge{display:inline-block;font-size:9.5px;font-weight:800;color:#276850;background:#e9f6f2;border-radius:4px;padding:0 4px;vertical-align:.5px;letter-spacing:0}
+.check.sm{width:18px;height:18px;border-radius:5px;margin-top:2px}
+.check.sm svg{width:11px;height:11px}
+/* 주간 계획 · 월간 계획 체크박스 */
+.wrow{display:flex;align-items:flex-start;gap:3px;margin-bottom:3px}
+.wrow:last-child{margin-bottom:0}
+.wrow .witem{flex:1;min-width:0;margin-bottom:0}
+.wck{width:13px;height:13px;border-radius:3px;border:1.4px solid #cfd9d4;background:#fff;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;color:#fff;transition:background .15s,border-color .15s}
+.wck svg{width:8px;height:8px;opacity:0}
+.wck.on{background:var(--teal);border-color:var(--teal)}
+.wck.on svg{opacity:1}
+.witem.done{background:#f3f6f3;border-left-color:#b7c6bb;color:#8d9a92;text-decoration:line-through;text-decoration-color:#c7d2ca}
+.mitem.done{text-decoration:line-through;text-decoration-color:#b9c4bf;opacity:.6}
+.ml-item.done .ml-title,.ml-item.done .ml-memo{color:#9aa5a0;text-decoration:line-through;text-decoration-color:#d8cfbe}
+.ml-item .check.sm{margin-top:1px}
+@media (max-width:560px){
+  .mcell .mitem.done{opacity:.3}
+}
+
 /* ───────── 업무링크 ───────── */
 .link-grid{display:grid;gap:10px;grid-template-columns:1fr}
 .link-card{display:flex;flex-direction:column;gap:4px;position:relative}
@@ -1004,9 +1066,34 @@ function ensureDb(raw) {
     trash: ensureTrash(d.trash)
   };
 }
+function ensureRecurringList(raw) {
+  return arrayOf(raw).map(function (r) {
+    var text = txt(r.text).trim();
+    if (!text) return null;
+    var freq = txt(r.freq);
+    if (freq !== 'daily' && freq !== 'weekly' && freq !== 'monthly') freq = 'daily';
+    var wd = Number(r.weekday);
+    if (!(wd >= 0 && wd <= 6)) wd = new Date().getDay();
+    var md = Number(r.monthDay);
+    if (!(md >= 1 && md <= 31)) md = new Date().getDate();
+    var done = {};
+    if (r.doneDates && typeof r.doneDates === 'object') {
+      Object.keys(r.doneDates).forEach(function (k) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(k) && r.doneDates[k]) done[k] = true;
+      });
+    }
+    var start = txt(r.start);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) start = todayYmd();
+    return {
+      id: txt(r.id) || uid('r'), text: text, time: taskTime(r), freq: freq,
+      weekday: wd, monthDay: md, start: start, doneDates: done,
+      createdAt: txt(r.createdAt) || nowISO(), updatedAt: txt(r.updatedAt)
+    };
+  }).filter(Boolean);
+}
 function ensurePersonal(raw) {
   var d = (raw && typeof raw === 'object') ? raw : {};
-  return { tasks: arrayOf(d.tasks) };
+  return { tasks: arrayOf(d.tasks), recurring: ensureRecurringList(d.recurring) };
 }
 
 var db = ensureDb(store.get(DB_KEY, null));
@@ -1028,6 +1115,10 @@ var state = {
   linkFilter: '전체',
   docFilter: '전체',
   mineRole: '전체',
+  privTab: 'today',
+  pMonth: todayYmd().slice(0, 7),
+  pDayCtx: null,
+  recurCtx: null,
   roleCtx: null,
   counselType: '전체',
   counselTimer: null,
@@ -1483,6 +1574,47 @@ function personalOn(date) {
       return byCreated(a, b);
     });
 }
+/* 반복 규칙이 그 날짜에 해당하는지 — 매달은 그 달에 없는 날짜(31일 등)를 말일로 옮긴다. */
+function recurringOnDate(rec, date) {
+  if (!rec || !date) return false;
+  if (rec.start && date < rec.start) return false;
+  var d = parseYmd(date);
+  if (rec.freq === 'daily') return true;
+  if (rec.freq === 'weekly') return d.getDay() === rec.weekday;
+  if (rec.freq === 'monthly') return d.getDate() === Math.min(rec.monthDay, daysInMonth(date.slice(0, 7)));
+  return false;
+}
+/* 한 날짜의 개인 일정 = 단건 + 반복 규칙 해당분. done 은 반복의 경우 그날의 체크만 반영한다. */
+function personalEntriesOn(date) {
+  var out = [];
+  personal.tasks.forEach(function (t) {
+    if (!t || t.date !== date) return;
+    out.push({ kind: 'task', id: t.id, text: txt(t.text), time: taskTime(t), done: !!t.done, date: date, rec: t });
+  });
+  (personal.recurring || []).forEach(function (r) {
+    if (!recurringOnDate(r, date)) return;
+    out.push({ kind: 'rec', id: r.id, text: txt(r.text), time: taskTime(r), done: !!(r.doneDates && r.doneDates[date]), date: date, rec: r });
+  });
+  return out.sort(function (a, b) {
+    var ta = a.time || '99:99', tb = b.time || '99:99';
+    if (ta !== tb) return ta < tb ? -1 : 1;
+    if (!!a.done !== !!b.done) return a.done ? 1 : -1;
+    return byCreated(a.rec, b.rec);
+  });
+}
+function recurringCountInMonth(ym) {
+  var total = 0, done = 0, n = daysInMonth(ym);
+  for (var i = 1; i <= n; i++) {
+    personalEntriesOn(ym + '-' + pad2(i)).forEach(function (e) { total++; if (e.done) done++; });
+  }
+  return { total: total, done: done };
+}
+function freqLabel(r) {
+  if (!r) return '';
+  if (r.freq === 'weekly') return '매주 ' + DOW[r.weekday] + '요일';
+  if (r.freq === 'monthly') return '매달 ' + r.monthDay + '일';
+  return '매일';
+}
 /* 내 일정 — 공식 일정 한 줄 */
 function officialRowHTML(t) {
   var tm = taskTime(t);
@@ -1503,6 +1635,17 @@ function personalItemHTML(t) {
     '<span class="row-actions">' +
     '<button type="button" class="icon-btn" data-act="pedit" data-id="' + esc(t.id) + '" aria-label="수정">' + ICON.edit + '</button>' +
     '<button type="button" class="icon-btn danger" data-act="pdel" data-id="' + esc(t.id) + '" aria-label="삭제">' + ICON.trash + '</button>' +
+    '</span></li>';
+}
+/* 반복 개인 일정 — 한 날짜의 한 줄. 체크는 그날만 적용된다. */
+function recurringItemHTML(e) {
+  var tm = e.time;
+  return '<li class="task-item' + (e.done ? ' done' : '') + '">' +
+    '<button type="button" class="check' + (e.done ? ' on' : '') + '" data-act="rtoggle" data-id="' + esc(e.id) + '" data-date="' + esc(e.date) + '" aria-label="완료 표시" aria-pressed="' + (e.done ? 'true' : 'false') + '">' + ICON.check + '</button>' +
+    '<div class="p-body"><span class="ttext">' + (tm ? '<span class="ptime">' + esc(tm) + '</span>' : '') + esc(e.text) + ' <span class="rbadge">' + esc(freqLabel(e.rec)) + '</span></span></div>' +
+    '<span class="row-actions">' +
+    '<button type="button" class="icon-btn" data-act="redit" data-id="' + esc(e.id) + '" aria-label="반복 일정 수정">' + ICON.edit + '</button>' +
+    '<button type="button" class="icon-btn danger" data-act="rdel" data-id="' + esc(e.id) + '" aria-label="반복 일정 삭제">' + ICON.trash + '</button>' +
     '</span></li>';
 }
 function viewToday() {
@@ -1560,6 +1703,249 @@ function viewToday() {
   return h;
 }
 /* ── 내 일정: 공식 일정(왼쪽)과 개인 TO DO(오른쪽) ── */
+/* ────────────────────────── 내 일정 · 개인 TO DO 패널 ────────────────────────── */
+function personalPanelHTML(day) {
+  var tab = state.privTab || 'today';
+  var entries = personalEntriesOn(day);
+  var entryDone = entries.filter(function (e) { return e.done; }).length;
+  var ym = state.pMonth || day.slice(0, 7);
+  var mc = recurringCountInMonth(ym);
+  var ruleN = (personal.recurring || []).length;
+  var countTxt = tab === 'month'
+    ? (mc.total ? mc.done + '/' + mc.total : '0')
+    : tab === 'recur' ? String(ruleN)
+      : (entries.length ? entryDone + '/' + entries.length : '0');
+
+  function tabBtn(mode, label) {
+    return '<button type="button" data-act="priv-tab" data-mode="' + mode + '" class="' + (tab === mode ? 'active' : '') + '" role="tab" aria-selected="' + (tab === mode ? 'true' : 'false') + '">' + label + '</button>';
+  }
+
+  var h = '<section class="card mine-private" aria-labelledby="minePrivTitle">' +
+    '<div class="mine-head"><h3 id="minePrivTitle">개인 일정 · TO DO</h3><span class="badge navy">나만 보기</span>' +
+    '<span class="count">' + countTxt + '</span></div>' +
+    '<div class="seg priv-tabs" role="tablist" aria-label="개인 일정 보기">' +
+    tabBtn('today', '오늘') + tabBtn('month', '월별') + tabBtn('recur', '반복') +
+    '</div>';
+
+  if (tab === 'month') h += personalMonthHTML(ym);
+  else if (tab === 'recur') h += recurringTabHTML();
+  else h += personalTodayBody(day);
+
+  h += '</section>';
+  return h;
+}
+function personalTodayBody(day) {
+  var entries = personalEntriesOn(day);
+  var h = '<p class="mine-sub">' + esc(fmtKoShort(day)) + ' 개인 일정입니다. 이 목록은 이 기기 브라우저에만 저장되고 <b>공유 저장소·Apps Script로 보내지 않습니다.</b></p>';
+  if (!entries.length) {
+    h += '<div class="priv-empty">이 날짜에 적어 둔 개인 일정이 없습니다. 아래에 적거나 <b>반복</b> 탭에서 매일·매주·매달 일정을 등록해 보세요.</div>';
+  } else {
+    h += '<ul class="tasklist">' + entries.map(function (e) {
+      return e.kind === 'rec' ? recurringItemHTML(e) : personalItemHTML(e.rec);
+    }).join('') + '</ul>';
+  }
+  h += '<div class="addrow"><input class="add-input" data-add="personal" placeholder="나만 볼 할 일 추가" enterkeyhint="done" aria-label="개인 할 일">' +
+    '<button type="button" class="icon-btn" data-act="add-personal" aria-label="추가">' + ICON.plus + '</button></div>' +
+    '<div class="mine-foot"><button type="button" class="linkish" data-act="pnew">시간·날짜 지정해 추가</button></div>';
+  return h;
+}
+function personalMonthHTML(ym) {
+  var first = parseYmd(monthStart(ym));
+  var y = first.getFullYear(), mo = first.getMonth();
+  var startDow = new Date(y, mo, 1).getDay();
+  var total = daysInMonth(ym);
+  var h = '<div class="month-head">' +
+    '<button type="button" class="icon-btn" data-act="pmonth-prev" aria-label="이전 달">' + ICON.chevL + '</button>' +
+    '<div class="month-title">' + y + '. ' + (mo + 1) + '</div>' +
+    '<button type="button" class="icon-btn" data-act="pmonth-next" aria-label="다음 달">' + ICON.chevR + '</button>' +
+    '<button type="button" class="btn btn-sm" data-act="pmonth-this" style="margin-left:auto">이번 달</button></div>';
+
+  h += '<div class="pcal">';
+  for (var w = 0; w < 7; w++) h += '<div class="dow' + (w === 0 ? ' sun' : w === 6 ? ' sat' : '') + '">' + DOW[w] + '</div>';
+  var cells = Math.ceil((startDow + total) / 7) * 7;
+  for (var i = 0; i < cells; i++) {
+    var dnum = i - startDow + 1;
+    var dObj = new Date(y, mo, dnum);
+    var ds = ymd(dObj);
+    var out = dnum < 1 || dnum > total;
+    var items = personalEntriesOn(ds);
+    var dw = dObj.getDay();
+    h += '<div class="pcell' + (out ? ' out' : '') + (dw === 0 ? ' sun' : dw === 6 ? ' sat' : '') + (ds === todayYmd() ? ' today' : '') + '"' +
+      ' data-act="pcell" data-date="' + ds + '" role="button" tabindex="0" aria-label="' + esc(fmtKo(ds) + ' 개인 일정 ' + items.length + '건') + '">' +
+      '<div class="pnum"><span class="n">' + dObj.getDate() + '</span>' + (items.length ? '<span class="pn">' + items.length + '</span>' : '') + '</div>';
+    items.slice(0, 2).forEach(function (e) {
+      h += '<span class="pchip' + (e.kind === 'rec' ? ' rec' : '') + (e.done ? ' done' : '') + '">' + esc(e.text) + '</span>';
+    });
+    if (items.length > 2) h += '<span class="pmore">+' + (items.length - 2) + '</span>';
+    h += '</div>';
+  }
+  h += '</div>';
+  h += '<p class="hint" style="margin-top:8px;display:flex;gap:5px;align-items:flex-start">' + ICON.info +
+    '<span>날짜를 누르면 그날 개인 일정을 확인하고 추가할 수 있습니다. 반복 일정도 날짜에 맞춰 자동으로 표시되고, 체크는 그날만 적용됩니다.</span></p>';
+  return h;
+}
+function personalDayListHTML(date) {
+  var items = personalEntriesOn(date);
+  if (!items.length) return '<p class="tiny muted" style="padding:6px 0 10px">이 날짜에 개인 일정이 없습니다.</p>';
+  return '<ul class="tasklist">' + items.map(function (e) {
+    return e.kind === 'rec' ? recurringItemHTML(e) : personalItemHTML(e.rec);
+  }).join('') + '</ul>';
+}
+function openPersonalDay(date) {
+  state.pDayCtx = { date: date };
+  openModal({
+    title: fmtKoShort(date) + ' 개인 일정',
+    subtitle: '<span class="tiny muted">나만 보기 — 이 기기에만 저장되고 공유 저장소로 전송되지 않습니다.</span>',
+    body: '<div id="pdayList">' + personalDayListHTML(date) + '</div>' +
+      '<form id="pdayForm" autocomplete="off">' +
+      '<div class="field"><label for="pdayText">할 일 추가</label>' +
+      '<input id="pdayText" class="input" maxlength="120" placeholder="예) 병원 예약"></div>' +
+      '<div class="row" style="justify-content:flex-end"><button type="submit" class="btn btn-primary btn-sm">' + ICON.plus + ' 추가</button></div>' +
+      '</form>',
+    footer: '<button type="button" class="btn btn-ghost" data-act="modal-close">닫기</button>',
+    onMount: function (m) {
+      on(qs('#pdayForm', m), 'submit', function (ev) {
+        ev.preventDefault();
+        var inp = qs('#pdayText', m);
+        if (!inp || !txt(inp.value).trim()) { toast('내용을 입력해 주세요.', 'error'); return; }
+        personal.tasks.push({ id: uid('p'), date: date, time: '', text: txt(inp.value).trim(), done: false, createdAt: nowISO() });
+        savePersonal();
+        inp.value = '';
+        var list = qs('#pdayList', m);
+        if (list) list.innerHTML = personalDayListHTML(date);
+        render();
+        try { inp.focus(); } catch (e) { /* noop */ }
+      });
+    }
+  });
+}
+function refreshPersonalDayModal() {
+  var root = byId('modalRoot');
+  if (!root || !state.pDayCtx) return;
+  var list = qs('#pdayList', root);
+  if (list) list.innerHTML = personalDayListHTML(state.pDayCtx.date);
+}
+function recurringTabHTML() {
+  var day = parseYmd(todayYmd());
+  var h = '<div class="rform"><form id="recurForm" autocomplete="off">';
+  h += '<div class="field"><label>반복 주기</label>' +
+    '<div class="seg rseg" role="group" aria-label="반복 주기">' +
+    '<button type="button" data-act="rfreq" data-freq="daily" class="active" aria-pressed="true">매일</button>' +
+    '<button type="button" data-act="rfreq" data-freq="weekly" aria-pressed="false">매주</button>' +
+    '<button type="button" data-act="rfreq" data-freq="monthly" aria-pressed="false">매달</button>' +
+    '</div><input type="hidden" id="rFreq" value="daily"></div>';
+  h += '<div class="field" id="rWeekWrap" hidden><label for="rWeekday">요일</label><select id="rWeekday" class="select">' +
+    DOW.map(function (d, i) { return '<option value="' + i + '"' + (i === day.getDay() ? ' selected' : '') + '>' + d + '요일</option>'; }).join('') +
+    '</select></div>';
+  h += '<div class="field" id="rMonthWrap" hidden><label for="rMonthDay">매달 며칠</label>' +
+    '<input type="number" id="rMonthDay" class="input" min="1" max="31" step="1" value="' + day.getDate() + '">' +
+    '<p class="hint" style="margin-top:3px">그 달에 없는 날짜(예: 31일)는 그 달 마지막 날에 표시됩니다.</p></div>';
+  h += '<div class="field"><label for="rTime">시간 <span class="tiny muted">(선택)</span></label>' +
+    '<div class="row wrap" style="gap:10px">' +
+    '<input type="time" id="rTime" class="input" style="max-width:152px;opacity:.45" aria-label="시간" disabled>' +
+    '<label class="check-row" style="margin:0"><input type="checkbox" id="rNoTime" checked> 시간 미정</label></div></div>';
+  h += '<div class="field"><label for="rText">할 일<span class="req">*</span></label>' +
+    '<input id="rText" class="input" maxlength="120" placeholder="예) 아침 스트레칭, 주간 보고서 정리" enterkeyhint="done"></div>';
+  h += '<div class="row" style="justify-content:flex-end"><button type="submit" class="btn btn-primary btn-sm">' + ICON.plus + ' 반복 일정 추가</button></div>';
+  h += '</form></div>';
+
+  var rules = (personal.recurring || []).slice().sort(byCreated);
+  h += '<div class="mine-head" style="margin:2px 0 2px"><h4 style="font-size:13px;font-weight:750">등록된 반복 일정 <span class="count">' + rules.length + '</span></h4></div>';
+  if (!rules.length) {
+    h += '<div class="priv-empty">등록된 반복 일정이 없습니다. 위에서 매일·매주·매달을 골라 추가하면 <b>오늘</b>과 <b>월별</b> 달력에 자동으로 나타납니다.</div>';
+  } else {
+    h += '<ul class="tasklist">' + rules.map(function (r) {
+      var tm = taskTime(r);
+      return '<li class="rrule"><span class="rb">' + esc(freqLabel(r)) + '</span>' +
+        '<span class="rt">' + (tm ? '<span class="ptime">' + esc(tm) + '</span>' : '') + esc(r.text) +
+        '<span class="rmeta">' + esc(fmtKoShort(r.start) + '부터 · 체크는 날짜별 저장') + '</span></span>' +
+        '<span class="row-actions">' +
+        '<button type="button" class="icon-btn" data-act="redit" data-id="' + esc(r.id) + '" aria-label="반복 일정 수정">' + ICON.edit + '</button>' +
+        '<button type="button" class="icon-btn danger" data-act="rdel" data-id="' + esc(r.id) + '" aria-label="반복 일정 삭제">' + ICON.trash + '</button>' +
+        '</span></li>';
+    }).join('') + '</ul>';
+  }
+  return h;
+}
+function submitRecurForm(form) {
+  var freqEl = qs('#rFreq', form);
+  var textEl = qs('#rText', form);
+  var freq = freqEl ? freqEl.value : 'daily';
+  if (freq !== 'weekly' && freq !== 'monthly') freq = 'daily';
+  var text = txt(textEl ? textEl.value : '').trim();
+  if (!text) { toast('반복할 일 내용을 입력해 주세요.', 'error'); if (textEl) textEl.focus(); return; }
+  var noT = qs('#rNoTime', form), tm = qs('#rTime', form);
+  var wantTime = !(noT && noT.checked);
+  var time = wantTime ? taskTime({ time: tm ? tm.value : '' }) : '';
+  var wdEl = qs('#rWeekday', form), mdEl = qs('#rMonthDay', form);
+  var rec = {
+    id: uid('r'), text: text, time: time, freq: freq,
+    weekday: clamp(Number(wdEl ? wdEl.value : 0) || 0, 0, 6),
+    monthDay: clamp(Number(mdEl ? mdEl.value : 1) || 1, 1, 31),
+    start: todayYmd(), doneDates: {}, createdAt: nowISO(), updatedAt: nowISO()
+  };
+  personal.recurring.push(rec);
+  savePersonal();
+  render('#rText');
+  toast(freqLabel(rec) + ' 반복 일정을 등록했습니다.', 'ok');
+}
+function openRecurringModal(id) {
+  var rec = (personal.recurring || []).filter(function (x) { return x.id === id; })[0];
+  if (!rec) return;
+  var t0 = taskTime(rec);
+  state.recurCtx = { id: id };
+  openModal({
+    title: '반복 일정 수정',
+    subtitle: '<span class="tiny muted">이 항목은 이 기기에만 저장되고 공유 저장소로 전송되지 않습니다.</span>',
+    body: '<form id="recurEditForm" autocomplete="off">' +
+      '<div class="field"><label for="eFreq">반복 주기</label><select id="eFreq" class="select">' +
+      '<option value="daily"' + (rec.freq === 'daily' ? ' selected' : '') + '>매일</option>' +
+      '<option value="weekly"' + (rec.freq === 'weekly' ? ' selected' : '') + '>매주</option>' +
+      '<option value="monthly"' + (rec.freq === 'monthly' ? ' selected' : '') + '>매달</option></select></div>' +
+      '<div class="field"><label for="eWeekday">요일 (매주일 때)</label><select id="eWeekday" class="select">' +
+      DOW.map(function (d, i) { return '<option value="' + i + '"' + (i === rec.weekday ? ' selected' : '') + '>' + d + '요일</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="field"><label for="eMonthDay">매달 며칠 (매달일 때)</label>' +
+      '<input type="number" id="eMonthDay" class="input" min="1" max="31" step="1" value="' + rec.monthDay + '">' +
+      '<p class="hint" style="margin-top:3px">그 달에 없는 날짜는 그 달 마지막 날에 표시됩니다.</p></div>' +
+      '<div class="field"><label for="eTime">시간 <span class="tiny muted">(선택)</span></label>' +
+      '<div class="row wrap" style="gap:10px"><input type="time" id="eTime" class="input" style="max-width:152px" value="' + esc(t0) + '" aria-label="시간">' +
+      '<label class="check-row" style="margin:0"><input type="checkbox" id="eNoTime"' + (t0 ? '' : ' checked') + '> 시간 미정</label></div></div>' +
+      '<div class="field"><label for="eText">할 일<span class="req">*</span></label>' +
+      '<textarea id="eText" class="textarea" rows="3">' + esc(rec.text) + '</textarea></div>' +
+      '<div class="row" style="justify-content:flex-end;gap:6px">' +
+      '<button type="button" class="btn" data-act="modal-close">취소</button>' +
+      '<button type="submit" class="btn btn-primary">저장</button></div></form>',
+    footer: '<button type="button" class="btn btn-danger btn-sm" style="flex:0 0 auto" data-act="rdel" data-id="' + esc(rec.id) + '">' + ICON.trash + ' 삭제</button>',
+    onMount: function (m) {
+      var noT = qs('#eNoTime', m), tm = qs('#eTime', m);
+      function syncTimeState() {
+        if (!tm) return;
+        tm.disabled = !!(noT && noT.checked);
+        tm.style.opacity = (noT && noT.checked) ? '.45' : '1';
+      }
+      on(noT, 'change', syncTimeState);
+      syncTimeState();
+      on(qs('#recurEditForm', m), 'submit', function (ev) {
+        ev.preventDefault();
+        var text = txt(qs('#eText', m).value).trim();
+        if (!text) { toast('내용을 입력해 주세요.', 'error'); return; }
+        var freq = qs('#eFreq', m).value;
+        var wantTime = !(noT && noT.checked);
+        rec.text = text;
+        rec.freq = (freq === 'weekly' || freq === 'monthly') ? freq : 'daily';
+        rec.weekday = clamp(Number(qs('#eWeekday', m).value) || 0, 0, 6);
+        rec.monthDay = clamp(Number(qs('#eMonthDay', m).value) || 1, 1, 31);
+        rec.time = wantTime ? taskTime({ time: tm ? tm.value : '' }) : '';
+        rec.updatedAt = nowISO();
+        savePersonal();
+        closeModal();
+        render();
+        toast('반복 일정을 수정했습니다.', 'ok');
+      });
+    }
+  });
+}
 function viewMine() {
   var day = state.today;
   var isToday = day === todayYmd();
@@ -1578,12 +1964,12 @@ function viewMine() {
   all.forEach(function (t) { if (used.indexOf(t.role) < 0) used.push(t.role); });
   if (state.mineRole !== '전체' && used.indexOf(state.mineRole) < 0) state.mineRole = '전체';
   var shown = state.mineRole === '전체' ? all : all.filter(function (t) { return t.role === state.mineRole; });
-  var pt = personalOn(day);
-  var pDone = pt.length - openTaskCount(pt);
+  var pEntries = personalEntriesOn(day);
+  var pDone = pEntries.length - openTaskCount(pEntries);
 
   var h = '';
   h += '<div class="view-head"><div><div class="view-title">내 일정</div>' +
-    '<p class="view-sub today-sub">' + fmtKo(day) + ' · 공식 일정 ' + all.length + '건 · 내 할 일 ' + pt.length + '건</p></div>' +
+    '<p class="view-sub today-sub">' + fmtKo(day) + ' · 공식 일정 ' + all.length + '건 · 내 할 일 ' + pEntries.length + '건</p></div>' +
     '<div class="row" style="gap:5px">' +
     '<button type="button" class="btn btn-sm btn-soft" data-act="pnew">' + ICON.plus + ' 개인 일정 추가</button>' +
     '</div></div>';
@@ -1620,19 +2006,8 @@ function viewMine() {
   }
   h += '</section>';
 
-  /* 오른쪽 — 개인 일정 · TO DO */
-  h += '<section class="card mine-private" aria-labelledby="minePrivTitle">' +
-    '<div class="mine-head"><h3 id="minePrivTitle">개인 일정 · TO DO</h3><span class="badge navy">나만 보기</span>' +
-    '<span class="count">' + (pt.length ? pDone + '/' + pt.length : '0') + '</span></div>' +
-    '<p class="mine-sub">공식 일정이 아닌 내 할 일을 자유롭게 적습니다. 이 목록은 이 기기 브라우저에만 저장되고 <b>공유 저장소·Apps Script로 보내지 않습니다.</b></p>' +
-    '<ul class="tasklist">' +
-    (pt.length ? pt.map(personalItemHTML).join('')
-      : '<li class="tiny muted" style="padding:3px 2px 6px">개인적으로 챙길 일을 적어 두세요. (예: 병원 예약, 개인 서류 제출)</li>') +
-    '</ul>' +
-    '<div class="addrow"><input class="add-input" data-add="personal" placeholder="나만 볼 할 일 추가" enterkeyhint="done" aria-label="개인 할 일">' +
-    '<button type="button" class="icon-btn" data-act="add-personal" aria-label="추가">' + ICON.plus + '</button></div>' +
-    '<div class="mine-foot"><button type="button" class="linkish" data-act="pnew">시간·날짜 지정해 추가</button></div>' +
-    '</section>';
+  /* 오른쪽 — 개인 일정 · TO DO (오늘 / 월별 / 반복) */
+  h += personalPanelHTML(day);
 
   h += '</div>';
   return h;
@@ -1651,7 +2026,8 @@ function weekEntries(date, role) {
 function weekCellHTML(date, role) {
   var items = weekEntries(date, role);
   var inner = items.slice(0, 2).map(function (e) {
-    return '<div class="witem" style="--rc:' + ROLE_COLOR[role] + '">' + esc(e.text) + '</div>';
+    return '<div class="wrow"><span class="wck' + (e.done ? ' on' : '') + '" data-act="wtoggle" data-id="' + esc(e.id) + '" role="checkbox" aria-checked="' + (e.done ? 'true' : 'false') + '" aria-label="완료 표시">' + ICON.check + '</span>' +
+      '<span class="witem' + (e.done ? ' done' : '') + '" style="--rc:' + ROLE_COLOR[role] + '">' + esc(e.text) + '</span></div>';
   }).join('');
   if (items.length > 2) inner += '<div class="wmore">+' + (items.length - 2) + '건 더</div>';
   return '<td class="wcell' + (date === todayYmd() ? ' today' : '') + '" data-act="cell" data-date="' + date + '" data-role="' + esc(role) + '" tabindex="0" role="button" aria-label="' + esc(fmtKoShort(date) + ' ' + role + ' 내용 입력') + '">' +
@@ -1661,7 +2037,9 @@ function weekItemRows(date, role) {
   var items = weekEntries(date, role);
   if (!items.length) return '<p class="tiny muted" style="padding:2px 2px 6px">입력된 내용이 없습니다.</p>';
   return '<ul class="tasklist">' + items.map(function (e) {
-    return '<li class="task-item"><span class="ttext">' + esc(e.text) + '</span><span class="row-actions">' +
+    return '<li class="task-item' + (e.done ? ' done' : '') + '">' +
+      '<button type="button" class="check sm' + (e.done ? ' on' : '') + '" data-act="wtoggle" data-id="' + esc(e.id) + '" role="checkbox" aria-checked="' + (e.done ? 'true' : 'false') + '" aria-label="완료 표시">' + ICON.check + '</button>' +
+      '<span class="ttext">' + esc(e.text) + '</span><span class="row-actions">' +
       '<button type="button" class="icon-btn" data-act="wedit" data-id="' + esc(e.id) + '" aria-label="수정">' + ICON.edit + '</button>' +
       '<button type="button" class="icon-btn danger" data-act="wdel" data-id="' + esc(e.id) + '" aria-label="삭제">' + ICON.trash + '</button></span></li>';
   }).join('') + '</ul>';
@@ -2032,7 +2410,7 @@ function viewMonth() {
       '<div class="dnum"><span class="n">' + (out ? dateObj.getDate() : dnum) + '</span>' +
       (ds === todayYmd() ? '<span class="wk">오늘</span>' : (items.length ? '<span class="wk">' + items.length + '</span>' : '')) + '</div>';
     items.slice(0, 2).forEach(function (it, idx) {
-      h += '<div class="mitem' + (idx % 2 ? ' n2' : '') + '">' + esc(it.title) + '</div>';
+      h += '<div class="mitem' + (idx % 2 ? ' n2' : '') + (it.done ? ' done' : '') + '">' + esc(it.title) + '</div>';
     });
     if (items.length > 2) h += '<div class="mitem n3">+' + (items.length - 2) + '건</div>';
     h += '<div class="madd">' + (out ? '' : '+') + '</div></div>';
@@ -2048,7 +2426,9 @@ function viewMonth() {
     h += '<div class="card" style="padding:4px 12px">';
     list.forEach(function (m) {
       var d = parseYmd(m.date);
-      h += '<div class="ml-item"><div class="ml-date">' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + DOW[d.getDay()] + '</div>' +
+      h += '<div class="ml-item' + (m.done ? ' done' : '') + '">' +
+        '<button type="button" class="check sm' + (m.done ? ' on' : '') + '" data-act="mtoggle" data-id="' + esc(m.id) + '" role="checkbox" aria-checked="' + (m.done ? 'true' : 'false') + '" aria-label="' + esc(txt(m.title) + ' 완료 표시') + '">' + ICON.check + '</button>' +
+        '<div class="ml-date">' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + DOW[d.getDay()] + '</div>' +
         '<div class="ml-body"><div class="ml-title">' + esc(m.title) + '</div>' +
         (m.memo ? '<div class="ml-memo">' + esc(m.memo) + '</div>' : '') + '</div>' +
         '<span class="row-actions"><button type="button" class="icon-btn" data-act="medit" data-id="' + esc(m.id) + '" aria-label="수정">' + ICON.edit + '</button>' +
@@ -2063,7 +2443,8 @@ function monthCellListHTML(date) {
   var items = monthItems(date);
   if (!items.length) return '<p class="tiny muted" style="padding:6px 0 10px">이 날짜에 등록된 일정이 없습니다.</p>';
   return '<ul class="item-list">' + items.map(function (m) {
-    return '<li><span class="it"><b>' + esc(m.title) + '</b>' + (m.memo ? '<span class="meta" style="font-size:12px;color:var(--muted);white-space:pre-line">' + esc(m.memo) + '</span>' : '') + '</span>' +
+    return '<li class="' + (m.done ? 'done' : '') + '" style="align-items:flex-start"><button type="button" class="check sm' + (m.done ? ' on' : '') + '" data-act="mtoggle" data-id="' + esc(m.id) + '" role="checkbox" aria-checked="' + (m.done ? 'true' : 'false') + '" aria-label="완료 표시">' + ICON.check + '</button>' +
+      '<span class="it"' + (m.done ? ' style="color:#9aa5a0;text-decoration:line-through;text-decoration-color:#d8cfbe"' : '') + '><b>' + esc(m.title) + '</b>' + (m.memo ? '<span class="meta" style="font-size:12px;color:var(--muted);white-space:pre-line">' + esc(m.memo) + '</span>' : '') + '</span>' +
       '<span class="ra"><button type="button" class="icon-btn" data-act="medit" data-id="' + esc(m.id) + '" aria-label="수정">' + ICON.edit + '</button>' +
       '<button type="button" class="icon-btn danger" data-act="mdel" data-id="' + esc(m.id) + '" aria-label="삭제">' + ICON.trash + '</button></span></li>';
   }).join('') + '</ul>';
@@ -2087,7 +2468,7 @@ function openMonthCell(date) {
         ev.preventDefault();
         var t = qs('#mTitle', m), memo = qs('#mMemo', m);
         if (!txt(t.value).trim()) { toast('일정 제목을 입력해 주세요.', 'error'); return; }
-        db.monthly.push({ id: uid('m'), date: date, title: txt(t.value).trim(), memo: txt(memo.value).trim(), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
+        db.monthly.push({ id: uid('m'), date: date, title: txt(t.value).trim(), memo: txt(memo.value).trim(), done: false, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
         saveDb();
         t.value = ''; memo.value = '';
         qs('#monthList', m).innerHTML = monthCellListHTML(date);
@@ -3460,11 +3841,11 @@ function addRoleTask(role, text) {
   saveDb();
   return true;
 }
-function addPersonalTask(text) {
+function addPersonalTask(text, date) {
   var v = txt(text).trim();
   if (!v) { toast('할 일 내용을 입력해 주세요.', 'error'); return false; }
   var now = nowISO();
-  personal.tasks.push({ id: uid('p'), date: state.today, text: v, done: false, createdAt: now });
+  personal.tasks.push({ id: uid('p'), date: date || state.today, text: v, done: false, createdAt: now });
   savePersonal();
   return true;
 }
@@ -3472,7 +3853,7 @@ function addWeekEntry(date, role, text) {
   var v = txt(text).trim();
   if (!v) { toast('내용을 입력해 주세요.', 'error'); return false; }
   var now = nowISO();
-  db.weekly.push({ id: uid('w'), date: date, role: role, text: v, createdAt: now, updatedAt: now });
+  db.weekly.push({ id: uid('w'), date: date, role: role, text: v, done: false, createdAt: now, updatedAt: now });
   saveDb();
   return true;
 }
@@ -3482,6 +3863,30 @@ function toggleTask(id, isPersonal) {
   rec.done = !rec.done;
   rec.updatedAt = nowISO();
   if (isPersonal) savePersonal(); else saveDb();
+}
+function toggleWeekEntry(id) {
+  var rec = findIn('weekly', id);
+  if (!rec) return;
+  rec.done = !rec.done;
+  rec.updatedAt = nowISO();
+  saveDb();
+}
+function toggleMonthItem(id) {
+  var rec = findIn('monthly', id);
+  if (!rec) return;
+  rec.done = !rec.done;
+  rec.updatedAt = nowISO();
+  saveDb();
+}
+/* 반복 개인 일정 — 그 날짜만 체크/해제한다. 규칙 자체는 그대로 둔다. */
+function toggleRecurring(id, date) {
+  var rec = (personal.recurring || []).filter(function (x) { return x.id === id; })[0];
+  if (!rec || !date) return;
+  if (!rec.doneDates) rec.doneDates = {};
+  if (rec.doneDates[date]) delete rec.doneDates[date];
+  else rec.doneDates[date] = true;
+  rec.updatedAt = nowISO();
+  savePersonal();
 }
 function openTaskModal(role, id, time) {
   var rec = id ? findIn('tasks', id) : null;
@@ -3714,6 +4119,47 @@ function handleAction(act, el, ev) {
       break;
     }
     case 'pnew': openPersonalModal(''); break;
+    case 'priv-tab': {
+      var pmode = el.getAttribute('data-mode') || 'today';
+      if (pmode === 'month') state.pMonth = state.today.slice(0, 7);
+      state.privTab = pmode;
+      render();
+      break;
+    }
+    case 'rfreq': {
+      var freq = el.getAttribute('data-freq') || 'daily';
+      var rf = byId('rFreq');
+      if (rf) rf.value = freq;
+      qsa('.seg.rseg button', byId('main')).forEach(function (b) {
+        var on = b === el;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var wW = byId('rWeekWrap'), mW = byId('rMonthWrap');
+      if (wW) wW.hidden = freq !== 'weekly';
+      if (mW) mW.hidden = freq !== 'monthly';
+      break;
+    }
+    case 'pmonth-prev': state.pMonth = addMonths(state.pMonth || todayYmd().slice(0, 7), -1); render(); break;
+    case 'pmonth-next': state.pMonth = addMonths(state.pMonth || todayYmd().slice(0, 7), 1); render(); break;
+    case 'pmonth-this': state.pMonth = todayYmd().slice(0, 7); render(); break;
+    case 'pcell': openPersonalDay(date); break;
+    case 'redit': openRecurringModal(id); break;
+    case 'rdel': {
+      var rr = (personal.recurring || []).filter(function (x) { return x.id === id; })[0];
+      if (!rr) break;
+      confirmAction('이 반복 일정을 지울까요?<br><b>' + esc(rr.text) + '</b><br><span class="tiny">' + esc(freqLabel(rr)) + ' · 날짜별 체크 기록도 함께 지워집니다.</span>', function () {
+        personal.recurring = (personal.recurring || []).filter(function (x) { return x.id !== id; });
+        savePersonal();
+        state.recurCtx = null;
+        render();
+        refreshPersonalDayModal();
+        toast('반복 일정을 지웠습니다.', 'ok');
+      }, { danger: true, yes: '지우기' });
+      break;
+    }
+    case 'wtoggle': toggleWeekEntry(id); render(); break;
+    case 'mtoggle': toggleMonthItem(id); render(); refreshMonthModal(); break;
     case 'task-new': openTaskModal(role, '', ''); break;
     case 'tcell': openTaskModal(role, '', el.getAttribute('data-time') || ''); break;
     case 'add-role': {
@@ -3727,7 +4173,8 @@ function handleAction(act, el, ev) {
       break;
     }
     case 'toggle': toggleTask(id, false); render(); break;
-    case 'ptoggle': toggleTask(id, true); render(); break;
+    case 'ptoggle': toggleTask(id, true); render(); refreshPersonalDayModal(); break;
+    case 'rtoggle': toggleRecurring(id, date); render(); refreshPersonalDayModal(); break;
     case 'edit': openTaskModal('', id); break;
     case 'pedit': openPersonalModal(id); break;
     case 'del': {
@@ -4018,6 +4465,9 @@ function bindGlobalEvents() {
     if (t.id === 'dayPicker') {
       state.today = t.value || todayYmd();
       render();
+    } else if (t.id === 'rNoTime') {
+      var rtm = byId('rTime');
+      if (rtm) { rtm.disabled = t.checked; rtm.style.opacity = t.checked ? '.45' : '1'; }
     } else if (t.id === 'impFile') {
       /* settings 모달에서 직접 처리 */
     }
@@ -4039,6 +4489,7 @@ function bindGlobalEvents() {
     if (!f || !f.id) return;
     if (f.id === 'lockForm') { e.preventDefault(); tryUnlock(); }
     else if (f.id === 'counselUnlockForm') { e.preventDefault(); unlockCounsel(); }
+    else if (f.id === 'recurForm') { e.preventDefault(); submitRecurForm(f); }
   });
   on(byId('btnSettings'), 'click', openSettings);
   on(byId('btnLock'), 'click', function () { lockApp(); });
