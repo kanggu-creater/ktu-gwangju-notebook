@@ -843,7 +843,9 @@ function roleColWidthPx(fontPx, padPx) {
   return Math.max(84, Math.ceil(em * fontPx * 1.06 + padPx));
 }
 var DOW = ['일', '월', '화', '수', '목', '금', '토'];
-var COUNSEL_TYPES = ['수업권 침해', '학생 생활지도', '학부모 민원', '폭언·폭행', '성희롱·성폭력', '행정업무 과중', '인사·전보', '기타'];
+var COUNSEL_TYPES = ['교권침해 관련', '아동학대 신고 관련', '갑질', '업무갈등', '인사.전보 관련', '복무 관련', '기타'];
+/* 예전 버전에서 쓰던 분류 — 기존 기록을 그대로 열어 보고 고칠 수 있도록 남겨 둡니다. */
+var COUNSEL_LEGACY_TYPES = ['수업권 침해', '학생 생활지도', '학부모 민원', '폭언·폭행', '성희롱·성폭력', '행정업무 과중', '인사·전보'];
 var DB_KEY = 'ktu_gwangju_notebook_v1';
 var PERSONAL_KEY = 'ktu_gwangju_notebook_personal_v1';
 var SETTINGS_KEY = 'ktu_gwangju_notebook_settings_v1';
@@ -2560,12 +2562,28 @@ function counselLockHTML() {
     '<p class="hint" style="margin-top:4px">다른 화면으로 이동하면 3분 뒤 자동으로 잠깁니다.</p>' +
     '</div>';
 }
+function counselTypeOf(c) {
+  return txt(c && c.type).trim() || '기타';
+}
+/* 필터 목록: 7가지 기본 분류를 늘 같은 순서로 보여 주고, 예전 분류 기록이 있으면 뒤에 덧붙인다. */
+function counselFilterTypes() {
+  var extra = [];
+  db.counsel.forEach(function (c) {
+    var t = counselTypeOf(c);
+    if (COUNSEL_TYPES.indexOf(t) < 0 && extra.indexOf(t) < 0) extra.push(t);
+  });
+  extra.sort(function (a, b) {
+    var ia = COUNSEL_LEGACY_TYPES.indexOf(a), ib = COUNSEL_LEGACY_TYPES.indexOf(b);
+    if (ia < 0) ia = COUNSEL_LEGACY_TYPES.length;
+    if (ib < 0) ib = COUNSEL_LEGACY_TYPES.length;
+    return (ia - ib) || (a < b ? -1 : a > b ? 1 : 0);
+  });
+  return COUNSEL_TYPES.concat(extra);
+}
 function viewCounsel() {
   if (!state.counselUnlocked) return counselLockHTML();
-  var types = {};
-  db.counsel.forEach(function (c) { types[c.type || '기타'] = 1; });
   var list = db.counsel.filter(function (c) {
-    return !state.counselType || state.counselType === '전체' || (c.type || '기타') === state.counselType;
+    return !state.counselType || state.counselType === '전체' || counselTypeOf(c) === state.counselType;
   }).sort(function (a, b) { return txt(b.date) < txt(a.date) ? -1 : txt(b.date) > txt(a.date) ? 1 : 0; });
 
   var h = '';
@@ -2579,12 +2597,13 @@ function viewCounsel() {
   h += '<div class="notice counsel-banner">' + ICON.shield +
     '<div><b>개인정보 보호</b> — 학교명은 <b>○○중학교</b>처럼, 교사명은 <b>홍○○</b>처럼 바꿔 저장합니다. 입력한 원본 이름은 어디에도 남지 않습니다.</div></div>';
 
-  if (Object.keys(types).length) {
+  if (db.counsel.length) {
     h += '<div class="chips" style="margin-bottom:10px">' +
       '<button type="button" class="chip' + (state.counselType === '전체' ? ' active' : '') + '" data-act="counsel-filter" data-type="전체">전체 <span class="n">' + db.counsel.length + '</span></button>' +
-      Object.keys(types).map(function (t) {
-        var n = db.counsel.filter(function (c) { return (c.type || '기타') === t; }).length;
-        return '<button type="button" class="chip' + (state.counselType === t ? ' active' : '') + '" data-act="counsel-filter" data-type="' + esc(t) + '">' + esc(t) + ' <span class="n">' + n + '</span></button>';
+      counselFilterTypes().map(function (t) {
+        var n = db.counsel.filter(function (c) { return counselTypeOf(c) === t; }).length;
+        var old = COUNSEL_TYPES.indexOf(t) < 0 ? ' <span class="n">예전</span>' : '';
+        return '<button type="button" class="chip' + (state.counselType === t ? ' active' : '') + '" data-act="counsel-filter" data-type="' + esc(t) + '">' + esc(t) + ' <span class="n">' + n + '</span>' + old + '</button>';
       }).join('') + '</div>';
   }
 
@@ -2597,7 +2616,7 @@ function viewCounsel() {
     var d = parseYmd(c.date);
     return '<article class="card counsel-card">' +
       '<div class="cc-top"><span class="cc-date">' + d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate() + ' (' + DOW[d.getDay()] + ')</span>' +
-      '<span class="badge">' + esc(c.type || '기타') + '</span>' +
+      '<span class="badge">' + esc(counselTypeOf(c)) + '</span>' +
       ((c.school || c.teacher) ? '<span class="cc-who">' + esc([c.school, c.teacher].filter(Boolean).join(' · ')) + '</span>' : '') +
       '<span class="row-actions" style="margin-left:auto">' +
       '<button type="button" class="icon-btn" data-act="counsel-edit" data-id="' + esc(c.id) + '" aria-label="수정">' + ICON.edit + '</button>' +
@@ -2613,12 +2632,19 @@ function viewCounsel() {
 function openCounselEditor(id) {
   var existing = id ? db.counsel.filter(function (c) { return c.id === id; })[0] : null;
   var d = existing || { id: '', date: todayYmd(), type: COUNSEL_TYPES[0], school: '', teacher: '', summary: '', detail: '', followup: '' };
+  var curType = existing ? counselTypeOf(existing) : COUNSEL_TYPES[0];
+  var legacyType = COUNSEL_TYPES.indexOf(curType) < 0 ? curType : '';
+  var typeOptions = legacyType ? [legacyType].concat(COUNSEL_TYPES) : COUNSEL_TYPES;
   var body = '<form id="counselForm" autocomplete="off">' +
     '<div class="inline-fields">' +
     '<div class="field"><label for="cDate">상담 일자<span class="req">*</span></label><input type="date" id="cDate" class="input" value="' + esc(d.date) + '"></div>' +
     '<div class="field"><label for="cType">상담 유형</label><select id="cType" class="select">' +
-    COUNSEL_TYPES.map(function (t) { return '<option value="' + esc(t) + '"' + (t === d.type ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') +
+    typeOptions.map(function (t) {
+      var isOld = COUNSEL_TYPES.indexOf(t) < 0;
+      return '<option value="' + esc(t) + '"' + (t === curType ? ' selected' : '') + '>' + esc(t) + (isOld ? ' (예전 분류)' : '') + '</option>';
+    }).join('') +
     '</select></div></div>' +
+    (legacyType ? '<p class="hint" style="margin:-2px 0 8px">이 기록은 예전 분류 <b>' + esc(legacyType) + '</b>로 저장되어 있습니다. 위 7가지 분류 중에서 골라 저장하면 새 분류로 바뀝니다.</p>' : '') +
     '<div class="inline-fields">' +
     '<div class="field"><label for="cSchool">학교명 <span class="tiny muted">(저장 안 됨)</span></label>' +
     '<input id="cSchool" class="input" placeholder="예) 월곡중학교" autocomplete="off">' +
@@ -2705,6 +2731,7 @@ function openCounselEditor(id) {
           db.counsel.push(rec);
         }
         saveDb();
+        if (state.counselType && state.counselType !== '전체' && state.counselType !== type) state.counselType = '전체';
         closeModal();
         render();
         var n = r1.count + r2.count + r3.count;
