@@ -191,6 +191,8 @@ svg{width:1em;height:1em;flex-shrink:0}
   color:#fff;padding:calc(9px + var(--safe-t)) 14px 10px;
   box-shadow:0 2px 12px rgba(8,60,78,.18);
 }
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,rgba(214,58,42,0) 0%,#d63a2a 18%,#f4801f 55%,rgba(244,128,31,0) 100%)}
 .topbar-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
 .brand-mark{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;
@@ -663,11 +665,11 @@ body.modal-open{overflow:hidden}
 /* ────────────────────────── 기본 상수 ────────────────────────── */
 var ROLES = ['지부장', '사무처장', '정책실장', '참교육실장', '총무국장', '미디어소통국장'];
 var ROLE_COLOR = {
-  '지부장': '#1b3350',
-  '사무처장': '#0f5b57',
+  '지부장': '#24406b',
+  '사무처장': '#0c7691',
   '정책실장': '#2f6d9e',
-  '참교육실장': '#3f7d4e',
-  '총무국장': '#9a6a1e',
+  '참교육실장': '#3f8b57',
+  '총무국장': '#b0761f',
   '미디어소통국장': '#6b4b8a'
 };
 var DOW = ['일', '월', '화', '수', '목', '금', '토'];
