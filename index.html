@@ -11,16 +11,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="지부 업무수첩">
-<meta name="application-name" content="지부 업무수첩">
+<meta name="apple-mobile-web-app-title" content="전교조 업무수첩">
+<meta name="application-name" content="전교조 업무수첩">
 <meta name="msapplication-TileColor" content="#0c7691">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="assets/chamdung-face.png">
-<link rel="apple-touch-icon" href="assets/chamdung-face.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <!--
-  GitHub Pages 등에 올려 앱처럼 설치하려면 같은 폴더에 아래 내용의 manifest.json 을 두고
-  <link rel="manifest" href="manifest.json"> 한 줄만 추가하면 됩니다.
-  { "name":"전교조 광주지부 업무수첩", "short_name":"지부 업무수첩", "start_url":"./",
-    "display":"standalone", "background_color":"#faf6ee", "theme_color":"#0c7691", "lang":"ko" }
+  홈 화면에 설치(PWA)하려면 index.html · manifest.webmanifest · sw.js 가 같은 폴더에 있고
+  https 로 열려야 합니다. GitHub Pages 주소를 그대로 쓰면 됩니다.
 -->
 </head>
 <body>
@@ -240,8 +239,8 @@ svg{width:1em;height:1em;flex-shrink:0}
   border-top:1px solid var(--line);padding:5px 2px calc(4px + var(--safe-b));
   backdrop-filter:blur(8px);box-shadow:0 -2px 14px rgba(30,55,75,.07);
 }
-.bn-inner{display:grid;grid-template-columns:repeat(8,1fr);max-width:620px;margin:0 auto}
-.bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 1px;border-radius:9px;color:#8f9aa0;font-size:10px;font-weight:600;letter-spacing:-.03em;min-height:50px;justify-content:center}
+.bn-inner{display:grid;grid-template-columns:repeat(var(--ntabs,8),1fr);max-width:620px;margin:0 auto}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 1px;border-radius:9px;color:#8f9aa0;font-size:10px;font-weight:600;letter-spacing:-.03em;min-height:50px;justify-content:center;min-width:0;overflow:hidden}
 .bn-item svg{width:20px;height:20px}
 .bn-item.active{color:var(--teal-700);background:var(--teal-50)}
 .bn-item.active svg{stroke-width:2.1}
@@ -386,9 +385,9 @@ svg{width:1em;height:1em;flex-shrink:0}
 .tt th:last-child,.tt td:last-child{border-right:0}
 .tt tbody tr:last-child th,.tt tbody tr:last-child td{border-bottom:0}
 .tt thead th{position:sticky;top:0;z-index:3;background:#fdf9f0;padding:6px 3px;text-align:center;border-bottom:1px solid var(--line);
-  font-size:11px;font-weight:750;letter-spacing:-.03em;color:var(--ink2);line-height:1.25;
+  font-size:11px;font-weight:750;letter-spacing:-.03em;color:var(--ink2);line-height:1.25;white-space:nowrap;
   box-shadow:inset 0 -2.5px 0 var(--rc,var(--teal))}
-.tt thead th .tt-n{display:block;font-size:9.5px;font-weight:700;color:var(--muted);margin-top:2px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.tt thead th .tt-n{display:block;font-size:9.5px;font-weight:700;color:var(--muted);margin-top:2px;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tt thead th .tt-n.full{color:var(--green)}
 .tt thead th.tt-corner{left:0;z-index:5;width:54px;min-width:54px;font-size:10px;color:var(--muted);box-shadow:none;background:#f7f3e9}
 .tt tbody th{position:sticky;left:0;z-index:2;width:54px;min-width:54px;background:#fffdf8;padding:7px 2px;
@@ -467,6 +466,28 @@ svg{width:1em;height:1em;flex-shrink:0}
 .mine-empty b{color:var(--ink2)}
 .mine-foot{display:flex;justify-content:flex-end;margin-top:6px}
 
+/* ───────── 역할 관리 ───────── */
+.role-manage{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.rm-row{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--rc,var(--teal));
+  border-radius:11px;padding:9px 10px;box-shadow:var(--shadow-sm)}
+.rm-dot{width:9px;height:9px;border-radius:50%;background:var(--rc,var(--teal));flex-shrink:0}
+.rm-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rm-name{font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-meta{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-order,.rm-act{display:flex;gap:1px;flex-shrink:0}
+.rm-order .icon-btn,.rm-act .icon-btn{width:30px;height:30px}
+.rm-order .icon-btn[disabled]{opacity:.28;pointer-events:none}
+.rm-swatches{display:flex;flex-wrap:wrap;gap:6px}
+.rm-swatch{width:26px;height:26px;border-radius:8px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);background:var(--sc,#ccc)}
+.rm-swatch.on{box-shadow:0 0 0 2px var(--teal-700)}
+.rm-preview{display:flex;gap:6px;align-items:center;margin-top:4px}
+.rm-preview .rm-name{font-size:14px}
+@media (max-width:420px){
+  .rm-meta{font-size:10.5px}
+  .rm-row{gap:6px;padding:8px 8px}
+  .rm-order .icon-btn,.rm-act .icon-btn{width:28px;height:28px}
+}
+
 /* ───────── 주간 ───────── */
 .week-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .week-label{font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:6px}
@@ -481,11 +502,11 @@ svg{width:1em;height:1em;flex-shrink:0}
 .week-table thead th.sun{color:var(--red)}
 .week-table thead th.sat{color:var(--blue)}
 .week-table thead th.today{background:#e2f5fa;box-shadow:inset 0 -2.5px 0 var(--teal)}
-.week-table thead th.corner{left:0;z-index:3;width:88px;min-width:88px;color:var(--muted);font-size:10.5px}
+.week-table thead th.corner{left:0;z-index:3;width:var(--rlw,88px);min-width:var(--rlw,88px);color:var(--muted);font-size:10.5px;white-space:nowrap}
 .week-table tbody th{
-  position:sticky;left:0;z-index:1;background:#fff;width:88px;min-width:88px;
+  position:sticky;left:0;z-index:1;background:#fff;width:var(--rlw,88px);min-width:var(--rlw,88px);
   padding:8px 7px;font-size:12.5px;font-weight:700;letter-spacing:-.02em;
-  border-right:1px solid var(--line);
+  border-right:1px solid var(--line);white-space:nowrap;
 }
 .week-table tbody th .rdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rc);margin-right:4px;vertical-align:1px}
 .wcell{min-height:80px;padding:5px 5px 6px;cursor:pointer;transition:background .12s;position:relative}
@@ -721,8 +742,8 @@ body.modal-open{overflow:hidden}
 }
 @media (min-width:960px){
   .week-table{min-width:100%;table-layout:fixed}
-  .week-table tbody th{width:104px;min-width:104px}
-  .week-table thead th.corner{width:104px}
+  .week-table tbody th{width:var(--rlw,104px);min-width:var(--rlw,104px)}
+  .week-table thead th.corner{width:var(--rlw,104px)}
 }
 @media (max-width:759px){
   .view-title{font-size:17.5px}
@@ -757,15 +778,70 @@ body.modal-open{overflow:hidden}
 'use strict';
 
 /* ────────────────────────── 기본 상수 ────────────────────────── */
-var ROLES = ['지부장', '사무처장', '정책실장', '참교육실장', '총무국장', '미디어소통국장'];
-var ROLE_COLOR = {
-  '지부장': '#24406b',
-  '사무처장': '#0c7691',
-  '정책실장': '#2f6d9e',
-  '참교육실장': '#3f8b57',
-  '총무국장': '#b0761f',
-  '미디어소통국장': '#6b4b8a'
-};
+/* 기본 직책 — 이 순서가 전체 일정·주간 계획의 열 순서가 된다. 역할 관리 탭에서 직접 바꿀 수 있다. */
+var DEFAULT_ROLES = [
+  { name: '지부장', color: '#24406b' },
+  { name: '사무처장', color: '#0c7691' },
+  { name: '정책실장', color: '#2f6d9e' },
+  { name: '참교육실장', color: '#3f8b57' },
+  { name: '미디어소통국장', color: '#6b4b8a' },
+  { name: '총무국장', color: '#b0761f' }
+];
+var ROLE_PALETTE = ['#24406b', '#0c7691', '#2f6d9e', '#3f8b57', '#6b4b8a', '#b0761f', '#b23a34', '#2f7d6d', '#8a5a2b', '#4a5f9e'];
+var ROLE_NAME_MAX = 12;
+var ROLES = DEFAULT_ROLES.map(function (r) { return r.name; });
+var ROLE_COLOR = {};
+DEFAULT_ROLES.forEach(function (r) { ROLE_COLOR[r.name] = r.color; });
+
+function roleDefaultColor(name) {
+  var hit = '';
+  DEFAULT_ROLES.forEach(function (r) { if (r.name === name) hit = r.color; });
+  if (hit) return hit;
+  var h = 0, s = String(name || '');
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 9973;
+  return ROLE_PALETTE[h % ROLE_PALETTE.length];
+}
+/* 저장된 역할 목록을 정리한다. 문자열 배열(옛 형식)도 받아 준다. */
+function ensureRoles(raw) {
+  var out = [], seen = {};
+  if (Array.isArray(raw)) {
+    raw.forEach(function (r) {
+      var name = '', color = '';
+      if (typeof r === 'string') name = r.trim();
+      else if (r && typeof r === 'object') { name = txt(r.name).trim(); color = txt(r.color).trim(); }
+      name = name.replace(/\s+/g, ' ').slice(0, ROLE_NAME_MAX);
+      if (!name || seen[name]) return;
+      if (!/^#[0-9a-fA-F]{3}$/.test(color) && !/^#[0-9a-fA-F]{6}$/.test(color)) color = roleDefaultColor(name);
+      seen[name] = 1;
+      out.push({ name: name, color: color });
+    });
+  }
+  if (!out.length) out = DEFAULT_ROLES.map(function (r) { return { name: r.name, color: r.color }; });
+  return out;
+}
+/* db.roles 를 읽어 ROLES · ROLE_COLOR 를 지금 목록으로 맞춘다. */
+function refreshRoles() {
+  var list = (db && Array.isArray(db.roles) && db.roles.length) ? db.roles : DEFAULT_ROLES;
+  ROLES = list.map(function (r) { return r.name; });
+  ROLE_COLOR = {};
+  list.forEach(function (r) { ROLE_COLOR[r.name] = r.color || roleDefaultColor(r.name); });
+}
+function roleEntry(name) {
+  var hit = null;
+  (db.roles || []).forEach(function (r) { if (r.name === name) hit = r; });
+  return hit;
+}
+/* 열 너비 계산용 — 한글은 1, 라틴 문자는 0.56 정도로 센다. */
+function roleNameEm(name) {
+  var w = 0, s = String(name || '');
+  for (var i = 0; i < s.length; i++) w += (s.charCodeAt(i) > 0x2E80 ? 1 : 0.56);
+  return w;
+}
+function roleColWidthPx(fontPx, padPx) {
+  var em = 1;
+  (ROLES.length ? ROLES : ['가']).forEach(function (n) { em = Math.max(em, roleNameEm(n)); });
+  return Math.max(84, Math.ceil(em * fontPx * 1.06 + padPx));
+}
 var DOW = ['일', '월', '화', '수', '목', '금', '토'];
 var COUNSEL_TYPES = ['수업권 침해', '학생 생활지도', '학부모 민원', '폭언·폭행', '성희롱·성폭력', '행정업무 과중', '인사·전보', '기타'];
 var DB_KEY = 'ktu_gwangju_notebook_v1';
@@ -915,6 +991,8 @@ function ensureDb(raw) {
   var d = (raw && typeof raw === 'object') ? raw : {};
   return {
     version: 1,
+    roles: ensureRoles(d.roles),
+    rolesUpdatedAt: txt(d.rolesUpdatedAt),
     tasks: arrayOf(d.tasks),
     weekly: arrayOf(d.weekly),
     monthly: arrayOf(d.monthly),
@@ -930,6 +1008,7 @@ function ensurePersonal(raw) {
 }
 
 var db = ensureDb(store.get(DB_KEY, null));
+refreshRoles();
 var personal = ensurePersonal(store.get(PERSONAL_KEY, null));
 var settings = null;
 
@@ -947,6 +1026,7 @@ var state = {
   linkFilter: '전체',
   docFilter: '전체',
   mineRole: '전체',
+  roleCtx: null,
   counselType: '전체',
   counselTimer: null,
   focusSel: null
@@ -1089,6 +1169,7 @@ var ICON = {
   today: svg('<rect x="3.6" y="4.6" width="16.8" height="15.8" rx="3"/><path d="M8 3.2v2.8M16 3.2v2.8M8.6 12.9l2.3 2.3 4.3-4.7"/>'),
   mine: svg('<circle cx="9.4" cy="8.1" r="3.2"/><path d="M3.9 19.6c0-3.1 2.5-5.3 5.5-5.3 1.1 0 2 .2 2.8.7"/><path d="M14.8 14.2l2.1 2.1 3.9-4.3"/>'),
   week: svg('<rect x="3.6" y="4.6" width="16.8" height="15.8" rx="3"/><path d="M8 3.2v2.8M16 3.2v2.8M3.6 9.4h16.8M8 12.9h.01M12 12.9h.01M16 12.9h.01M8 16.6h.01M12 16.6h.01M16 16.6h.01"/>'),
+  roles: svg('<circle cx="9.1" cy="8.2" r="3.1"/><path d="M3.9 19.4c0-3 2.3-5.2 5.2-5.2s5.2 2.2 5.2 5.2"/><path d="M15.7 5.7a3 3 0 0 1 0 5.4"/><path d="M16.9 14.5c2 .7 3.4 2.5 3.4 4.9"/>'),
   month: svg('<rect x="3.6" y="4.6" width="16.8" height="15.8" rx="3"/><path d="M8 3.2v2.8M16 3.2v2.8M3.6 9.4h16.8M7.4 13.1h3.4M7.4 16.7h6.2"/>'),
   links: svg('<path d="M10.3 13.7a3.7 3.7 0 0 0 5.3 0l2.2-2.2a3.7 3.7 0 1 0-5.3-5.3l-1.2 1.2"/><path d="M13.7 10.3a3.7 3.7 0 0 0-5.3 0l-2.2 2.2a3.7 3.7 0 1 0 5.3 5.3l1.2-1.2"/>'),
   docs: svg('<path d="M6.2 3.6h7.1l4.5 4.5v12.3H6.2z"/><path d="M13.1 3.6v4.7h4.7M9.2 13h5.6M9.2 16.4h5.6"/>'),
@@ -1103,6 +1184,8 @@ var ICON = {
   trash: svg('<path d="M4.8 6.8h14.4M9.4 6.8V4.9h5.2v1.9M6.8 6.8l.9 12.3h8.6l.9-12.3"/>'),
   chevL: svg('<path d="M14.5 5.5l-7 6.5 7 6.5"/>'),
   chevR: svg('<path d="M9.5 5.5l7 6.5-7 6.5"/>'),
+  up: svg('<path d="M12 19.2V5.2M6.6 10.6L12 5.2l5.4 5.4"/>'),
+  down: svg('<path d="M12 4.8v14M6.6 13.4L12 18.8l5.4-5.4"/>'),
   check: svg('<path d="M5 12.6l4.4 4.4L19 6.8"/>'),
   copy: svg('<rect x="8.6" y="8.6" width="10.4" height="10.4" rx="2.2"/><path d="M15.4 8.6V6.8a2.2 2.2 0 0 0-2.2-2.2H6.8a2.2 2.2 0 0 0-2.2 2.2v6.4a2.2 2.2 0 0 0 2.2 2.2h1.8"/>'),
   open: svg('<path d="M14 4.8h5.2v5.2M19.2 4.8L11 13"/><path d="M18.4 14.2v4a2.2 2.2 0 0 1-2.2 2.2H5.8a2.2 2.2 0 0 1-2.2-2.2V7.8a2.2 2.2 0 0 1 2.2-2.2h4"/>'),
@@ -1117,6 +1200,7 @@ var TABS = [
   { id: 'today', label: '전체 일정', short: '전체', icon: ICON.today },
   { id: 'mine', label: '내 일정', short: '내일정', icon: ICON.mine },
   { id: 'week', label: '주간 계획', short: '주간', icon: ICON.week },
+  { id: 'roles', label: '역할 관리', short: '역할', icon: ICON.roles },
   { id: 'month', label: '월간 계획', short: '월간', icon: ICON.month },
   { id: 'links', label: '업무링크', short: '링크', icon: ICON.links },
   { id: 'docs', label: '정보실', short: '정보', icon: ICON.docs },
@@ -1212,7 +1296,10 @@ function renderShell() {
       t.icon + '<span>' + t.short + '</span></button>';
   }).join('');
   if (top) top.innerHTML = tabsHTML;
-  if (bot) bot.innerHTML = botHTML;
+  if (bot) {
+    bot.innerHTML = botHTML;
+    bot.style.setProperty('--ntabs', String(TABS.length));
+  }
   syncNav();
 }
 function syncNav() {
@@ -1250,11 +1337,13 @@ function scheduleCounselLock() {
 function render(focusSel) {
   var main = byId('main');
   if (!main) return;
+  refreshRoles();
   var html = '';
   switch (state.tab) {
     case 'today': html = viewToday(); break;
     case 'mine': html = viewMine(); break;
     case 'week': html = viewWeek(); break;
+    case 'roles': html = viewRoles(); break;
     case 'month': html = viewMonth(); break;
     case 'links': html = viewLinks(); break;
     case 'docs': html = viewDocs(); break;
@@ -1422,6 +1511,7 @@ function viewToday() {
   var pct = all.length ? Math.round(done / all.length * 100) : 0;
   var roles = dayRoles(day);
   var hours = slotHours(day);
+  var roleColW = roleColWidthPx(11, 14);
   var nowH = isToday ? new Date().getHours() : -1;
   var unscheduled = all.filter(function (t) { return taskHour(t) === null; }).length;
 
@@ -1442,11 +1532,11 @@ function viewToday() {
 
   h += '<p class="tt-hint">' + ICON.info + '<span>행은 시간, 열은 직책. 빈 칸을 누르면 <b>그 시간·직책</b>으로 추가되고, 동그라미로 완료 표시합니다.</span></p>';
 
-  h += '<div class="tt-wrap"><table class="tt"><caption class="sr-only">' + esc(fmtKo(day)) + ' 시간·직책별 할 일 표</caption><thead><tr><th class="tt-corner">시간</th>';
+  h += '<div class="tt-wrap"><table class="tt" style="min-width:' + Math.max(624, 54 + roles.length * roleColW) + 'px"><caption class="sr-only">' + esc(fmtKo(day)) + ' 시간·직책별 할 일 표</caption><thead><tr><th class="tt-corner">시간</th>';
   roles.forEach(function (role) {
     var list = tasksOn(day, role);
     var open = openTaskCount(list);
-    h += '<th style="--rc:' + roleColor(role) + '">' + esc(role) +
+    h += '<th style="--rc:' + roleColor(role) + ';width:' + roleColW + 'px">' + esc(role) +
       '<span class="tt-n' + (list.length && !open ? ' full' : '') + '">' + (list.length - open) + '/' + list.length + '</span></th>';
   });
   h += '</tr></thead><tbody>';
@@ -1602,7 +1692,8 @@ function viewWeek() {
     '</div>';
 
   if (state.weekMode === 'table') {
-    h += '<div class="week-wrap"><table class="week-table"><thead><tr><th class="corner">역할</th>';
+    var weekRoleW = Math.max(96, roleColWidthPx(12.5, 28));
+    h += '<div class="week-wrap"><table class="week-table" style="--rlw:' + weekRoleW + 'px;min-width:' + Math.max(880, weekRoleW + 7 * 100) + 'px"><thead><tr><th class="corner">역할</th>';
     dates.forEach(function (d) {
       var dw = dowOf(d);
       h += '<th class="' + (dw === 0 ? 'sun' : dw === 6 ? 'sat' : '') + (d === todayYmd() ? ' today' : '') + '">' +
@@ -1635,7 +1726,7 @@ function viewWeek() {
     });
     h += '</div>';
   } else {
-    if (ROLES.indexOf(state.weekRole) < 0) state.weekRole = ROLES[1];
+    if (ROLES.indexOf(state.weekRole) < 0) state.weekRole = ROLES[1] || ROLES[0] || '';
     h += '<div class="daypick">';
     ROLES.forEach(function (role) {
       h += '<button type="button" data-act="week-role" data-role="' + esc(role) + '" class="' + (role === state.weekRole ? 'active' : '') + '" style="min-width:84px">' +
@@ -1700,7 +1791,206 @@ function refreshCellModal() {
   if (list) list.innerHTML = cellListHTML(state.cellCtx.date, state.cellCtx.role);
 }
 
-/* ────────────────────────── 다. 월간 계획 ────────────────────────── */
+/* ────────────────────────── 다. 역할 관리 ────────────────────────── */
+function roleUsage(name) {
+  var t = 0, w = 0, open = 0;
+  db.tasks.forEach(function (x) {
+    if (!x || x.role !== name) return;
+    t++;
+    if (!x.done) open++;
+  });
+  db.weekly.forEach(function (x) { if (x && x.role === name) w++; });
+  return { tasks: t, weekly: w, open: open };
+}
+function viewRoles() {
+  var h = '';
+  h += '<div class="view-head"><div><div class="view-title">역할 관리</div>' +
+    '<p class="view-sub">일정·주간 계획의 직책을 직접 정합니다 · ' + ROLES.length + '개</p></div>' +
+    '<button type="button" class="btn btn-sm btn-soft" data-act="role-new">' + ICON.plus + ' 역할 추가</button></div>';
+
+  h += '<div class="notice">' + ICON.info +
+    '<div><b>여기서 정한 순서가 그대로 열 순서가 됩니다.</b> 전체 일정의 직책 열, 주간 계획의 역할 행, 일정을 넣을 때의 선택지가 함께 바뀝니다. ' +
+    '바뀐 목록은 이 기기에 저장되고, 공유 저장소를 쓰면 함께 쓰는 사람에게도 적용됩니다.</div></div>';
+
+  h += '<div class="role-manage">';
+  db.roles.forEach(function (r, i) {
+    var u = roleUsage(r.name);
+    var meta = (u.tasks ? '공식 일정 ' + u.tasks + '건' : '공식 일정 없음') + ' · ' + (u.weekly ? '주간 계획 ' + u.weekly + '건' : '주간 계획 없음');
+    h += '<div class="rm-row" style="--rc:' + esc(r.color) + '">' +
+      '<span class="rm-dot" aria-hidden="true"></span>' +
+      '<div class="rm-main"><span class="rm-name">' + esc(r.name) + '</span>' +
+      '<span class="rm-meta">' + meta + '</span></div>' +
+      '<div class="rm-order">' +
+      '<button type="button" class="icon-btn" data-act="role-up" data-role="' + esc(r.name) + '" aria-label="' + esc(r.name) + ' 위로"' + (i === 0 ? ' disabled' : '') + '>' + ICON.up + '</button>' +
+      '<button type="button" class="icon-btn" data-act="role-down" data-role="' + esc(r.name) + '" aria-label="' + esc(r.name) + ' 아래로"' + (i === db.roles.length - 1 ? ' disabled' : '') + '>' + ICON.down + '</button>' +
+      '</div>' +
+      '<div class="rm-act">' +
+      '<button type="button" class="icon-btn" data-act="role-edit" data-role="' + esc(r.name) + '" aria-label="' + esc(r.name) + ' 수정">' + ICON.edit + '</button>' +
+      '<button type="button" class="icon-btn danger" data-act="role-del" data-role="' + esc(r.name) + '" aria-label="' + esc(r.name) + ' 삭제">' + ICON.trash + '</button>' +
+      '</div></div>';
+  });
+  h += '</div>';
+
+  h += '<p class="hint" style="margin-top:12px;display:flex;gap:5px;align-items:flex-start">' + ICON.info +
+    '<span>이름은 ' + ROLE_NAME_MAX + '자까지. 이름 길이에 맞춰 열 너비가 잡히므로 역할 이름이 두 줄로 꺾이지 않습니다. ' +
+    '역할을 지울 때 그 역할의 일정이 있으면 다른 역할로 옮기거나 함께 지울 수 있습니다.</span></p>';
+  return h;
+}
+function roleColorValue(v) {
+  var s = txt(v).trim();
+  return /^#[0-9a-fA-F]{6}$/.test(s) ? s : '#0c7691';
+}
+function openRoleModal(name) {
+  var editing = !!name;
+  var rec = editing ? roleEntry(name) : null;
+  if (editing && !rec) return;
+  var startColor = rec ? rec.color : ROLE_PALETTE[db.roles.length % ROLE_PALETTE.length];
+  state.roleCtx = { name: editing ? name : '' };
+  var body =
+    '<form id="roleForm" autocomplete="off">' +
+    '<div class="field"><label for="roleName">역할 이름<span class="req">*</span></label>' +
+    '<input id="roleName" class="input" maxlength="' + ROLE_NAME_MAX + '" placeholder="예) 조직실장" value="' + esc(rec ? rec.name : '') + '"></div>' +
+    '<div class="field"><label>색상</label>' +
+    '<div class="rm-preview"><span class="rm-dot" id="roleDot" style="--rc:' + esc(startColor) + '"></span>' +
+    '<span class="rm-name" id="roleNameEcho">' + esc(rec ? rec.name : '새 역할') + '</span></div>' +
+    '<div class="rm-swatches" style="margin-top:8px">' +
+    ROLE_PALETTE.map(function (c) {
+      return '<button type="button" class="rm-swatch' + (c.toLowerCase() === roleColorValue(startColor).toLowerCase() ? ' on' : '') + '" data-act="role-swatch" data-color="' + c + '" style="--sc:' + c + '" aria-label="색상 ' + c + '"></button>';
+    }).join('') +
+    '</div>' +
+    '<input type="hidden" id="roleColor" value="' + esc(roleColorValue(startColor)) + '"></div>' +
+    (editing
+      ? '<p class="hint">이름을 바꾸면 이 역할로 등록된 공식 일정과 주간 계획도 새 이름으로 함께 바뀝니다.</p>'
+      : '<p class="hint">새 역할은 목록 맨 아래에 붙습니다. 화살표로 순서를 바꿀 수 있습니다.</p>') +
+    '<p class="err-txt" id="roleErr"></p>' +
+    '</form>';
+  openModal({
+    title: editing ? '역할 수정' : '역할 추가',
+    body: body,
+    footer: '<button type="button" class="btn btn-ghost" data-act="modal-close">취소</button>' +
+      '<button type="button" class="btn btn-primary" data-act="role-save">' + (editing ? '저장' : '추가') + '</button>',
+    onMount: function (m) {
+      var input = qs('#roleName', m);
+      on(input, 'input', function () {
+        var echo = qs('#roleNameEcho', m);
+        if (echo) echo.textContent = (txt(input.value).replace(/\s+/g, ' ').trim() || '새 역할');
+      });
+      on(qs('#roleForm', m), 'submit', function (ev) {
+        ev.preventDefault();
+        saveRoleForm(m, editing ? name : '');
+      });
+    }
+  });
+}
+function saveRoleForm(root, oldName) {
+  var m = root || byId('modalRoot');
+  if (!m) return;
+  var input = qs('#roleName', m);
+  var errEl = qs('#roleErr', m);
+  var colorEl = qs('#roleColor', m);
+  if (!input) return;
+  var name = txt(input.value).replace(/\s+/g, ' ').trim();
+  var color = roleColorValue(colorEl ? colorEl.value : '');
+  if (errEl) errEl.textContent = '';
+  if (!name) { if (errEl) errEl.textContent = '역할 이름을 입력해 주세요.'; input.focus(); return; }
+  if (name.length > ROLE_NAME_MAX) { if (errEl) errEl.textContent = '역할 이름은 ' + ROLE_NAME_MAX + '자까지 쓸 수 있습니다.'; return; }
+  var dup = false;
+  db.roles.forEach(function (r) { if (r.name === name && r.name !== oldName) dup = true; });
+  if (dup) { if (errEl) errEl.textContent = '같은 이름의 역할이 이미 있습니다.'; return; }
+  var now = nowISO();
+  if (oldName) {
+    var rec = roleEntry(oldName);
+    if (!rec) { closeModal(); render(); return; }
+    if (name !== oldName) renameRole(oldName, name);
+    rec.color = color;
+    db.rolesUpdatedAt = now;
+    saveDb();
+    closeModal();
+    render();
+    toast(name !== oldName ? '역할 이름을 바꾸고, 이 역할의 일정도 함께 옮겼습니다.' : '역할 색상을 바꿨습니다.', 'ok');
+  } else {
+    db.roles.push({ name: name, color: color });
+    db.rolesUpdatedAt = now;
+    saveDb();
+    closeModal();
+    render();
+    toast('역할을 추가했습니다.', 'ok');
+  }
+}
+function renameRole(oldName, newName) {
+  var now = nowISO();
+  db.roles.forEach(function (r) { if (r.name === oldName) r.name = newName; });
+  db.tasks.forEach(function (t) { if (t && t.role === oldName) { t.role = newName; t.updatedAt = now; } });
+  db.weekly.forEach(function (w) { if (w && w.role === oldName) { w.role = newName; w.updatedAt = now; } });
+  if (state.weekRole === oldName) state.weekRole = newName;
+  if (state.mineRole === oldName) state.mineRole = newName;
+  if (state.cellCtx && state.cellCtx.role === oldName) state.cellCtx.role = newName;
+}
+function moveRoleEntries(from, to) {
+  var now = nowISO(), n = 0;
+  db.tasks.forEach(function (t) { if (t && t.role === from) { t.role = to; t.updatedAt = now; n++; } });
+  db.weekly.forEach(function (w) { if (w && w.role === from) { w.role = to; w.updatedAt = now; n++; } });
+  return n;
+}
+function moveRole(name, dir) {
+  var i = -1;
+  db.roles.forEach(function (r, idx) { if (r.name === name) i = idx; });
+  var j = i + dir;
+  if (i < 0 || j < 0 || j >= db.roles.length) return;
+  var tmp = db.roles[j];
+  db.roles[j] = db.roles[i];
+  db.roles[i] = tmp;
+  db.rolesUpdatedAt = nowISO();
+  saveDb();
+  render();
+}
+function dropRole(name) {
+  db.roles = db.roles.filter(function (r) { return r.name !== name; });
+  if (!db.roles.length) db.roles = ensureRoles(null);
+  if (state.weekRole === name) state.weekRole = (db.roles[1] || db.roles[0] || { name: '' }).name;
+  if (state.mineRole === name) state.mineRole = '전체';
+  db.rolesUpdatedAt = nowISO();
+  saveDb();
+}
+function openRoleDelete(name) {
+  if (db.roles.length <= 1) { toast('역할은 최소 한 개는 남겨 두어야 합니다.', 'error'); return; }
+  var u = roleUsage(name);
+  state.roleCtx = { name: name };
+  if (!u.tasks && !u.weekly) {
+    confirmAction('<b>' + esc(name) + '</b> 역할을 목록에서 지웁니다.<br>이 역할로 등록된 일정은 없습니다.', function () {
+      dropRole(name);
+      state.roleCtx = null;
+      render();
+      toast('역할을 삭제했습니다.', 'ok');
+    }, { danger: true, yes: '삭제', title: '역할 삭제' });
+    return;
+  }
+  var others = db.roles.filter(function (r) { return r.name !== name; });
+  var opts = others.map(function (r) { return '<option value="' + esc(r.name) + '">' + esc(r.name) + '</option>'; }).join('');
+  openModal({
+    title: '역할 삭제',
+    body: '<p class="confirm-msg"><b>' + esc(name) + '</b> 역할에 공식 일정 <b>' + u.tasks + '건</b>, 주간 계획 <b>' + u.weekly + '건</b>이 있습니다.<br>이 기록을 어떻게 할까요?</p>' +
+      '<div class="check-row"><input type="radio" name="roleDelMode" id="rdMove" value="move" checked><label for="rdMove">다른 역할로 옮기기</label></div>' +
+      '<div class="field" style="margin:2px 0 12px 27px" id="roleMoveWrap"><select class="select" id="roleMoveTo">' + opts + '</select></div>' +
+      '<div class="check-row"><input type="radio" name="roleDelMode" id="rdDrop" value="drop"><label for="rdDrop">이 역할의 일정·주간 계획도 함께 삭제</label></div>' +
+      '<p class="hint" style="margin:8px 0 0">함께 삭제한 기록은 공유 저장소에서도 지워집니다. 옮기면 기록은 그대로 남고 역할만 바뀝니다.</p>',
+    footer: '<button type="button" class="btn btn-ghost" data-act="modal-close">취소</button>' +
+      '<button type="button" class="btn btn-danger" data-act="role-del-confirm">역할 삭제</button>',
+    onMount: function (m) {
+      qsa('input[name="roleDelMode"]', m).forEach(function (rd) {
+        on(rd, 'change', function () {
+          var wrap = qs('#roleMoveWrap', m);
+          var sel = qs('#roleMoveTo', m);
+          var isMove = qs('input[name="roleDelMode"]:checked', m).value === 'move';
+          if (wrap) wrap.style.opacity = isMove ? '1' : '.45';
+          if (sel) sel.disabled = !isMove;
+        });
+      });
+    }
+  });
+}
+
+/* ────────────────────────── 라. 월간 계획 ────────────────────────── */
 function monthItems(date) {
   return db.monthly.filter(function (m) { return m.date === date; }).sort(byCreated);
 }
@@ -2736,6 +3026,16 @@ function mergeSnapshot(remote) {
     out[c] = finalizeMerged(map, tm);
     out.trash[c] = trashToArray(tm);
   });
+  /* 역할 목록은 한 덩어리로 다룬다 — 더 최근에 바뀐 쪽(rolesUpdatedAt)을 따른다. */
+  var remoteRolesAt = Date.parse((r && r.rolesUpdatedAt) || '') || 0;
+  var localRolesAt = Date.parse(db.rolesUpdatedAt || '') || 0;
+  if (r && Array.isArray(r.roles) && r.roles.length && remoteRolesAt > localRolesAt) {
+    out.roles = ensureRoles(r.roles);
+    out.rolesUpdatedAt = txt(r.rolesUpdatedAt);
+  } else {
+    out.roles = ensureRoles(db.roles);
+    out.rolesUpdatedAt = txt(db.rolesUpdatedAt);
+  }
   return out;
 }
 function buildSyncPayload() {
@@ -2753,6 +3053,8 @@ function buildSyncPayload() {
     monthly: db.monthly,
     links: db.links,
     docs: docs,
+    roles: db.roles,
+    rolesUpdatedAt: db.rolesUpdatedAt || '',
     trash: {
       tasks: db.trash.tasks, weekly: db.trash.weekly, monthly: db.trash.monthly,
       links: db.trash.links, docs: db.trash.docs
@@ -2891,7 +3193,7 @@ function exportData(includePersonal, includeCounsel) {
     exportedAt: new Date().toISOString(),
     data: {
       tasks: db.tasks, weekly: db.weekly, monthly: db.monthly,
-      links: db.links, docs: db.docs, trash: db.trash
+      links: db.links, docs: db.docs, roles: db.roles, rolesUpdatedAt: db.rolesUpdatedAt || '', trash: db.trash
     }
   };
   if (includeCounsel) payload.data.counsel = db.counsel;
@@ -3031,7 +3333,7 @@ function openSettings() {
     '<div class="storage-bar"><i style="width:' + pct + '%"></i></div>' +
     '<p class="hint">' + fmtBytes(usage) + ' 사용 중 (브라우저 한도 약 5MB) · ' +
     (STORAGE_OK ? 'localStorage 사용 가능' : '<b style="color:var(--red)">저장이 차단됨 — 새로고침하면 자료가 사라집니다</b>') + '</p>' +
-    '<p class="hint" style="margin-top:6px">앱처럼 쓰기: 휴대폰 브라우저 메뉴에서 <b>홈 화면에 추가</b>를 누르면 전체 화면 앱으로 열립니다.</p>' +
+    '<p class="hint" style="margin-top:6px">앱처럼 쓰기: 휴대폰 브라우저 메뉴에서 <b>홈 화면에 추가</b>를 누르면 전체 화면 앱으로 열립니다. (안드로이드 크롬에서는 주소창 옆 설치 버튼이나 메뉴의 <b>앱 설치</b>로도 됩니다.)</p>' +
     '<p class="hint" style="margin-top:6px">버전 1.0 · 전교조 광주지부 업무수첩 · 데이터는 이 브라우저 안에 저장됩니다.</p>' +
     '</div>' +
     '<div class="set-sec"><h4>캐릭터 · 색감</h4>' +
@@ -3139,7 +3441,7 @@ function toggleTask(id, isPersonal) {
 function openTaskModal(role, id, time) {
   var rec = id ? findIn('tasks', id) : null;
   var t0 = rec ? taskTime(rec) : txt(time);
-  var d = rec || { date: state.today, role: role || state.weekRole || ROLES[1], text: '', time: t0 };
+  var d = rec || { date: state.today, role: role || state.weekRole || ROLES[1] || ROLES[0] || '', text: '', time: t0 };
   var sub = rec ? '' : '<span class="tiny muted">' + esc(fmtKo(d.date)) + ' · ' + esc(d.role) + (t0 ? ' · ' + esc(t0) : ' · 시간 미정') + '</span>';
   openModal({
     title: rec ? '할 일 수정' : '할 일 추가',
@@ -3322,6 +3624,50 @@ function handleAction(act, el, ev) {
     case 'day-next': state.today = addDays(state.today, 1); render(); break;
     case 'day-today': state.today = todayYmd(); render(); break;
     case 'mine-role': state.mineRole = role || '전체'; render(); break;
+    case 'role-new': openRoleModal(''); break;
+    case 'role-edit': openRoleModal(role); break;
+    case 'role-del': openRoleDelete(role); break;
+    case 'role-up': moveRole(role, -1); break;
+    case 'role-down': moveRole(role, 1); break;
+    case 'role-save': saveRoleForm(byId('modalRoot'), state.roleCtx && state.roleCtx.name); break;
+    case 'role-swatch': {
+      var col = el.getAttribute('data-color') || '';
+      var rm = byId('modalRoot');
+      var colInput = qs('#roleColor', rm);
+      if (colInput) colInput.value = col;
+      qsa('.rm-swatch', rm).forEach(function (b) { b.classList.toggle('on', b === el); });
+      var rDot = qs('#roleDot', rm);
+      if (rDot) rDot.style.setProperty('--rc', col);
+      break;
+    }
+    case 'role-del-confirm': {
+      var delName = state.roleCtx && state.roleCtx.name;
+      if (!delName) { closeModal(); break; }
+      var mm = byId('modalRoot');
+      var modeEl = qs('input[name="roleDelMode"]:checked', mm);
+      var mode = modeEl ? modeEl.value : 'move';
+      var targetEl = qs('#roleMoveTo', mm);
+      var target = targetEl ? targetEl.value : '';
+      var moved = 0, dropped = 0;
+      closeModal();
+      if (mode === 'drop') {
+        db.tasks.slice().forEach(function (t) {
+          if (t && t.role === delName) { trashItem('tasks', t.id); dropped++; }
+        });
+        db.weekly.slice().forEach(function (w) {
+          if (w && w.role === delName) { trashItem('weekly', w.id); dropped++; }
+        });
+      } else if (target && target !== delName) {
+        moved = moveRoleEntries(delName, target);
+      }
+      dropRole(delName);
+      state.roleCtx = null;
+      render();
+      toast('역할을 삭제했습니다.' +
+        (moved ? ' 기록 ' + moved + '건을 ' + target + '(으)로 옮겼습니다.' : '') +
+        (dropped ? ' 기록 ' + dropped + '건도 함께 지웠습니다.' : ''), 'ok');
+      break;
+    }
     case 'pnew': openPersonalModal(''); break;
     case 'task-new': openTaskModal(role, '', ''); break;
     case 'tcell': openTaskModal(role, '', el.getAttribute('data-time') || ''); break;
@@ -3675,8 +4021,16 @@ function initSettingsForce() {
     });
   });
 }
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () { /* 설치를 지원하지 않는 브라우저에서도 앱은 그대로 동작합니다. */ });
+  });
+}
 function boot() {
   bindGlobalEvents();
+  registerServiceWorker();
   if (typeof window.innerWidth === 'number' && window.innerWidth < 760) state.weekMode = 'day';
   initSettings().then(function () {
     loadSyncPrefs();
