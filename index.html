@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>전교조 광주지부 업무수첩</title>
-<meta name="description" content="전교조 광주지부 사무국 업무수첩 — 오늘 할 일, 주간·월간 계획, 업무링크, 정보실, 교권상담실을 한 곳에서.">
+<meta name="description" content="전교조 광주지부 사무국 업무수첩 — 전체 일정·내 일정, 주간·월간 계획, 업무링크, 정보실, 교권상담실을 한 곳에서.">
 <meta name="theme-color" content="#0c7691">
 <meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
@@ -240,7 +240,7 @@ svg{width:1em;height:1em;flex-shrink:0}
   border-top:1px solid var(--line);padding:5px 2px calc(4px + var(--safe-b));
   backdrop-filter:blur(8px);box-shadow:0 -2px 14px rgba(30,55,75,.07);
 }
-.bn-inner{display:grid;grid-template-columns:repeat(7,1fr);max-width:560px;margin:0 auto}
+.bn-inner{display:grid;grid-template-columns:repeat(8,1fr);max-width:620px;margin:0 auto}
 .bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 1px;border-radius:9px;color:#8f9aa0;font-size:10px;font-weight:600;letter-spacing:-.03em;min-height:50px;justify-content:center}
 .bn-item svg{width:20px;height:20px}
 .bn-item.active{color:var(--teal-700);background:var(--teal-50)}
@@ -327,7 +327,7 @@ svg{width:1em;height:1em;flex-shrink:0}
 .seg button{padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:650;color:var(--muted)}
 .seg button.active{background:#fff;color:var(--teal-700);box-shadow:var(--shadow-sm)}
 
-/* ───────── 오늘 할 일 ───────── */
+/* ───────── 전체 일정 ───────── */
 .datebar{
   display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;
   padding:8px 9px;box-shadow:var(--shadow-sm);margin-bottom:12px;flex-wrap:wrap
@@ -376,7 +376,7 @@ svg{width:1em;height:1em;flex-shrink:0}
 .add-input:focus{outline:none;background:#fff;border-color:var(--teal-600);box-shadow:0 0 0 3px rgba(13,125,153,.11)}
 .addrow .icon-btn{background:var(--teal-50);color:var(--teal-700);width:36px;height:36px;border-radius:8px}
 
-/* 오늘 할 일 — 시간 × 직책 표 */
+/* 전체 일정 — 시간 × 직책 표 */
 .tt-hint{display:flex;align-items:flex-start;gap:5px;margin:0 2px 8px;font-size:11.5px;line-height:1.5;color:var(--muted)}
 .tt-hint svg{width:13px;height:13px;margin-top:1.5px;flex-shrink:0;color:var(--teal-600)}
 .tt-hint b{color:var(--ink2);font-weight:700}
@@ -432,6 +432,40 @@ svg{width:1em;height:1em;flex-shrink:0}
   .tt tbody th{font-size:10px;padding:6px 1px}
   .tt-hint{font-size:11px}
 }
+
+/* 내 일정 — 공식 일정(왼쪽) + 개인 TO DO(오른쪽) */
+.mine-grid{display:grid;gap:12px;grid-template-columns:1fr;align-items:start}
+@media (min-width:900px){.mine-grid{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr)}}
+.card.official{border-top:3px solid var(--teal)}
+.card.mine-private{border-style:dashed;border-color:#dcd3c2;background:linear-gradient(180deg,#fffdf7,#fff);border-top:3px solid var(--navy)}
+.mine-head{display:flex;align-items:center;gap:7px;margin-bottom:2px;flex-wrap:wrap}
+.mine-head h3{font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+.mine-head .count{margin-left:auto}
+.mine-sub{font-size:11.5px;color:var(--muted);line-height:1.55;margin:2px 0 9px}
+.mine-sub b{color:var(--ink2)}
+.mine-chips{margin:0 0 8px}
+.chip .cdot{width:6px;height:6px;border-radius:50%;background:var(--rc,var(--teal));flex-shrink:0}
+.chip.active .cdot{background:#fff}
+.off-list{display:flex;flex-direction:column;margin:0}
+.off-item{display:flex;align-items:flex-start;gap:8px;padding:7px 2px;border-bottom:1px solid var(--line2)}
+.off-item:last-child{border-bottom:0}
+.off-time{flex:0 0 42px;width:42px;font-size:11px;font-weight:800;color:var(--teal-700);letter-spacing:-.01em;padding-top:4px;font-variant-numeric:tabular-nums}
+.off-time.all{color:var(--muted);font-weight:700;font-size:10.5px}
+.off-item .check{width:19px;height:19px;border-radius:5px;margin-top:3px}
+.off-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left;padding:1px 0;min-height:24px}
+.off-text{font-size:13.5px;line-height:1.45;color:var(--ink);white-space:pre-line;word-break:break-word}
+.off-item.done .off-text{color:#9aa5a0;text-decoration:line-through;text-decoration-color:#d8cfbe}
+.off-body:hover .off-text{color:var(--teal-700)}
+.off-meta{display:flex}
+.off-role{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--rc,var(--teal));
+  background:#f6f8f7;border:1px solid var(--line2);border-radius:5px;padding:1px 5px}
+.off-role::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rc,var(--teal))}
+.p-body{flex:1;min-width:0}
+.ptime{font-size:10px;font-weight:800;color:#5e7f8a;background:#e6f6fb;border-radius:4px;padding:1px 4px;margin-right:4px;
+  font-variant-numeric:tabular-nums;vertical-align:.5px}
+.mine-empty{padding:14px 2px 12px;font-size:12.5px;color:var(--muted);line-height:1.65}
+.mine-empty b{color:var(--ink2)}
+.mine-foot{display:flex;justify-content:flex-end;margin-top:6px}
 
 /* ───────── 주간 ───────── */
 .week-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
@@ -912,6 +946,7 @@ var state = {
   scopes: { today: true, week: true, month: true, links: true, docs: true, counsel: true },
   linkFilter: '전체',
   docFilter: '전체',
+  mineRole: '전체',
   counselType: '전체',
   counselTimer: null,
   focusSel: null
@@ -1052,6 +1087,7 @@ function svg(inner, extra) {
 }
 var ICON = {
   today: svg('<rect x="3.6" y="4.6" width="16.8" height="15.8" rx="3"/><path d="M8 3.2v2.8M16 3.2v2.8M8.6 12.9l2.3 2.3 4.3-4.7"/>'),
+  mine: svg('<circle cx="9.4" cy="8.1" r="3.2"/><path d="M3.9 19.6c0-3.1 2.5-5.3 5.5-5.3 1.1 0 2 .2 2.8.7"/><path d="M14.8 14.2l2.1 2.1 3.9-4.3"/>'),
   week: svg('<rect x="3.6" y="4.6" width="16.8" height="15.8" rx="3"/><path d="M8 3.2v2.8M16 3.2v2.8M3.6 9.4h16.8M8 12.9h.01M12 12.9h.01M16 12.9h.01M8 16.6h.01M12 16.6h.01M16 16.6h.01"/>'),
   month: svg('<rect x="3.6" y="4.6" width="16.8" height="15.8" rx="3"/><path d="M8 3.2v2.8M16 3.2v2.8M3.6 9.4h16.8M7.4 13.1h3.4M7.4 16.7h6.2"/>'),
   links: svg('<path d="M10.3 13.7a3.7 3.7 0 0 0 5.3 0l2.2-2.2a3.7 3.7 0 1 0-5.3-5.3l-1.2 1.2"/><path d="M13.7 10.3a3.7 3.7 0 0 0-5.3 0l-2.2 2.2a3.7 3.7 0 1 0 5.3 5.3l1.2-1.2"/>'),
@@ -1078,7 +1114,8 @@ var ICON = {
   shield: svg('<path d="M12 3.4l7.2 2.7v5.4c0 4.3-3 7.5-7.2 9-4.2-1.5-7.2-4.7-7.2-9V6.1z"/>')
 };
 var TABS = [
-  { id: 'today', label: '오늘 할 일', short: '오늘', icon: ICON.today },
+  { id: 'today', label: '전체 일정', short: '전체', icon: ICON.today },
+  { id: 'mine', label: '내 일정', short: '내일정', icon: ICON.mine },
   { id: 'week', label: '주간 계획', short: '주간', icon: ICON.week },
   { id: 'month', label: '월간 계획', short: '월간', icon: ICON.month },
   { id: 'links', label: '업무링크', short: '링크', icon: ICON.links },
@@ -1216,6 +1253,7 @@ function render(focusSel) {
   var html = '';
   switch (state.tab) {
     case 'today': html = viewToday(); break;
+    case 'mine': html = viewMine(); break;
     case 'week': html = viewWeek(); break;
     case 'month': html = viewMonth(); break;
     case 'links': html = viewLinks(); break;
@@ -1263,7 +1301,7 @@ function emptyBox(msg, icon) {
   return '<div class="empty"><div class="em-ico">' + (icon || ICON.today) + '</div>' + msg + '</div>';
 }
 
-/* ────────────────────────── 가. 오늘 할 일 ────────────────────────── */
+/* ────────────────────────── 가. 전체 일정 ────────────────────────── */
 /* 행 = 시간, 열 = 직책 인 타임테이블. 일정에 time('HH:MM')이 있으면 그 시간 행에, 없으면 맨 위 '종일' 행에 놓는다. */
 var TT_START = 9, TT_END = 18;   /* 늘 보여 주는 기본 시간대(09:00~18:00). 이 밖의 일정은 행이 자동으로 늘어난다. */
 function taskTime(t) {
@@ -1332,37 +1370,70 @@ function slotCellHTML(day, role, hour) {
     ' tabindex="0" role="button" aria-label="' + esc(when + ' ' + role + ' 할 일 추가') + '">' +
     list.map(function (t) { return chipHTML(t, hour); }).join('') + '</td>';
 }
-function viewToday() {
+function dateBarHTML(isToday, forMine) {
   var day = state.today;
-  var isToday = day === todayYmd();
-  var all = tasksOn(day);
-  var done = all.length - openTaskCount(all);
-  var pct = all.length ? Math.round(done / all.length * 100) : 0;
-  var pt = personal.tasks.filter(function (t) { return t.date === day; })
-    .sort(function (a, b) { if (!!a.done !== !!b.done) return a.done ? 1 : -1; return byCreated(a, b); });
-  var pDone = pt.length - openTaskCount(pt);
-  var roles = dayRoles(day);
-  var hours = slotHours(day);
-  var nowH = isToday ? new Date().getHours() : -1;
-  var unscheduled = all.filter(function (t) { return taskHour(t) === null; }).length;
-
-  var h = '';
-  h += '<div class="view-head"><div><div class="view-title">오늘 할 일</div>' +
-    '<p class="view-sub today-sub">' + fmtKo(day) + ' · 시간 × 직책 업무 ' + all.length + '건</p></div>' +
-    '<div class="row" style="gap:5px">' +
-    '<button type="button" class="btn btn-sm btn-soft" data-act="task-new">' + ICON.plus + ' 할 일 추가</button>' +
-    '</div></div>';
-
-  h += '<div class="datebar">' +
+  return '<div class="datebar">' +
     '<button type="button" class="dnav" data-act="day-prev" aria-label="이전 날">' + ICON.chevL + '</button>' +
     '<div class="date-main"><div class="d1">' + fmtKo(day) + (isToday ? ' <span class="badge">오늘</span>' : '') + '</div>' +
-    '<div class="d2">' + (isToday ? '오늘 업무를 정리합니다' : '선택한 날짜의 업무입니다') + '</div></div>' +
+    '<div class="d2">' + (isToday ? (forMine ? '오늘 내 일정을 정리합니다' : '오늘 업무를 정리합니다') : '선택한 날짜의 업무입니다') + '</div></div>' +
     '<button type="button" class="dnav" data-act="day-next" aria-label="다음 날">' + ICON.chevR + '</button>' +
     '<div class="dbar-tools">' +
     '<input type="date" class="date-picker" id="dayPicker" value="' + esc(day) + '" aria-label="달력에서 날짜 찾기">' +
     '<button type="button" class="btn btn-sm" data-act="day-today">오늘로</button>' +
     '<span class="tiny muted" style="margin-left:auto">' + (isToday ? '' : '오늘과 ' + diffDays(day) + '일 차이') + '</span>' +
     '</div></div>';
+}
+function personalOn(date) {
+  return personal.tasks.filter(function (t) { return t.date === date; })
+    .sort(function (a, b) {
+      if (!!a.done !== !!b.done) return a.done ? 1 : -1;
+      var ta = taskTime(a), tb = taskTime(b);
+      if (ta !== tb) return ta < tb ? -1 : 1;
+      return byCreated(a, b);
+    });
+}
+/* 내 일정 — 공식 일정 한 줄 */
+function officialRowHTML(t) {
+  var tm = taskTime(t);
+  return '<li class="off-item' + (t.done ? ' done' : '') + '">' +
+    '<span class="off-time' + (tm ? '' : ' all') + '">' + esc(tm || '종일') + '</span>' +
+    '<button type="button" class="check' + (t.done ? ' on' : '') + '" data-act="toggle" data-id="' + esc(t.id) + '" role="checkbox" aria-checked="' + (t.done ? 'true' : 'false') + '" aria-label="' + esc(txt(t.text) + ' 완료 표시') + '">' + ICON.check + '</button>' +
+    '<button type="button" class="off-body" data-act="edit" data-id="' + esc(t.id) + '" title="눌러서 수정">' +
+    '<span class="off-text">' + esc(t.text) + '</span>' +
+    '<span class="off-meta"><span class="off-role" style="--rc:' + roleColor(t.role) + '">' + esc(t.role) + '</span></span>' +
+    '</button></li>';
+}
+/* 내 일정 — 개인 할 일 한 줄 */
+function personalItemHTML(t) {
+  var tm = taskTime(t);
+  return '<li class="task-item' + (t.done ? ' done' : '') + '">' +
+    '<button type="button" class="check' + (t.done ? ' on' : '') + '" data-act="ptoggle" data-id="' + esc(t.id) + '" aria-label="완료 표시" aria-pressed="' + (t.done ? 'true' : 'false') + '">' + ICON.check + '</button>' +
+    '<div class="p-body"><span class="ttext">' + (tm ? '<span class="ptime">' + esc(tm) + '</span>' : '') + esc(t.text) + '</span></div>' +
+    '<span class="row-actions">' +
+    '<button type="button" class="icon-btn" data-act="pedit" data-id="' + esc(t.id) + '" aria-label="수정">' + ICON.edit + '</button>' +
+    '<button type="button" class="icon-btn danger" data-act="pdel" data-id="' + esc(t.id) + '" aria-label="삭제">' + ICON.trash + '</button>' +
+    '</span></li>';
+}
+function viewToday() {
+  var day = state.today;
+  var isToday = day === todayYmd();
+  var all = tasksOn(day);
+  var done = all.length - openTaskCount(all);
+  var pct = all.length ? Math.round(done / all.length * 100) : 0;
+  var roles = dayRoles(day);
+  var hours = slotHours(day);
+  var nowH = isToday ? new Date().getHours() : -1;
+  var unscheduled = all.filter(function (t) { return taskHour(t) === null; }).length;
+
+  var h = '';
+  h += '<div class="view-head"><div><div class="view-title">전체 일정</div>' +
+    '<p class="view-sub today-sub">' + fmtKo(day) + ' · 시간 × 직책 공식 일정 ' + all.length + '건</p></div>' +
+    '<div class="row" style="gap:5px">' +
+    '<button type="button" class="btn btn-sm btn-soft" data-act="task-new">' + ICON.plus + ' 공식 일정 추가</button>' +
+    '<button type="button" class="btn btn-sm" data-act="go" data-tab="mine">내 일정 →</button>' +
+    '</div></div>';
+
+  h += dateBarHTML(isToday, false);
 
   h += '<div class="sum-line"><span>완료 <b>' + done + '</b>/' + all.length + '</span>' +
     '<div class="progress"><i style="width:' + pct + '%"></i></div>' +
@@ -1394,18 +1465,82 @@ function viewToday() {
 
   h += '</tbody></table></div>';
 
-  h += '<section class="card private" style="margin-top:12px">' +
-    '<div class="private-head"><h3>TO DO LIST</h3><span class="badge navy">나만 보기</span>' +
-    '<span class="count" style="margin-left:auto">' + (pt.length ? pDone + '/' + pt.length : '0') + '</span></div>' +
-    '<p class="private-sub">이 목록은 공용 업무와 <b>분리</b>되어 이 기기 브라우저에만 저장됩니다. 데이터 내보내기에서 포함 여부를 고를 수 있습니다.</p>' +
+  return h;
+}
+/* ── 내 일정: 공식 일정(왼쪽)과 개인 TO DO(오른쪽) ── */
+function viewMine() {
+  var day = state.today;
+  var isToday = day === todayYmd();
+  var all = tasksOn(day).slice().sort(function (a, b) {
+    var ta = taskTime(a), tb = taskTime(b);
+    if (ta !== tb) return ta < tb ? -1 : 1;
+    var ra = ROLES.indexOf(a.role), rb = ROLES.indexOf(b.role);
+    if (ra !== rb) return ra - rb;
+    if (!!a.done !== !!b.done) return a.done ? 1 : -1;
+    return byCreated(a, b);
+  });
+  var done = all.length - openTaskCount(all);
+  var used = [];
+  all.forEach(function (t) { if (used.indexOf(t.role) < 0) used.push(t.role); });
+  if (state.mineRole !== '전체' && used.indexOf(state.mineRole) < 0) state.mineRole = '전체';
+  var shown = state.mineRole === '전체' ? all : all.filter(function (t) { return t.role === state.mineRole; });
+  var pt = personalOn(day);
+  var pDone = pt.length - openTaskCount(pt);
+
+  var h = '';
+  h += '<div class="view-head"><div><div class="view-title">내 일정</div>' +
+    '<p class="view-sub today-sub">' + fmtKo(day) + ' · 공식 일정 ' + all.length + '건 · 내 할 일 ' + pt.length + '건</p></div>' +
+    '<div class="row" style="gap:5px">' +
+    '<button type="button" class="btn btn-sm btn-soft" data-act="pnew">' + ICON.plus + ' 개인 일정 추가</button>' +
+    '</div></div>';
+
+  h += dateBarHTML(isToday, true);
+
+  h += '<div class="mine-grid">';
+
+  /* 왼쪽 — 공유된 공식 일정 */
+  h += '<section class="card official" aria-labelledby="mineOffTitle">' +
+    '<div class="mine-head"><h3 id="mineOffTitle">공유된 공식 일정</h3><span class="badge">공용</span>' +
+    '<span class="count' + (all.length && !openTaskCount(all) ? ' full' : '') + '">' + done + '/' + all.length + '</span></div>' +
+    '<p class="mine-sub">전체 일정에 등록된 공식 일정을 시간순으로 보여 줍니다. 동그라미를 누르면 완료 표시, 내용을 누르면 수정할 수 있습니다.</p>';
+
+  if (used.length) {
+    h += '<div class="chips mine-chips">' +
+      '<button type="button" class="chip' + (state.mineRole === '전체' ? ' active' : '') + '" data-act="mine-role" data-role="전체">' +
+      '전체 <span class="n">' + all.length + '</span></button>';
+    used.forEach(function (r) {
+      var n = all.filter(function (t) { return t.role === r; }).length;
+      h += '<button type="button" class="chip' + (state.mineRole === r ? ' active' : '') + '" data-act="mine-role" data-role="' + esc(r) + '" style="--rc:' + roleColor(r) + '">' +
+        '<span class="cdot"></span>' + esc(r) + ' <span class="n">' + n + '</span></button>';
+    });
+    h += '</div>';
+  }
+
+  if (!all.length) {
+    h += '<div class="mine-empty">이 날짜에 공유된 공식 일정이 없습니다.<br><b>전체 일정</b> 탭에서 시간·직책 칸을 눌러 추가할 수 있습니다.</div>' +
+      '<div class="mine-foot"><button type="button" class="btn btn-sm" data-act="go" data-tab="today">전체 일정 열기 →</button></div>';
+  } else if (!shown.length) {
+    h += '<div class="mine-empty">선택한 직책의 공식 일정은 없습니다.</div>';
+  } else {
+    h += '<ul class="off-list">' + shown.map(officialRowHTML).join('') + '</ul>';
+  }
+  h += '</section>';
+
+  /* 오른쪽 — 개인 일정 · TO DO */
+  h += '<section class="card mine-private" aria-labelledby="minePrivTitle">' +
+    '<div class="mine-head"><h3 id="minePrivTitle">개인 일정 · TO DO</h3><span class="badge navy">나만 보기</span>' +
+    '<span class="count">' + (pt.length ? pDone + '/' + pt.length : '0') + '</span></div>' +
+    '<p class="mine-sub">공식 일정이 아닌 내 할 일을 자유롭게 적습니다. 이 목록은 이 기기 브라우저에만 저장되고 <b>공유 저장소·Apps Script로 보내지 않습니다.</b></p>' +
     '<ul class="tasklist">' +
-    (pt.length ? pt.map(function (t) { return taskItemHTML(t, 'p'); }).join('')
+    (pt.length ? pt.map(personalItemHTML).join('')
       : '<li class="tiny muted" style="padding:3px 2px 6px">개인적으로 챙길 일을 적어 두세요. (예: 병원 예약, 개인 서류 제출)</li>') +
     '</ul>' +
     '<div class="addrow"><input class="add-input" data-add="personal" placeholder="나만 볼 할 일 추가" enterkeyhint="done" aria-label="개인 할 일">' +
     '<button type="button" class="icon-btn" data-act="add-personal" aria-label="추가">' + ICON.plus + '</button></div>' +
+    '<div class="mine-foot"><button type="button" class="linkish" data-act="pnew">시간·날짜 지정해 추가</button></div>' +
     '</section>';
 
+  h += '</div>';
   return h;
 }
 function diffDays(day) {
@@ -2358,12 +2493,12 @@ function searchResultsHTML() {
     });
     personal.tasks.forEach(function (t) {
       if (matchAll(t.text, terms)) {
-        items.push('<button type="button" class="result-item" data-act="jump" data-tab="today" data-date="' + esc(t.date) + '">' +
+        items.push('<button type="button" class="result-item" data-act="jump" data-tab="mine" data-date="' + esc(t.date) + '">' +
           '<div class="r1">' + hl(t.text, q) + '</div>' +
-          '<div class="r2"><span class="badge navy">나만 보기</span><span>' + esc(fmtKoShort(t.date)) + '</span></div></button>');
+          '<div class="r2"><span class="badge navy">개인 일정</span><span>' + esc(fmtKoShort(t.date)) + '</span></div></button>');
       }
     });
-    if (items.length) groups.push({ label: '오늘 할 일', n: items.length, items: items });
+    if (items.length) groups.push({ label: '일정 · 할 일', n: items.length, items: items });
   }
   if (state.scopes.week) {
     var wi = [];
@@ -2441,7 +2576,7 @@ function searchResultsHTML() {
 }
 function viewSearch() {
   var scopes = [
-    { k: 'today', label: '오늘 할 일' }, { k: 'week', label: '주간 계획' }, { k: 'month', label: '월간 계획' },
+    { k: 'today', label: '일정·할 일' }, { k: 'week', label: '주간 계획' }, { k: 'month', label: '월간 계획' },
     { k: 'links', label: '업무링크' }, { k: 'docs', label: '정보실' }, { k: 'counsel', label: '교권상담실' }
   ];
   var h = '';
@@ -2461,9 +2596,9 @@ function jumpTo(el) {
   var tab = el.getAttribute('data-tab');
   var date = el.getAttribute('data-date') || '';
   var id = el.getAttribute('data-id') || '';
-  if (tab === 'today') {
+  if (tab === 'today' || tab === 'mine') {
     state.today = date || todayYmd();
-    setTab('today');
+    setTab(tab);
   } else if (tab === 'week') {
     state.week = weekStartOf(date || todayYmd());
     state.weekDay = date || todayYmd();
@@ -2800,7 +2935,7 @@ function openGuide() {
     title: '여러 명이 함께 쓰기 — 연동 안내',
     wide: true,
     body: '<div class="notice warn" style="margin-bottom:12px">' + ICON.warn +
-      '<div>공유 저장소에는 <b>공용 업무 데이터</b>만 올라갑니다. <b>TO DO LIST(나만 보기)</b>는 어떤 경우에도 서버로 보내지 않습니다.</div></div>' +
+      '<div>공유 저장소에는 <b>공용 업무 데이터</b>만 올라갑니다. <b>내 일정의 개인 일정(나만 보기)</b>은 어떤 경우에도 서버로 보내지 않습니다.</div></div>' +
       '<div class="set-sec"><h4>1. 스크립트 준비</h4><p class="sec-desc">' +
       '함께 받은 <b>ktu-gwangju-apps-script.gs</b> 파일을 열어 내용을 모두 복사합니다. ' +
       'script.google.com → 새 프로젝트 → 붙여넣기 → 저장. (파일 안내에 시트 대신 드라이브 파일에 저장하도록 되어 있습니다.)</p></div>' +
@@ -2852,7 +2987,7 @@ function openSettings() {
     '<button type="button" class="btn btn-sm btn-ghost" data-act="sync-guide">연동 안내</button>' +
     '</div>' +
     '<p class="hint" id="syncStatus" style="margin-top:8px">' + esc(syncStatusText()) + '</p>' +
-    '<p class="hint" style="margin-top:4px">' + ICON.lock + ' <b>TO DO LIST(나만 보기)</b>는 서버로 보내지 않습니다.</p>' +
+    '<p class="hint" style="margin-top:4px">' + ICON.lock + ' <b>개인 일정(나만 보기)</b>은 서버로 보내지 않습니다.</p>' +
     '</div>';
 
   body += '<div class="set-sec"><h4>암호</h4>' +
@@ -2875,7 +3010,7 @@ function openSettings() {
 
   body += '<div class="set-sec"><h4>데이터 백업</h4>' +
     '<p class="sec-desc">JSON 파일로 내보내 다른 기기에서 그대로 복원할 수 있습니다. 브라우저 저장소를 지우면 자료가 사라지니 주기적으로 백업하세요.</p>' +
-    '<div class="check-row"><input type="checkbox" id="expPersonal"><label for="expPersonal">TO DO LIST(나만 보기)도 포함</label></div>' +
+    '<div class="check-row"><input type="checkbox" id="expPersonal"><label for="expPersonal">개인 일정(나만 보기)도 포함</label></div>' +
     '<div class="check-row"><input type="checkbox" id="expCounsel" checked><label for="expCounsel">교권상담실 기록 포함</label></div>' +
     '<div class="row wrap" style="gap:6px;margin-top:9px">' +
     '<button type="button" class="btn btn-sm btn-soft" data-act="exp-json">' + ICON.download + ' 내보내기</button>' +
@@ -3061,24 +3196,38 @@ function openTaskModal(role, id, time) {
 }
 function openPersonalModal(id) {
   var rec = id ? personal.tasks.filter(function (x) { return x.id === id; })[0] : null;
+  var t0 = rec ? taskTime(rec) : '';
   openModal({
-    title: rec ? '나만 볼 할 일 수정' : '나만 볼 할 일',
+    title: rec ? '개인 일정 수정' : '개인 일정 추가',
     subtitle: '<span class="tiny muted">이 항목은 이 기기에만 저장되고 공유 저장소로 전송되지 않습니다.</span>',
     body: '<form id="pForm" autocomplete="off">' +
       '<div class="field"><label for="pDate">날짜</label><input type="date" id="pDate" class="input" value="' + esc(rec ? rec.date : state.today) + '"></div>' +
+      '<div class="field"><label for="pTime">시간 <span class="tiny muted">(선택)</span></label>' +
+      '<div class="row wrap" style="gap:10px">' +
+      '<input type="time" id="pTime" class="input" style="max-width:152px" value="' + esc(t0) + '" aria-label="시간">' +
+      '<label class="check-row" style="margin:0"><input type="checkbox" id="pNoTime"' + (t0 ? '' : ' checked') + '> 시간 미정</label></div></div>' +
       '<div class="field"><label for="pText">할 일<span class="req">*</span></label>' +
-      '<textarea id="pText" class="textarea" rows="3">' + esc(rec ? rec.text : '') + '</textarea></div>' +
+      '<textarea id="pText" class="textarea" rows="3" placeholder="예) 병원 예약, 개인 서류 제출">' + esc(rec ? rec.text : '') + '</textarea></div>' +
       '<div class="row" style="justify-content:flex-end;gap:6px">' +
       '<button type="button" class="btn" data-act="modal-close">취소</button>' +
       '<button type="submit" class="btn btn-primary">' + (rec ? '저장' : '추가') + '</button></div></form>',
     onMount: function (m) {
+      var noT = qs('#pNoTime', m), tm = qs('#pTime', m);
+      function syncTimeState() {
+        if (!tm) return;
+        tm.disabled = !!(noT && noT.checked);
+        tm.style.opacity = (noT && noT.checked) ? '.45' : '1';
+      }
+      on(noT, 'change', syncTimeState);
+      syncTimeState();
       on(qs('#pForm', m), 'submit', function (ev) {
         ev.preventDefault();
         var text = txt(qs('#pText', m).value).trim();
         if (!text) { toast('내용을 입력해 주세요.', 'error'); return; }
         var date = qs('#pDate', m).value || state.today;
-        if (rec) { rec.text = text; rec.date = date; }
-        else personal.tasks.push({ id: uid('p'), date: date, text: text, done: false, createdAt: nowISO() });
+        var tval = (noT && noT.checked) ? '' : taskTime({ time: tm ? tm.value : '' });
+        if (rec) { rec.text = text; rec.date = date; rec.time = tval; }
+        else personal.tasks.push({ id: uid('p'), date: date, time: tval, text: text, done: false, createdAt: nowISO() });
         savePersonal();
         state.today = date;
         closeModal();
@@ -3166,6 +3315,8 @@ function handleAction(act, el, ev) {
     case 'day-prev': state.today = addDays(state.today, -1); render(); break;
     case 'day-next': state.today = addDays(state.today, 1); render(); break;
     case 'day-today': state.today = todayYmd(); render(); break;
+    case 'mine-role': state.mineRole = role || '전체'; render(); break;
+    case 'pnew': openPersonalModal(''); break;
     case 'task-new': openTaskModal(role, '', ''); break;
     case 'tcell': openTaskModal(role, '', el.getAttribute('data-time') || ''); break;
     case 'add-role': {
