@@ -400,6 +400,8 @@ svg{width:1em;height:1em;flex-shrink:0}
 .tt tr.is-now td{background:#f5fbfd}
 .tt td.tt-cell{position:relative;padding:3px;cursor:pointer;transition:background .12s}
 .tt tbody td{height:46px}
+.tt tr.is-empty td{height:31px}
+.tt tr.is-empty th{padding-top:4px;padding-bottom:4px}
 .tt td.tt-cell:hover{background:#fdfaf3}
 .tt td.tt-cell::after{content:"+";position:absolute;top:0;right:5px;font-size:13px;line-height:1.2;color:#d9cfbc;opacity:0;transition:opacity .15s;pointer-events:none}
 .tt td.tt-cell:hover::after{opacity:1}
@@ -425,6 +427,7 @@ svg{width:1em;height:1em;flex-shrink:0}
   .tt thead th{font-size:10px;padding:5px 2px}
   .tt thead th .tt-n{font-size:9px}
   .tt tbody td{height:40px}
+  .tt tr.is-empty td{height:28px}
   .tchip{font-size:10.5px;padding:2px 4px 2px 3px}
   .tt tbody th{font-size:10px;padding:6px 1px}
   .tt-hint{font-size:11px}
@@ -692,6 +695,9 @@ body.modal-open{overflow:hidden}
   .main{padding-top:11px}
   .datebar{padding:7px}
   .date-main .d1{font-size:14px}
+  .view-head{gap:6px;margin-bottom:8px}
+  .view-head .today-sub{display:none}
+  .datebar .date-main .d2{display:none}
 }
 @media (max-width:380px){
   body{font-size:14.5px}
@@ -1317,7 +1323,7 @@ function chipHTML(t, hour) {
   var mt = (hour != null && tm && mins !== '00') ? '<span class="tctime">' + esc(tm) + '</span>' : '';
   return '<button type="button" class="tchip' + (t.done ? ' done' : '') + '" data-act="edit" data-id="' + esc(t.id) + '" style="--rc:' + roleColor(t.role) + '" title="' + esc((tm ? tm + ' · ' : '') + txt(t.text)) + '">' +
     '<span class="tck' + (t.done ? ' on' : '') + '" data-act="toggle" data-id="' + esc(t.id) + '" role="checkbox" aria-checked="' + (t.done ? 'true' : 'false') + '" aria-label="완료 표시">' + ICON.check + '</span>' +
-    '<span class="tct">' + mt + esc(t.text) + '</span></button>';
+    '<span class="tct">' + mt + ' ' + esc(t.text) + '</span></button>';
 }
 function slotCellHTML(day, role, hour) {
   var list = tasksInSlot(day, role, hour);
@@ -1342,7 +1348,7 @@ function viewToday() {
 
   var h = '';
   h += '<div class="view-head"><div><div class="view-title">오늘 할 일</div>' +
-    '<p class="view-sub">' + fmtKo(day) + ' · 시간 × 직책 업무 ' + all.length + '건</p></div>' +
+    '<p class="view-sub today-sub">' + fmtKo(day) + ' · 시간 × 직책 업무 ' + all.length + '건</p></div>' +
     '<div class="row" style="gap:5px">' +
     '<button type="button" class="btn btn-sm btn-soft" data-act="task-new">' + ICON.plus + ' 할 일 추가</button>' +
     '</div></div>';
@@ -1363,7 +1369,7 @@ function viewToday() {
     '<span>' + pct + '%</span>' +
     (unscheduled ? '<span class="muted">· 시간 미정 <b>' + unscheduled + '</b>건</span>' : '') + '</div>';
 
-  h += '<p class="tt-hint">' + ICON.info + '<span>행은 시간, 열은 직책입니다. 빈 칸을 누르면 <b>그 시간·직책</b>으로 바로 추가되고, 동그라미로 완료 표시합니다.</span></p>';
+  h += '<p class="tt-hint">' + ICON.info + '<span>행은 시간, 열은 직책. 빈 칸을 누르면 <b>그 시간·직책</b>으로 추가되고, 동그라미로 완료 표시합니다.</span></p>';
 
   h += '<div class="tt-wrap"><table class="tt"><caption class="sr-only">' + esc(fmtKo(day)) + ' 시간·직책별 할 일 표</caption><thead><tr><th class="tt-corner">시간</th>';
   roles.forEach(function (role) {
@@ -1379,7 +1385,9 @@ function viewToday() {
   h += '</tr>';
 
   hours.forEach(function (hr) {
-    h += '<tr class="tt-row' + (hr === nowH ? ' is-now' : '') + '"><th>' + pad2(hr) + ':00</th>';
+    var hasAny = false;
+    roles.forEach(function (role) { if (!hasAny && tasksInSlot(day, role, hr).length) hasAny = true; });
+    h += '<tr class="tt-row' + (hasAny ? '' : ' is-empty') + (hr === nowH ? ' is-now' : '') + '"><th>' + pad2(hr) + ':00</th>';
     roles.forEach(function (role) { h += slotCellHTML(day, role, hr); });
     h += '</tr>';
   });
