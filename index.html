@@ -443,7 +443,7 @@ svg{width:1em;height:1em;flex-shrink:0}
 .mine-head .count{margin-left:auto}
 .mine-sub{font-size:11.5px;color:var(--muted);line-height:1.55;margin:2px 0 9px}
 .mine-sub b{color:var(--ink2)}
-.mine-chips{margin:0 0 8px}
+.mine-chips{margin:0 0 8px;flex-wrap:wrap;overflow:visible}
 .chip .cdot{width:6px;height:6px;border-radius:50%;background:var(--rc,var(--teal));flex-shrink:0}
 .chip.active .cdot{background:#fff}
 .off-list{display:flex;flex-direction:column;margin:0}
@@ -1480,7 +1480,9 @@ function viewMine() {
     return byCreated(a, b);
   });
   var done = all.length - openTaskCount(all);
-  var used = [];
+  var used = ROLES.filter(function (r) {
+    return all.some(function (t) { return t.role === r; });
+  });
   all.forEach(function (t) { if (used.indexOf(t.role) < 0) used.push(t.role); });
   if (state.mineRole !== '전체' && used.indexOf(state.mineRole) < 0) state.mineRole = '전체';
   var shown = state.mineRole === '전체' ? all : all.filter(function (t) { return t.role === state.mineRole; });
