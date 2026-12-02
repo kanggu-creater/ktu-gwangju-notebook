@@ -2914,16 +2914,28 @@ function jumpTo(el) {
 }
 
 /* ────────────────────────── 공유 저장소 (Google Apps Script) ────────────────────────── */
+/* 기본 공유 저장소 — 간부들이 설정을 건드리지 않아도 같은 자료를 함께 쓰도록 미리 물려 둔 값.
+   · 이 기기에 저장된 설정이 아직 없을 때만 씁니다.
+   · 설정에서 주소를 지우고 저장하면 그 기기만 쓰기(해제)로 돌아갑니다. */
+var DEFAULT_SYNC = {
+  url: 'https://script.google.com/macros/s/AKfycbxAhgKV-DTVv-jdD_jwLdpdcADqI87mIZoq-Q3LrlZoS0ry3BKvX9ZhQX-dqNPVfL0SKg/exec',
+  key: 'gwangju-ktu-notebook-2026'
+};
 var sync = {
   url: '', key: '', auto: true, files: false, counsel: true,
-  status: 'off', lastAt: '', msg: '', timer: null, busy: false
+  status: 'off', lastAt: '', msg: '', timer: null, busy: false, fromDefault: false
 };
 var syncReady = false;
 
+function syncPrefSaved(name) {
+  return !!settings && Object.prototype.hasOwnProperty.call(settings, name);
+}
 function loadSyncPrefs() {
   if (!settings) return;
-  sync.url = txt(settings.syncUrl).trim();
-  sync.key = txt(settings.syncKey);
+  var urlSaved = syncPrefSaved('syncUrl');
+  sync.url = urlSaved ? txt(settings.syncUrl).trim() : DEFAULT_SYNC.url;
+  sync.key = syncPrefSaved('syncKey') ? txt(settings.syncKey) : DEFAULT_SYNC.key;
+  sync.fromDefault = !urlSaved && !!sync.url;
   sync.auto = settings.syncAuto !== false;
   sync.files = settings.syncFiles === true;
   sync.counsel = settings.syncCounsel !== false;
@@ -2931,6 +2943,7 @@ function loadSyncPrefs() {
   sync.status = sync.url ? 'idle' : 'off';
 }
 function saveSyncPrefs() {
+  sync.fromDefault = false;
   settings.syncUrl = sync.url;
   settings.syncKey = sync.key;
   settings.syncAuto = sync.auto;
@@ -2941,10 +2954,11 @@ function saveSyncPrefs() {
   paintSyncButton();
 }
 function syncConfigured() { return !!txt(sync.url).trim(); }
+function isDefaultSync() { return txt(sync.url).trim() === DEFAULT_SYNC.url; }
 function syncStatusText() {
   if (!syncConfigured()) return '공유 저장소가 연결되지 않았습니다. 이 기기 브라우저에만 저장됩니다.';
   var label = { idle: '대기', syncing: '동기화 중…', ok: '정상', error: '오류' }[sync.status] || sync.status;
-  var s = '상태: ' + label;
+  var s = (isDefaultSync() ? '지부 공용 저장소 · ' : '') + '상태: ' + label;
   if (sync.lastAt) s += ' · 마지막 동기화 ' + fmtWhen(sync.lastAt);
   if (sync.msg) s += ' · ' + sync.msg;
   return s;
@@ -3068,7 +3082,9 @@ function buildSyncPayload() {
 }
 function syncEndpoint(extra) {
   var u = txt(sync.url).trim();
-  var q = 'action=load&key=' + encodeURIComponent(sync.key || '');
+  var action = 'load';                      /* 연결 테스트는 action=ping 으로 보낸다 */
+  if (extra && extra.indexOf('action=') === 0) { action = extra.slice(7) || 'load'; extra = ''; }
+  var q = 'action=' + encodeURIComponent(action) + '&key=' + encodeURIComponent(sync.key || '');
   if (extra) q += '&' + extra;
   return u + (u.indexOf('?') >= 0 ? '&' : '?') + q;
 }
@@ -3275,8 +3291,10 @@ function openSettings() {
 
   body += '<div class="set-sec">' +
     '<h4>공유 저장소 <span class="badge ' + (syncConfigured() ? (sync.status === 'error' ? 'warn' : '') : 'gray') + '">' +
-    (syncConfigured() ? (sync.status === 'error' ? '오류' : '연결됨') : '이 기기만') + '</span></h4>' +
-    '<p class="sec-desc">Google Apps Script 웹앱 주소를 넣으면 임원 여러 명이 같은 업무 데이터를 함께 봅니다. 비워 두면 지금처럼 이 브라우저에만 저장됩니다.</p>' +
+    (syncConfigured() ? (sync.status === 'error' ? '오류' : (isDefaultSync() ? '기본 연결' : '연결됨')) : '이 기기만') + '</span></h4>' +
+    '<p class="sec-desc">' + (isDefaultSync()
+      ? '지부 공용 저장소가 미리 연결되어 있습니다. 공용 암호만 알면 바로 같은 업무 자료를 함께 보고 고칩니다. 다른 저장소로 바꾸려면 아래 주소·키를 고쳐 저장하고, 이 기기에만 쓰려면 주소를 비우고 저장하세요.'
+      : 'Google Apps Script 웹앱 주소를 넣으면 임원 여러 명이 같은 업무 데이터를 함께 봅니다. 비워 두면 지금처럼 이 브라우저에만 저장됩니다.') + '</p>' +
     '<div class="field"><label for="syncUrl">웹앱 URL</label>' +
     '<input id="syncUrl" class="input" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec" value="' + esc(sync.url) + '"></div>' +
     '<div class="field"><label for="syncKey">공유 키</label>' +
