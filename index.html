@@ -28,7 +28,7 @@
 <div class="lock" id="lockScreen">
   <div class="lock-card">
     <div class="lock-art" aria-hidden="true">
-      <img src="assets/chamdung.png" alt="" width="136" height="136" decoding="async">
+      <img src="assets/chamdung.png" alt="" width="150" height="150" decoding="async">
     </div>
     <p class="lock-eyebrow">전국교직원노동조합 광주지부</p>
     <h1>전교조 광주지부 업무수첩</h1>
@@ -159,9 +159,11 @@ svg{width:1em;height:1em;flex-shrink:0}
 }
 .lock-card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;
   background:linear-gradient(90deg,#d63a2a 0%,#f4801f 100%)}
-.lock-art{width:136px;height:136px;margin:0 auto -2px;display:block}
-.lock-art img{width:100%;height:100%;object-fit:contain;display:block;
-  filter:drop-shadow(0 8px 14px rgba(12,118,145,.18))}
+.lock-art{width:150px;height:150px;margin:-2px auto -4px;display:block;position:relative}
+.lock-art::before{content:"";position:absolute;inset:8% 0 2%;border-radius:50%;
+  background:radial-gradient(circle at 50% 46%,#e4f7fd 0%,rgba(228,247,253,0) 72%)}
+.lock-art img{position:relative;width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 8px 14px rgba(12,118,145,.16))}
 .lock-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--ktu-red);margin-bottom:5px}
 .lock-card h1{font-size:19px;font-weight:750;letter-spacing:-.03em;line-height:1.35}
 .lock-sub{font-size:12.5px;color:var(--muted);margin-top:5px}
@@ -401,7 +403,7 @@ svg{width:1em;height:1em;flex-shrink:0}
 .wcell:hover{background:#fdfaf3}
 .wcell.today{background:#f2fafc}
 .witem{
-  font-size:11.5px;line-height:1.35;color:var(--ink2);background:var(--teal-50);border-left:2px solid var(--rc,var(--teal));
+  font-size:11.5px;line-height:1.35;color:var(--ink2);background:var(--sky-soft);border-left:2px solid var(--rc,var(--teal));
   border-radius:4px;padding:2px 5px;margin-bottom:3px;white-space:pre-line;word-break:break-word;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
 }
@@ -441,7 +443,7 @@ svg{width:1em;height:1em;flex-shrink:0}
 .mcell.today .dnum .n{color:var(--teal-700)}
 .mcell .dnum .wk{font-size:9px;color:var(--muted);font-weight:600}
 .mitem{
-  font-size:10px;line-height:1.3;background:var(--teal-50);color:#0a6478;border-radius:4px;padding:1px 3px;
+  font-size:10px;line-height:1.3;background:var(--sky-soft);color:#0a6478;border-radius:4px;padding:1px 3px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%
 }
 .mitem.n2{background:#eef2f8;color:#274565}
