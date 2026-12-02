@@ -3145,7 +3145,7 @@ function openTaskModal(role, id, time) {
     title: rec ? '할 일 수정' : '할 일 추가',
     subtitle: sub || undefined,
     autofocus: false,
-    body: '<form id="taskForm" autocomplete="off">' +
+    body: '<form id="taskForm" autocomplete="off" novalidate>' +
       '<div class="inline-fields">' +
       '<div class="field"><label for="tRole">직책</label><select id="tRole" class="select">' +
       ROLES.map(function (r) { return '<option value="' + esc(r) + '"' + (r === d.role ? ' selected' : '') + '>' + esc(r) + '</option>'; }).join('') +
@@ -3181,7 +3181,9 @@ function openTaskModal(role, id, time) {
         if (!text) { toast('할 일 내용을 입력해 주세요.', 'error'); return; }
         var date = qs('#tDate', m).value || state.today;
         var role2 = qs('#tRole', m).value;
-        var tval = (noT && noT.checked) ? '' : taskTime({ time: tm ? tm.value : '' });
+        var wantTime = !(noT && noT.checked);
+        var badTime = wantTime && !!(tm && tm.validity && tm.validity.badInput);
+        var tval = wantTime ? taskTime({ time: tm ? tm.value : '' }) : '';
         if (rec) {
           rec.text = text; rec.date = date; rec.role = role2; rec.time = tval; rec.updatedAt = nowISO();
         } else {
@@ -3191,7 +3193,7 @@ function openTaskModal(role, id, time) {
         state.today = date;
         closeModal();
         render();
-        toast(rec ? '할 일을 수정했습니다.' : '할 일을 추가했습니다.', 'ok');
+        toast(badTime ? '시간을 끝까지 입력하지 않아 \'시간 미정\'으로 저장했습니다.' : (rec ? '할 일을 수정했습니다.' : '할 일을 추가했습니다.'), badTime ? '' : 'ok');
       });
     }
   });
@@ -3202,7 +3204,7 @@ function openPersonalModal(id) {
   openModal({
     title: rec ? '개인 일정 수정' : '개인 일정 추가',
     subtitle: '<span class="tiny muted">이 항목은 이 기기에만 저장되고 공유 저장소로 전송되지 않습니다.</span>',
-    body: '<form id="pForm" autocomplete="off">' +
+    body: '<form id="pForm" autocomplete="off" novalidate>' +
       '<div class="field"><label for="pDate">날짜</label><input type="date" id="pDate" class="input" value="' + esc(rec ? rec.date : state.today) + '"></div>' +
       '<div class="field"><label for="pTime">시간 <span class="tiny muted">(선택)</span></label>' +
       '<div class="row wrap" style="gap:10px">' +
@@ -3227,14 +3229,16 @@ function openPersonalModal(id) {
         var text = txt(qs('#pText', m).value).trim();
         if (!text) { toast('내용을 입력해 주세요.', 'error'); return; }
         var date = qs('#pDate', m).value || state.today;
-        var tval = (noT && noT.checked) ? '' : taskTime({ time: tm ? tm.value : '' });
+        var wantTime = !(noT && noT.checked);
+        var badTime = wantTime && !!(tm && tm.validity && tm.validity.badInput);
+        var tval = wantTime ? taskTime({ time: tm ? tm.value : '' }) : '';
         if (rec) { rec.text = text; rec.date = date; rec.time = tval; }
         else personal.tasks.push({ id: uid('p'), date: date, time: tval, text: text, done: false, createdAt: nowISO() });
         savePersonal();
         state.today = date;
         closeModal();
         render();
-        toast('저장했습니다.', 'ok');
+        toast(badTime ? '시간을 끝까지 입력하지 않아 \'시간 미정\'으로 저장했습니다.' : '저장했습니다.', badTime ? '' : 'ok');
       });
     }
   });
