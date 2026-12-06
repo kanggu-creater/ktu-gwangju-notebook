@@ -216,6 +216,7 @@ function normalize_(d) {
 
 /* ────────────────────────── 병합 ────────────────────────── */
 function itemTime_(x) { return String((x && (x.updatedAt || x.createdAt)) || ''); }
+function itemTimeNum_(x) { var t = Date.parse(itemTime_(x)); return isNaN(t) ? 0 : t; }
 
 function mergeData_(local, incoming) {
   var out = emptyData_();
@@ -236,7 +237,7 @@ function mergeData_(local, incoming) {
     (incoming[c] || []).forEach(function (x) {
       if (!x || !x.id) return;
       var cur = map[x.id];
-      if (!cur || itemTime_(x) > itemTime_(cur)) {
+      if (!cur || itemTimeNum_(x) > itemTimeNum_(cur)) {
         // 비서 작성 표시는 한 번 붙으면 유지한다 (앱이 표시를 모르고 저장해도 잃지 않게).
         if (cur && cur.byAssistant === true && x.byAssistant !== true) x.byAssistant = true;
         map[x.id] = x;
