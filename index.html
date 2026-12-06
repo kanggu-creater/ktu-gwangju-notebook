@@ -3896,6 +3896,7 @@ function setSync(status, msg) {
 
 /* 병합: 같은 id는 더 최근(updatedAt) 것을 남기고, 삭제 표시(trash)가 더 최근이면 지운다. */
 function itemTime(x) { return txt(x && (x.updatedAt || x.createdAt)); }
+function itemTimeNum(x) { var t = Date.parse(itemTime(x)); return isNaN(t) ? 0 : t; }
 function toMap(arr) {
   var m = {};
   (arr || []).forEach(function (x) { if (x && x.id) m[x.id] = x; });
@@ -3905,7 +3906,7 @@ function mergeMaps(localMap, remoteArr) {
   (remoteArr || []).forEach(function (x) {
     if (!x || !x.id) return;
     var cur = localMap[x.id];
-    if (!cur || itemTime(x) > itemTime(cur)) localMap[x.id] = x;
+    if (!cur || itemTimeNum(x) > itemTimeNum(cur)) localMap[x.id] = x;
   });
   return localMap;
 }
