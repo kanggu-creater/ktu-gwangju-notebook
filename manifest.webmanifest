@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui", "browser"],
-  "background_color": "#faf6ee",
-  "theme_color": "#0c7691",
+  "background_color": "#f8fafc",
+  "theme_color": "#f8fafc",
   "categories": ["productivity", "education"],
   "icons": [
     {
