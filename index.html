@@ -699,6 +699,57 @@ svg{width:1em;height:1em;flex-shrink:0}
   .mcell .mitem.asst.done{background:#9fceba}
 }
 
+/* ───────── 비서 업무 탭 ───────── */
+.seg.asst-tabs{display:flex;width:100%;margin:0 0 10px;padding:3px}
+.seg.asst-tabs button{flex:1;padding:8px 4px;font-size:12.5px;letter-spacing:-.02em;white-space:nowrap}
+.seg.asst-tabs .n{font-size:10px;font-weight:800;margin-left:3px;opacity:.75}
+.alog-day{margin-bottom:15px}
+.alog-dayhead{display:flex;align-items:center;gap:7px;margin:0 2px 7px}
+.alog-dayhead h3{font-size:13px;font-weight:750;color:var(--ink2);letter-spacing:-.02em}
+.alog-dayhead .n{font-size:10.5px;color:var(--muted);font-weight:700;background:var(--bg2);border:1px solid var(--line2);border-radius:6px;padding:0 5px}
+.alog-dayhead::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);flex-shrink:0}
+.alog-list{display:flex;flex-direction:column;gap:8px}
+.alog-card{position:relative;border-left:3px solid var(--mint);padding:11px 12px 10px}
+.alog-card.done{border-left-color:#b9dccc;background:#fbfdfc}
+.alog-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.alog-type{font-size:10px;font-weight:800;border-radius:5px;padding:1px 6px;background:var(--teal-50);color:var(--teal-700);border:1px solid var(--teal-100);white-space:nowrap}
+.alog-type.draft{background:#fff3e6;color:#9a5a12;border-color:#f3ddc0}
+.alog-type.other{background:#f2f4f5;color:var(--muted);border-color:var(--line)}
+.alog-role{font-size:11px;font-weight:800;color:var(--navy);background:#eef2f8;border:1px solid #dbe4f0;border-radius:5px;padding:1px 5px;white-space:nowrap}
+.alog-state{margin-left:auto;font-size:10px;font-weight:800;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.alog-state.pending{background:#fdf4e3;color:#8a5d12;border:1px solid #f2e2c2}
+.alog-state.applied{background:#eef7ef;color:#2f7043;border:1px solid #d5e8d8}
+.alog-title{font-size:14px;font-weight:700;letter-spacing:-.025em;color:var(--ink);line-height:1.45}
+.alog-body{margin-top:4px;font-size:12.5px;color:var(--ink2);line-height:1.6;white-space:pre-line;cursor:pointer;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.alog-body.open{display:block}
+.alog-meta{margin-top:5px;font-size:10.5px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap}
+.alog-meta .dotsep{opacity:.5}
+.alog-actions{display:flex;align-items:center;gap:6px;margin-top:9px}
+.alog-actions .btn{flex:0 0 auto}
+.alog-actions .icon-btn{margin-left:auto}
+@media (max-width:420px){.alog-actions{gap:4px}.alog-actions .btn{padding:0 8px;font-size:11.5px}}
+
+/* 강비서에게 시킬 일 */
+.ord-notice{display:flex;gap:7px;align-items:flex-start;background:var(--mint-bg);border:1px solid var(--mint-line);border-radius:10px;padding:8px 10px;font-size:11.5px;color:var(--mint-deep);line-height:1.55;margin-bottom:10px}
+.ord-notice svg{width:14px;height:14px;flex-shrink:0;margin-top:1px}
+.ord-list{display:flex;flex-direction:column;gap:8px}
+.ord-card{padding:11px 12px}
+.ord-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.ord-status{font-size:10px;font-weight:800;border-radius:5px;padding:1px 6px;white-space:nowrap;border:1px solid}
+.ord-status.pending{background:#fdf4e3;color:#8a5d12;border-color:#f2e2c2}
+.ord-status.in_progress{background:var(--teal-50);color:var(--teal-700);border-color:var(--teal-100)}
+.ord-status.done{background:#eef7ef;color:#2f7043;border-color:#d5e8d8}
+.ord-status.needs_approval{background:#fdf0ee;color:#a33a2c;border-color:#f3d4cf}
+.ord-who{font-size:11px;font-weight:700;color:var(--navy);background:#eef2f8;border:1px solid #dbe4f0;border-radius:5px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.ord-due{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.ord-title{font-size:14px;font-weight:700;letter-spacing:-.025em;color:var(--ink);line-height:1.45}
+.ord-body{margin-top:3px;font-size:12.5px;color:var(--ink2);line-height:1.6;white-space:pre-line}
+.ord-result{margin-top:7px;background:var(--mint-bg);border:1px solid var(--mint-line);border-radius:9px;padding:7px 9px;font-size:12px;color:var(--mint-deep);line-height:1.58;white-space:pre-line}
+.ord-result b{font-weight:800;display:block;font-size:10.5px;margin-bottom:2px;letter-spacing:.01em}
+.ord-actions{display:flex;align-items:center;gap:6px;margin-top:8px}
+.ord-actions .icon-btn{margin-left:auto}
+
 /* 검색 결과·정보실·업무링크 */
 .result-item.asst{background:var(--mint-bg)}
 .card.asst-card{border-color:var(--mint-line);box-shadow:inset 3px 0 0 var(--mint),var(--shadow-sm)}
@@ -1111,7 +1162,8 @@ function ensureTrash(raw) {
   var t = (raw && typeof raw === 'object') ? raw : {};
   return {
     tasks: arrayOf(t.tasks), weekly: arrayOf(t.weekly), monthly: arrayOf(t.monthly),
-    links: arrayOf(t.links), docs: arrayOf(t.docs), counsel: arrayOf(t.counsel)
+    links: arrayOf(t.links), docs: arrayOf(t.docs), counsel: arrayOf(t.counsel),
+    assistantLogs: arrayOf(t.assistantLogs), assistantOrders: arrayOf(t.assistantOrders)
   };
 }
 function ensureDb(raw) {
@@ -1126,8 +1178,57 @@ function ensureDb(raw) {
     links: arrayOf(d.links),
     docs: arrayOf(d.docs),
     counsel: arrayOf(d.counsel),
+    assistantLogs: ensureLogs(d.assistantLogs),
+    assistantOrders: ensureOrders(d.assistantOrders),
     trash: ensureTrash(d.trash)
   };
+}
+/* 비서 업무 기록 — 유형: schedule(일정추가) · draft(답변초안) · other(기타) */
+var LOG_TYPES = ['schedule', 'draft', 'other'];
+var LOG_TYPE_LABEL = { schedule: '일정추가', draft: '답변초안', other: '기타' };
+function ensureLogs(raw) {
+  return arrayOf(raw).map(function (r) {
+    var title = txt(r.title).trim();
+    if (!title) return null;
+    var type = txt(r.type);
+    if (LOG_TYPES.indexOf(type) < 0) type = 'other';
+    var date = txt(r.date);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = todayYmd();
+    var eventDate = txt(r.eventDate);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(eventDate)) eventDate = '';
+    var eventTime = txt(r.eventTime);
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(eventTime)) eventTime = '';
+    return {
+      id: txt(r.id) || uid('al'),
+      date: date, type: type, role: txt(r.role).trim() || '사무처장',
+      title: title, content: txt(r.content), source: txt(r.source),
+      status: txt(r.status) === 'applied' ? 'applied' : 'pending',
+      eventDate: eventDate, eventTime: eventTime,
+      linkedTaskId: txt(r.linkedTaskId), linkedWeeklyId: txt(r.linkedWeeklyId), linkedMonthId: txt(r.linkedMonthId),
+      createdAt: txt(r.createdAt) || nowISO(), updatedAt: txt(r.updatedAt)
+    };
+  }).filter(Boolean);
+}
+/* 강비서에게 시킬 일 — 상태: pending(대기중) · in_progress(처리중) · done(완료) · needs_approval(강구님 확인필요) */
+var ORDER_STATUS = ['pending', 'in_progress', 'done', 'needs_approval'];
+var ORDER_STATUS_LABEL = { pending: '대기중', in_progress: '처리중', done: '완료', needs_approval: '강구님 확인필요' };
+function ensureOrders(raw) {
+  return arrayOf(raw).map(function (r) {
+    var title = txt(r.title).trim();
+    if (!title) return null;
+    var status = txt(r.status);
+    if (ORDER_STATUS.indexOf(status) < 0) status = 'pending';
+    var dueDate = txt(r.dueDate);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) dueDate = '';
+    return {
+      id: txt(r.id) || uid('ord'),
+      requesterRole: txt(r.requesterRole).trim() || '사무처장',
+      requesterName: txt(r.requesterName).trim(),
+      title: title, content: txt(r.content),
+      dueDate: dueDate, status: status, result: txt(r.result),
+      createdAt: txt(r.createdAt) || nowISO(), updatedAt: txt(r.updatedAt)
+    };
+  }).filter(Boolean);
 }
 function ensureRecurringList(raw) {
   return arrayOf(raw).map(function (r) {
@@ -1184,6 +1285,10 @@ var state = {
   recurCtx: null,
   roleCtx: null,
   counselType: '전체',
+  asstFilter: '전체',
+  asstPendingOnly: false,
+  asstOpen: {},
+  asstTab: 'logs',
   counselTimer: null,
   focusSel: null
 };
@@ -1345,6 +1450,7 @@ var ICON = {
   check: svg('<path d="M5 12.6l4.4 4.4L19 6.8"/>'),
   copy: svg('<rect x="8.6" y="8.6" width="10.4" height="10.4" rx="2.2"/><path d="M15.4 8.6V6.8a2.2 2.2 0 0 0-2.2-2.2H6.8a2.2 2.2 0 0 0-2.2 2.2v6.4a2.2 2.2 0 0 0 2.2 2.2h1.8"/>'),
   open: svg('<path d="M14 4.8h5.2v5.2M19.2 4.8L11 13"/><path d="M18.4 14.2v4a2.2 2.2 0 0 1-2.2 2.2H5.8a2.2 2.2 0 0 1-2.2-2.2V7.8a2.2 2.2 0 0 1 2.2-2.2h4"/>'),
+  assistant: svg('<path d="M19.4 4.6C11.6 4.9 5.6 8.8 5.6 14.5c0 2.6 2 4.6 4.6 4.6 5.9 0 9.2-6.1 9.2-14.5z"/><path d="M4.6 19.4c2-4.3 5.3-7.4 9.7-9.4"/>'),
   info: svg('<circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.2M12 7.9v.01"/>'),
   file: svg('<path d="M7.4 3.6h6.2l3.8 3.8v12.4H7.4z"/><path d="M13.4 3.6v3.9h3.9"/>'),
   download: svg('<path d="M12 4.4v10.2M7.8 10.6L12 14.8l4.2-4.2M4.8 18.6h14.4"/>'),
@@ -1361,6 +1467,7 @@ var TABS = [
   { id: 'links', label: '업무링크', short: '링크', icon: ICON.links },
   { id: 'docs', label: '정보실', short: '정보', icon: ICON.docs },
   { id: 'counsel', label: '교권상담실', short: '상담', icon: ICON.counsel },
+  { id: 'assistant', label: '비서 업무', short: '비서', icon: ICON.assistant },
   { id: 'search', label: '검색', short: '검색', icon: ICON.search }
 ];
 
@@ -1442,9 +1549,11 @@ function lockApp(silent) {
 function renderShell() {
   var top = byId('topTabs');
   var bot = byId('bottomNav');
+  var logPending = db.assistantLogs.filter(function (x) { return x.status !== 'applied'; }).length;
   var tabsHTML = TABS.map(function (t) {
+    var logBadge = (t.id === 'assistant' && logPending) ? '<span class="tab-badge" title="미반영 기록">' + logPending + '</span>' : '';
     return '<button type="button" class="tab' + (state.tab === t.id ? ' active' : '') + '" data-act="go" data-tab="' + t.id + '">' +
-      t.icon + '<span>' + t.label + '</span></button>';
+      t.icon + '<span>' + t.label + '</span>' + logBadge + '</button>';
   }).join('');
   var botHTML = TABS.map(function (t) {
     var badge = (t.id === 'counsel' && state.counselUnlocked) ? ' style="color:var(--teal-700)"' : '';
@@ -1504,6 +1613,7 @@ function render(focusSel) {
     case 'links': html = viewLinks(); break;
     case 'docs': html = viewDocs(); break;
     case 'counsel': html = viewCounsel(); break;
+    case 'assistant': html = viewAssistant(); break;
     case 'search': html = viewSearch(); break;
     default: html = viewToday();
   }
@@ -3515,7 +3625,7 @@ function keepLocalDocFiles(map) {
 }
 function mergeSnapshot(remote) {
   var r = (remote && remote.data) ? remote.data : remote;
-  var cols = ['tasks', 'weekly', 'monthly', 'links', 'docs', 'counsel'];
+  var cols = ['tasks', 'weekly', 'monthly', 'links', 'docs', 'counsel', 'assistantLogs', 'assistantOrders'];
   var out = ensureDb(null);
   cols.forEach(function (c) {
     if (c === 'counsel' && !sync.counsel) {
@@ -3557,11 +3667,14 @@ function buildSyncPayload() {
     monthly: db.monthly,
     links: db.links,
     docs: docs,
+    assistantLogs: db.assistantLogs,
+    assistantOrders: db.assistantOrders,
     roles: db.roles,
     rolesUpdatedAt: db.rolesUpdatedAt || '',
     trash: {
       tasks: db.trash.tasks, weekly: db.trash.weekly, monthly: db.trash.monthly,
-      links: db.trash.links, docs: db.trash.docs
+      links: db.trash.links, docs: db.trash.docs,
+      assistantLogs: db.trash.assistantLogs, assistantOrders: db.trash.assistantOrders
     }
   };
   if (sync.counsel) {
@@ -3699,7 +3812,8 @@ function exportData(includePersonal, includeCounsel) {
     exportedAt: new Date().toISOString(),
     data: {
       tasks: db.tasks, weekly: db.weekly, monthly: db.monthly,
-      links: db.links, docs: db.docs, roles: db.roles, rolesUpdatedAt: db.rolesUpdatedAt || '', trash: db.trash
+      links: db.links, docs: db.docs, roles: db.roles, rolesUpdatedAt: db.rolesUpdatedAt || '', trash: db.trash,
+      assistantLogs: db.assistantLogs, assistantOrders: db.assistantOrders
     }
   };
   if (includeCounsel) payload.data.counsel = db.counsel;
@@ -3912,7 +4026,7 @@ function trashItem(col, id) {
   return rec;
 }
 function nowISO() { return new Date().toISOString(); }
-function emptyTrash() { return { tasks: [], weekly: [], monthly: [], links: [], docs: [], counsel: [] }; }
+function emptyTrash() { return { tasks: [], weekly: [], monthly: [], links: [], docs: [], counsel: [], assistantLogs: [], assistantOrders: [] }; }
 
 /* ────────────────────────── 추가 · 수정 ────────────────────────── */
 function addRoleTask(role, text) {
@@ -4135,6 +4249,420 @@ function openMonthEdit(id) {
       });
     }
   });
+}
+
+/* ────────────────────────── 사. 비서 업무 ────────────────────────── */
+function findLog(id) {
+  for (var i = 0; i < db.assistantLogs.length; i++) if (db.assistantLogs[i].id === id) return db.assistantLogs[i];
+  return null;
+}
+function findOrder(id) {
+  for (var i = 0; i < db.assistantOrders.length; i++) if (db.assistantOrders[i].id === id) return db.assistantOrders[i];
+  return null;
+}
+function logRoleOf(l) { return txt(l && l.role).trim() || '사무처장'; }
+function logSort(a, b) {
+  if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+  var x = txt(a.createdAt), y = txt(b.createdAt);
+  if (x === y) return 0;
+  return x < y ? 1 : -1;
+}
+function viewAssistant() {
+  var orders = db.assistantOrders.filter(function (x) { return x.status === 'pending' || x.status === 'in_progress'; }).length;
+  var h = '<div class="view-head"><div><div class="view-title">비서 업무</div>' +
+    '<p class="view-sub">강비서가 한 일과 시킬 일을 모아 둡니다</p></div>' +
+    '<button type="button" class="btn btn-sm btn-primary" data-act="' + (state.asstTab === 'orders' ? 'aord-new' : 'alog-new') + '">' + ICON.plus +
+    (state.asstTab === 'orders' ? ' 지시 추가' : ' 기록 추가') + '</button></div>';
+  h += '<div class="seg asst-tabs" role="tablist" aria-label="비서 업무 보기">' +
+    '<button type="button" role="tab" aria-selected="' + (state.asstTab !== 'orders' ? 'true' : 'false') + '" class="' + (state.asstTab !== 'orders' ? 'active' : '') + '" data-act="alog-tab" data-mode="logs">📋 비서 처리 내역</button>' +
+    '<button type="button" role="tab" aria-selected="' + (state.asstTab === 'orders' ? 'true' : 'false') + '" class="' + (state.asstTab === 'orders' ? 'active' : '') + '" data-act="alog-tab" data-mode="orders">📝 강비서에게 시킬 일' + (orders ? '<span class="n">' + orders + '</span>' : '') + '</button>' +
+    '</div>';
+  h += (state.asstTab === 'orders') ? assistantOrdersBody() : assistantLogsBody();
+  return h;
+}
+
+/* 처리 내역 */
+function assistantLogsBody() {
+  var all = db.assistantLogs.slice().sort(logSort);
+  var pending = all.filter(function (x) { return x.status !== 'applied'; }).length;
+  var f = state.asstFilter || '전체';
+  var list = all.filter(function (x) {
+    if (f !== '전체' && LOG_TYPE_LABEL[x.type] !== f) return false;
+    if (state.asstPendingOnly && x.status === 'applied') return false;
+    return true;
+  });
+  var h = '<p class="view-sub" style="margin:-4px 2px 8px">비서가 한 일을 날짜별로 모았습니다 · ' + all.length + '건' +
+    (pending ? ' · 미반영 ' + pending + '건' : '') + '</p>';
+  h += '<div class="chips" style="margin-bottom:10px">' +
+    ['전체', '일정추가', '답변초안', '기타'].map(function (label) {
+      var n = label === '전체' ? all.length : all.filter(function (x) { return LOG_TYPE_LABEL[x.type] === label; }).length;
+      return '<button type="button" class="chip' + (f === label ? ' active' : '') + '" data-act="alog-filter" data-type="' + esc(label) + '">' +
+        esc(label) + ' <span class="n">' + n + '</span></button>';
+    }).join('') +
+    '<button type="button" class="chip' + (state.asstPendingOnly ? ' active' : '') + '" data-act="alog-pending">미반영만' +
+    (pending ? ' <span class="n">' + pending + '</span>' : '') + '</button></div>';
+  h += assistantLogListHTML(list);
+  return h;
+}
+function assistantLogListHTML(list) {
+  if (!db.assistantLogs.length) {
+    return '<div class="card">' + emptyBox('아직 비서 업무 기록이 없습니다.<br>비서가 일정을 넣거나 답변 초안을 만들면 여기에 쌓입니다.', ICON.assistant) + '</div>';
+  }
+  if (!list.length) return '<div class="card">' + emptyBox('조건에 맞는 기록이 없습니다.', ICON.search) + '</div>';
+  var out = [], cur = '', rows = [];
+  function flush() {
+    if (!rows.length) return;
+    out.push('<section class="alog-day"><div class="alog-dayhead"><h3>' + esc(fmtKo(cur)) + '</h3><span class="n">' + rows.length + '건</span></div>' +
+      '<div class="alog-list">' + rows.join('') + '</div></section>');
+    rows = [];
+  }
+  list.forEach(function (l) {
+    if (l.date !== cur) { flush(); cur = l.date; }
+    rows.push(assistantLogCardHTML(l));
+  });
+  flush();
+  return out.join('');
+}
+function assistantLogCardHTML(l) {
+  var role = logRoleOf(l);
+  var applied = l.status === 'applied';
+  var open = !!(state.asstOpen && state.asstOpen[l.id]);
+  var meta = [];
+  if (l.source) meta.push('출처 ' + l.source);
+  if (l.type === 'schedule' && l.eventDate) meta.push('일정 ' + fmtKoShort(l.eventDate) + (l.eventTime ? ' ' + l.eventTime : ''));
+  if (applied && l.linkedTaskId) meta.push('공식 일정 연결');
+  return '<article class="card alog-card' + (applied ? ' done' : '') + '">' +
+    '<div class="alog-top"><span class="alog-type ' + esc(l.type) + '">' + esc(LOG_TYPE_LABEL[l.type] || '기타') + '</span>' +
+    '<span class="alog-role">[' + esc(role) + ']</span>' +
+    '<span class="alog-state ' + (applied ? 'applied' : 'pending') + '">' + (applied ? '반영됨' : '미반영') + '</span></div>' +
+    '<h3 class="alog-title">' + esc(l.title) + '</h3>' +
+    (l.content ? '<p class="alog-body' + (open ? ' open' : '') + '" data-act="alog-open" data-id="' + esc(l.id) + '" role="button" tabindex="0" aria-label="본문 펼치기">' + esc(l.content) + '</p>' : '') +
+    (meta.length ? '<div class="alog-meta">' + meta.map(esc).join('<span class="dotsep">·</span>') + '</div>' : '') +
+    '<div class="alog-actions">' +
+    '<button type="button" class="btn btn-sm ' + (applied ? 'btn-soft' : 'btn-primary') + '" data-act="alog-apply" data-id="' + esc(l.id) + '">' + (l.type === 'draft' ? ICON.copy : ICON.check) + ' 반영</button>' +
+    '<button type="button" class="btn btn-sm" data-act="alog-edit" data-id="' + esc(l.id) + '">' + ICON.edit + ' 수정</button>' +
+    '<button type="button" class="icon-btn danger" data-act="alog-del" data-id="' + esc(l.id) + '" aria-label="삭제">' + ICON.trash + '</button>' +
+    '</div></article>';
+}
+function openAssistantEditor(id) {
+  var log = id ? findLog(id) : null;
+  var d = log || { date: todayYmd(), type: 'schedule', role: '사무처장', title: '', content: '', source: '', eventDate: todayYmd(), eventTime: '' };
+  var roleOpts = ROLES.slice();
+  if (d.role && roleOpts.indexOf(d.role) < 0) roleOpts.unshift(d.role);
+  openModal({
+    title: log ? '비서 업무 수정' : '비서 업무 기록 추가',
+    wide: true,
+    subtitle: '<span class="tiny muted">모든 기록 앞에 담당 직책을 붙입니다. 담당이 불분명한 일은 사무처장으로 정리합니다.</span>',
+    body: '<form id="alogForm" autocomplete="off" novalidate>' +
+      '<div class="inline-fields">' +
+      '<div class="field"><label for="alDate">기록 날짜</label><input type="date" id="alDate" class="input" value="' + esc(d.date) + '"></div>' +
+      '<div class="field"><label for="alType">유형</label><select id="alType" class="select">' +
+      LOG_TYPES.map(function (t) { return '<option value="' + t + '"' + (t === d.type ? ' selected' : '') + '>' + LOG_TYPE_LABEL[t] + '</option>'; }).join('') +
+      '</select></div></div>' +
+      '<div class="inline-fields">' +
+      '<div class="field"><label for="alRole">담당 직책</label><select id="alRole" class="select">' +
+      roleOpts.map(function (r) { return '<option value="' + esc(r) + '"' + (r === d.role ? ' selected' : '') + '>' + esc(r) + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="field"><label for="alSource">출처</label><input id="alSource" class="input" maxlength="40" value="' + esc(d.source || '') + '" placeholder="예) telegram, handoff"></div></div>' +
+      '<div class="field"><label for="alTitle">제목<span class="req">*</span></label><input id="alTitle" class="input" maxlength="140" value="' + esc(d.title || '') + '" placeholder="예) 지부집행위원회 (도담마루) 17:30"></div>' +
+      '<div id="alEventFields" class="inline-fields">' +
+      '<div class="field"><label for="alEventDate">일정 날짜</label><input type="date" id="alEventDate" class="input" value="' + esc(d.eventDate || d.date) + '"></div>' +
+      '<div class="field"><label for="alEventTime">일정 시간</label><input type="time" id="alEventTime" class="input" value="' + esc(d.eventTime || '') + '"></div></div>' +
+      '<div class="field"><label for="alContent">본문 · 초안</label><textarea id="alContent" class="textarea" rows="6" placeholder="답변초안은 [담당자]로 시작하게 적어 두면 그대로 복사됩니다.">' + esc(d.content || '') + '</textarea></div>' +
+      '<p class="hint" id="alHint"></p>' +
+      '<p class="err-txt" id="alErr"></p>' +
+      '<div class="row" style="justify-content:flex-end;gap:6px">' +
+      '<button type="button" class="btn" data-act="modal-close">취소</button>' +
+      '<button type="submit" class="btn btn-primary">' + (log ? '저장' : '추가') + '</button></div></form>',
+    onMount: function (m) {
+      function syncType() {
+        var isSchedule = qs('#alType', m).value === 'schedule';
+        var box = qs('#alEventFields', m);
+        if (box) box.hidden = !isSchedule;
+        var hint = qs('#alHint', m);
+        if (hint) hint.innerHTML = isSchedule
+          ? '반영을 누르면 <b>전체 일정 · 주간 계획 · 월간 계획</b>에 같은 일정이 들어갑니다. 이미 있으면 중복으로 넣지 않습니다.'
+          : '반영을 누르면 <b>[담당 직책] 본문</b>이 그대로 클립보드에 복사됩니다.';
+      }
+      on(qs('#alType', m), 'change', syncType);
+      syncType();
+      on(qs('#alogForm', m), 'submit', function (ev) {
+        ev.preventDefault();
+        var title = txt(qs('#alTitle', m).value).trim();
+        var err = qs('#alErr', m);
+        if (!title) { if (err) err.textContent = '제목을 입력해 주세요.'; return; }
+        var type = qs('#alType', m).value;
+        if (LOG_TYPES.indexOf(type) < 0) type = 'other';
+        var rec = log || { id: uid('al'), createdAt: nowISO(), status: 'pending' };
+        rec.date = qs('#alDate', m).value || todayYmd();
+        rec.type = type;
+        rec.role = qs('#alRole', m).value || '사무처장';
+        rec.title = title;
+        rec.content = txt(qs('#alContent', m).value).trim();
+        rec.source = txt(qs('#alSource', m).value).trim();
+        rec.eventDate = type === 'schedule' ? (qs('#alEventDate', m).value || '') : '';
+        rec.eventTime = type === 'schedule' ? (qs('#alEventTime', m).value || '') : '';
+        rec.updatedAt = nowISO();
+        if (!log) db.assistantLogs.push(rec);
+        saveDb();
+        closeModal();
+        render();
+        toast(log ? '비서 업무 기록을 수정했습니다.' : '비서 업무 기록을 추가했습니다.', 'ok');
+      });
+    }
+  });
+}
+function logCopyText(l) {
+  var role = logRoleOf(l);
+  var body = txt(l.content).trim();
+  if (body.indexOf('[' + role + ']') !== 0) body = '[' + role + '] ' + body;
+  return body;
+}
+function copyAssistantText(text, onDone) {
+  function finish(ok) { onDone(!!ok); }
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(legacyAssistantCopy(text)); });
+  } else {
+    finish(legacyAssistantCopy(text));
+  }
+}
+function legacyAssistantCopy(text) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+function markLogApplied(l) {
+  l.status = 'applied';
+  l.updatedAt = nowISO();
+  saveDb();
+  render();
+}
+function logTitleKey(s) { return txt(s).replace(/\s+/g, '').replace(/[()\[\]{}·,.—–\-~:]/g, ''); }
+function logHeadMatch(a, b) {
+  var x = logTitleKey(a), y = logTitleKey(b);
+  if (!x || !y) return false;
+  if (x.indexOf(y) >= 0 || y.indexOf(x) >= 0) return true;
+  var n = Math.min(10, x.length, y.length);
+  return n >= 6 && x.slice(0, n) === y.slice(0, n);
+}
+function findLogTask(l, date, role) {
+  if (l.linkedTaskId) { var t0 = findIn('tasks', l.linkedTaskId); if (t0) return t0; }
+  var hit = null;
+  db.tasks.forEach(function (t) {
+    if (hit || t.date !== date) return;
+    if (role && t.role && t.role !== role) return;
+    if (logHeadMatch(l.title, t.text)) hit = t;
+  });
+  return hit;
+}
+function findLogWeek(l, date, role) {
+  if (l.linkedWeeklyId) { var w0 = findIn('weekly', l.linkedWeeklyId); if (w0) return w0; }
+  var hit = null;
+  db.weekly.forEach(function (w) {
+    if (hit || w.date !== date) return;
+    if (role && w.role && w.role !== role) return;
+    if (logHeadMatch(l.title, w.text)) hit = w;
+  });
+  return hit;
+}
+function findLogMonth(l, date) {
+  if (l.linkedMonthId) { var m0 = findIn('monthly', l.linkedMonthId); if (m0) return m0; }
+  var hit = null;
+  db.monthly.forEach(function (m) {
+    if (hit || m.date !== date) return;
+    if (logHeadMatch(l.title, m.title)) hit = m;
+  });
+  return hit;
+}
+function applyAssistantLog(id) {
+  var l = findLog(id);
+  if (!l) return;
+  if (l.type === 'draft') {
+    copyAssistantText(logCopyText(l), function (ok) {
+      if (!ok) { toast('복사하지 못했습니다. 본문을 길게 눌러 직접 복사해 주세요.', 'error'); return; }
+      markLogApplied(l);
+      toast('[' + logRoleOf(l) + '] 초안을 복사했습니다. 텔레그램에 붙여넣으세요.', 'ok');
+    });
+    return;
+  }
+  if (l.type !== 'schedule') {
+    markLogApplied(l);
+    toast('반영됨으로 표시했습니다.', 'ok');
+    return;
+  }
+
+  var now = nowISO();
+  var date = l.eventDate || l.date;
+  var role = logRoleOf(l);
+  var created = false, linked = false;
+
+  var task = findLogTask(l, date, role);
+  if (!task) {
+    task = {
+      id: uid('t'), date: date, role: role, time: l.eventTime || '', text: l.title, done: false,
+      createdAt: now, updatedAt: now, source: 'assistant-log', byAssistant: true
+    };
+    db.tasks.push(task);
+    created = true;
+  }
+  l.linkedTaskId = task.id;
+
+  var wk = findLogWeek(l, date, role);
+  if (!wk) {
+    wk = {
+      id: uid('w'), date: date, role: role, text: l.title + (l.eventTime ? ' ' + l.eventTime : ''),
+      createdAt: now, updatedAt: now, source: 'assistant-log', byAssistant: true
+    };
+    db.weekly.push(wk);
+    created = true;
+  }
+  l.linkedWeeklyId = wk.id;
+
+  var mo = findLogMonth(l, date);
+  if (!mo) {
+    mo = {
+      id: uid('m'), date: date, title: l.title,
+      memo: '담당 직책: ' + role + ' · 비서 업무 탭에서 반영',
+      createdAt: now, updatedAt: now, source: 'assistant-log', byAssistant: true
+    };
+    db.monthly.push(mo);
+    created = true;
+  }
+  l.linkedMonthId = mo.id;
+  linked = true;
+
+  markLogApplied(l);
+  toast(created ? '전체 일정 · 주간 계획 · 월간 계획에 반영했습니다.' : '이미 일정에 들어가 있어 연결만 다시 확인했습니다.', 'ok');
+}
+function openAssistantDelete(id) {
+  var l = findLog(id);
+  if (!l) return;
+  var hasLinked = !!(l.linkedTaskId || l.linkedWeeklyId || l.linkedMonthId);
+  openModal({
+    title: '비서 업무 기록 삭제',
+    body: '<p class="confirm-msg">' + esc(l.title) + '<br><span class="tiny muted">[' + esc(logRoleOf(l)) + '] · ' + esc(fmtKo(l.date)) + '</span></p>' +
+      '<p class="hint" style="margin-top:8px">' + (hasLinked
+        ? '이 기록에 연결된 <b>공식 일정</b>이 있습니다. 일정은 그대로 두고 기록만 지우거나, 함께 지울 수 있습니다.'
+        : '기록만 삭제됩니다. 공식 일정은 그대로 둡니다.') + '</p>',
+    footer: '<button type="button" class="btn btn-ghost" data-act="modal-close">취소</button>' +
+      '<button type="button" class="btn btn-danger" data-act="alog-del-only" data-id="' + esc(l.id) + '">기록만 삭제</button>' +
+      (hasLinked ? '<button type="button" class="btn btn-danger" data-act="alog-del-all" data-id="' + esc(l.id) + '">일정도 함께 삭제</button>' : '')
+  });
+}
+function deleteAssistantLog(id, withSchedule) {
+  var l = findLog(id);
+  if (!l) return;
+  if (withSchedule) {
+    if (l.linkedTaskId) trashItem('tasks', l.linkedTaskId);
+    if (l.linkedWeeklyId) trashItem('weekly', l.linkedWeeklyId);
+    if (l.linkedMonthId) trashItem('monthly', l.linkedMonthId);
+  }
+  trashItem('assistantLogs', id);
+  saveDb();
+  closeModal();
+  render();
+  toast(withSchedule ? '기록과 연결된 일정을 함께 지웠습니다.' : '기록을 지웠습니다. 공식 일정은 그대로입니다.', 'ok');
+}
+
+/* 강비서에게 시킬 일 */
+function assistantOrdersBody() {
+  var list = db.assistantOrders.slice().sort(function (a, b) {
+    var x = txt(a.createdAt), y = txt(b.createdAt);
+    if (x === y) return 0;
+    return x < y ? 1 : -1;
+  });
+  var h = '<div class="ord-notice">' + ICON.info + '<div>5분마다 새 지시를 확인해 처리합니다. 외부 발송·개인 계정 작업은 사무처장(강구 님) 확인 후 진행합니다.</div></div>';
+  if (!list.length) {
+    return h + '<div class="card">' + emptyBox('아직 시킨 일이 없습니다.<br>지부 간부 누구나 강비서에게 일을 맡길 수 있습니다.', ICON.assistant) + '</div>';
+  }
+  return h + '<div class="ord-list">' + list.map(assistantOrderCardHTML).join('') + '</div>';
+}
+function assistantOrderCardHTML(o) {
+  var who = txt(o.requesterRole).trim() || '사무처장';
+  if (o.requesterName) who += ' ' + o.requesterName;
+  return '<article class="card ord-card">' +
+    '<div class="ord-top"><span class="ord-status ' + esc(o.status) + '">' + esc(ORDER_STATUS_LABEL[o.status] || '대기중') + '</span>' +
+    '<span class="ord-who">' + esc(who) + '</span>' +
+    (o.dueDate ? '<span class="ord-due">기한 ' + esc(fmtKoShort(o.dueDate)) + '</span>' : '') + '</div>' +
+    '<h3 class="ord-title">' + esc(o.title) + '</h3>' +
+    (o.content ? '<p class="ord-body">' + esc(o.content) + '</p>' : '') +
+    (o.result ? '<div class="ord-result"><b>비서 처리 결과</b>' + esc(o.result) + '</div>' : '') +
+    '<div class="ord-actions"><span class="tiny muted">' + esc(fmtWhen(o.updatedAt || o.createdAt)) + '</span>' +
+    '<button type="button" class="btn btn-sm" data-act="aord-edit" data-id="' + esc(o.id) + '">' + ICON.edit + ' 수정</button>' +
+    '<button type="button" class="icon-btn danger" data-act="aord-del" data-id="' + esc(o.id) + '" aria-label="삭제">' + ICON.trash + '</button>' +
+    '</div></article>';
+}
+function openOrderEditor(id) {
+  var o = id ? findOrder(id) : null;
+  var d = o || { requesterRole: '사무처장', requesterName: '', title: '', content: '', dueDate: '', status: 'pending', result: '' };
+  var roleOpts = ROLES.slice();
+  if (d.requesterRole && roleOpts.indexOf(d.requesterRole) < 0) roleOpts.unshift(d.requesterRole);
+  openModal({
+    title: o ? '시킬 일 수정' : '강비서에게 시킬 일',
+    wide: true,
+    subtitle: '<span class="tiny muted">지부 간부 누구나 등록할 수 있습니다. 비서가 확인해 처리하고 결과를 적습니다.</span>',
+    body: '<form id="ordForm" autocomplete="off" novalidate>' +
+      '<div class="inline-fields">' +
+      '<div class="field"><label for="ordRole">요청자 직책</label><select id="ordRole" class="select">' +
+      roleOpts.map(function (r) { return '<option value="' + esc(r) + '"' + (r === d.requesterRole ? ' selected' : '') + '>' + esc(r) + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="field"><label for="ordName">요청자 이름 (선택)</label><input id="ordName" class="input" maxlength="20" value="' + esc(d.requesterName || '') + '" placeholder="예) 박새별"></div></div>' +
+      '<div class="field"><label for="ordTitle">시킬 일 제목<span class="req">*</span></label><input id="ordTitle" class="input" maxlength="140" value="' + esc(d.title || '') + '" placeholder="예) 12/20 송년회 참석자 명단 정리"></div>' +
+      '<div class="field"><label for="ordContent">상세 내용</label><textarea id="ordContent" class="textarea" rows="4" placeholder="무엇을 어떻게 처리해 주면 되는지 적어 주세요.">' + esc(d.content || '') + '</textarea></div>' +
+      '<div class="inline-fields">' +
+      '<div class="field"><label for="ordDue">희망 기한 (선택)</label><input type="date" id="ordDue" class="input" value="' + esc(d.dueDate || '') + '"></div>' +
+      '<div class="field"><label for="ordStatus">상태</label><select id="ordStatus" class="select">' +
+      ORDER_STATUS.map(function (s) { return '<option value="' + s + '"' + (s === d.status ? ' selected' : '') + '>' + ORDER_STATUS_LABEL[s] + '</option>'; }).join('') +
+      '</select></div></div>' +
+      '<div class="field"><label for="ordResult">비서 처리 결과</label><textarea id="ordResult" class="textarea" rows="4" placeholder="비서가 처리한 내용을 적습니다.">' + esc(d.result || '') + '</textarea></div>' +
+      '<p class="hint">외부 메일·메시지 발송과 개인 계정 작업은 <b>사무처장(강구 님)</b>이 확인한 뒤 진행합니다.</p>' +
+      '<p class="err-txt" id="ordErr"></p>' +
+      '<div class="row" style="justify-content:flex-end;gap:6px">' +
+      '<button type="button" class="btn" data-act="modal-close">취소</button>' +
+      '<button type="submit" class="btn btn-primary">' + (o ? '저장' : '등록') + '</button></div></form>',
+    onMount: function (m) {
+      on(qs('#ordForm', m), 'submit', function (ev) {
+        ev.preventDefault();
+        var title = txt(qs('#ordTitle', m).value).trim();
+        var err = qs('#ordErr', m);
+        if (!title) { if (err) err.textContent = '시킬 일 제목을 입력해 주세요.'; return; }
+        var status = qs('#ordStatus', m).value;
+        if (ORDER_STATUS.indexOf(status) < 0) status = 'pending';
+        var rec = o || { id: uid('ord'), createdAt: nowISO() };
+        rec.requesterRole = qs('#ordRole', m).value || '사무처장';
+        rec.requesterName = txt(qs('#ordName', m).value).trim();
+        rec.title = title;
+        rec.content = txt(qs('#ordContent', m).value).trim();
+        rec.dueDate = qs('#ordDue', m).value || '';
+        rec.status = status;
+        rec.result = txt(qs('#ordResult', m).value).trim();
+        rec.updatedAt = nowISO();
+        if (!o) db.assistantOrders.push(rec);
+        saveDb();
+        closeModal();
+        render();
+        toast(o ? '시킬 일을 수정했습니다.' : '강비서에게 일을 등록했습니다.', 'ok');
+      });
+    }
+  });
+}
+function deleteAssistantOrder(id) {
+  var o = findOrder(id);
+  if (!o) return;
+  confirmAction('「' + esc(o.title) + '」 지시를 삭제합니다.<br>비서가 적은 처리 결과도 함께 사라집니다.', function () {
+    trashItem('assistantOrders', id);
+    saveDb();
+    render();
+    toast('시킬 일을 삭제했습니다.', 'ok');
+  }, { danger: true, yes: '삭제' });
 }
 
 /* ────────────────────────── 동작 처리 ────────────────────────── */
@@ -4364,6 +4892,23 @@ function handleAction(act, el, ev) {
       break;
     }
     case 'counsel-filter': state.counselType = el.getAttribute('data-type'); render(); break;
+    case 'alog-tab': state.asstTab = el.getAttribute('data-mode') === 'orders' ? 'orders' : 'logs'; render(); break;
+    case 'alog-filter': state.asstFilter = el.getAttribute('data-type') || '전체'; render(); break;
+    case 'alog-pending': state.asstPendingOnly = !state.asstPendingOnly; render(); break;
+    case 'alog-open':
+      if (!state.asstOpen) state.asstOpen = {};
+      state.asstOpen[id] = !state.asstOpen[id];
+      render();
+      break;
+    case 'alog-new': openAssistantEditor(''); break;
+    case 'alog-edit': openAssistantEditor(id); break;
+    case 'alog-apply': applyAssistantLog(id); break;
+    case 'alog-del': openAssistantDelete(id); break;
+    case 'alog-del-only': deleteAssistantLog(id, false); break;
+    case 'alog-del-all': deleteAssistantLog(id, true); break;
+    case 'aord-new': openOrderEditor(''); break;
+    case 'aord-edit': openOrderEditor(id); break;
+    case 'aord-del': deleteAssistantOrder(id); break;
     case 'scope': {
       var k = el.getAttribute('data-k');
       state.scopes[k] = !state.scopes[k];
