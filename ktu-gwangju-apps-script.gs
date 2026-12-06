@@ -41,13 +41,15 @@
  *       {"type":"doc",   "title":"텔레그램 공유 자료", "body":"…", "category":"공유"},
  *       {"type":"log",   "logType":"schedule", "date":"2026-12-05", "role":"사무처장", "title":"12/13 선본 해단식", "eventDate":"2026-12-13", "eventTime":"12:00", "status":"applied"},
  *       {"type":"log",   "logType":"draft", "date":"2026-12-05", "role":"사무처장", "title":"장미라 님 질문 답변 초안", "content":"[사무처장] …"},
- *       {"type":"order", "requesterRole":"미디어소통국장", "requesterName":"박새별", "title":"홍보카드 문구", "dueDate":"2026-12-10"}
+ *       {"type":"order", "requesterRole":"미디어소통국장", "requesterName":"박새별", "title":"홍보카드 문구", "dueDate":"2026-12-10"},
+ *       {"type":"automation", "order":9, "title":"학급 게시판 정리", "scheduleText":"매주 금 16:00", "description":"…", "syncStatus":"added"}
  *     ]
  *   }
  *   → 응답: {"ok":true, "added":2, "items":[…], "data":{…}}
  *
  *   ※ log 의 logType = schedule(일정추가) | draft(답변초안) | other(기타)
  *     order 의 status = pending(대기중) | in_progress(처리중) | done(완료) | needs_approval(강구님 확인필요)
+ *     automation 의 syncStatus = synced(작동중) | added(추가됨) | modified(수정됨) | delete_requested(삭제요청) | impossible(불가능)
  *
  *   ※ 비서가 넣은 항목에는 source·byAssistant:true 가 자동으로 붙습니다.
  *     앱에서는 이 표시가 있는 항목을 항상 민트색(배경·테두리·글씨)으로 보여 줍니다.
@@ -73,7 +75,7 @@ var DATA_FILE_NAME = 'ktu-gwangju-notebook-data.json';
 
 /** 기본 직책 — 앱의 역할 관리 탭에서 바꾸면 앱이 보내는 roles 목록이 이 값을 대신합니다. */
 var ROLES = ['지부장', '사무처장', '정책실장', '참교육실장', '미디어소통국장', '총무국장'];
-var COLS = ['tasks', 'weekly', 'monthly', 'links', 'docs', 'counsel', 'assistantLogs', 'assistantOrders'];
+var COLS = ['tasks', 'weekly', 'monthly', 'links', 'docs', 'counsel', 'assistantLogs', 'assistantOrders', 'assistantAutomations'];
 
 function defaultRoles_() {
   return [
@@ -346,6 +348,21 @@ function applyAdd_(data, items) {
         createdAt: now, updatedAt: now, source: source
       };
       if (!rec.title) rec = null;
+    } else if (type === 'automation') {
+      var autoStatus = String(it.syncStatus || 'added').toLowerCase();
+      if (['synced', 'added', 'modified', 'delete_requested', 'impossible'].indexOf(autoStatus) < 0) autoStatus = 'added';
+      rec = {
+        id: 'auto_' + Utilities.getUuid().slice(0, 8),
+        order: Number(it.order) || 0,
+        title: clean_(it.title, 160),
+        scheduleText: clean_(it.scheduleText, 80),
+        description: clean_(it.description || it.content, 8000),
+        syncStatus: autoStatus,
+        reply: clean_(it.reply, 4000),
+        actionPath: clean_(it.actionPath, 300),
+        createdAt: now, updatedAt: now
+      };
+      if (!rec.title) rec = null;
     }
 
     if (rec) {
@@ -363,6 +380,7 @@ function columnFor_(type) {
   if (type === 'link') return 'links';
   if (type === 'log') return 'assistantLogs';
   if (type === 'order') return 'assistantOrders';
+  if (type === 'automation') return 'assistantAutomations';
   return 'docs';
 }
 function pickRole_(role, roles) {
