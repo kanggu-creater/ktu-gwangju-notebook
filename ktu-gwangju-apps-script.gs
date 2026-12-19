@@ -75,7 +75,7 @@ var DATA_FILE_NAME = 'ktu-gwangju-notebook-data.json';
 
 /** 기본 직책 — 앱의 역할 관리 탭에서 바꾸면 앱이 보내는 roles 목록이 이 값을 대신합니다. */
 var ROLES = ['지부장', '사무처장', '정책실장', '참교육실장', '미디어소통국장', '총무국장'];
-var COLS = ['tasks', 'weekly', 'monthly', 'links', 'docs', 'counsel', 'assistantLogs', 'assistantOrders', 'assistantAutomations'];
+var COLS = ['tasks', 'weekly', 'monthly', 'links', 'docs', 'counsel', 'assistantLogs', 'assistantOrders', 'assistantAutomations', 'councilProposals', 'councilBrags', 'councilPlaces', 'welfareMustApply', 'welfarePartners', 'formDocuments', 'councilEvents'];
 
 function defaultRoles_() {
   return [

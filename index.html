@@ -1230,6 +1230,65 @@ mark{background:#fef08a;border-radius:3px}
   .card{box-shadow:none;break-inside:avoid}
 }
 
+/* ───────── 지회장 수첩 ───────── */
+.cs-guide{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:11px 12px;border-left:3px solid var(--ktu-orange);text-decoration:none;color:var(--ink);transition:background .15s,border-color .15s}
+.cs-guide:hover{background:#fffdf8;border-color:var(--teal-100)}
+.cs-guide .cg-ico{width:36px;height:36px;border-radius:10px;background:var(--teal-50);color:var(--teal-700);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cs-guide .cg-ico svg{width:19px;height:19px}
+.cs-guide .cg-txt{min-width:0;flex:1;display:block}
+.cs-guide .cg-t{font-size:13.5px;font-weight:750;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cs-guide .cg-s{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:1px;display:block}
+.cs-guide .cg-go{flex-shrink:0;color:var(--teal-600);display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.cs-guide .cg-go svg{width:13px;height:13px}
+.cs-desc{font-size:12.5px;color:var(--muted);line-height:1.5;margin:0 2px 9px}
+.cs-board-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 2px 8px;flex-wrap:wrap}
+.cs-board-head h3{font-size:14px;font-weight:750;letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+.cs-board-head h3 .count{font-weight:600}
+.cs-list{display:grid;gap:9px;grid-template-columns:1fr}
+.cs-card{display:flex;flex-direction:column;gap:5px}
+.cs-card-top{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.cs-card-title{font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.4;flex:1;min-width:0;color:var(--ink)}
+a.cs-card-link{text-decoration:none}
+a.cs-card-link:hover{color:var(--teal-700);text-decoration:underline;text-underline-offset:2px}
+.cs-card-body{font-size:13px;color:var(--ink2);line-height:1.6;white-space:pre-line}
+.cs-card-url{font-size:11.5px;color:var(--teal-600);font-weight:600;display:flex;align-items:center;gap:4px;word-break:break-all}
+.cs-card-url svg{width:11px;height:11px;flex-shrink:0}
+.cs-card-foot{display:flex;align-items:center;gap:6px;margin-top:3px;padding-top:6px;border-top:1px solid var(--line2)}
+.cs-card-meta{font-size:11px;color:var(--muted);flex:1;min-width:0}
+.cs-card-foot .row-actions{display:flex;gap:2px;margin-left:auto;align-items:center}
+.cs-day{margin-top:12px}
+.cs-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.cs-day-head h3{font-size:14px;font-weight:750;letter-spacing:-.02em}
+.cs-ev{padding:8px 0;border-bottom:1px solid var(--line2)}
+.cs-ev:last-child{border-bottom:0;padding-bottom:2px}
+.cs-ev-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cs-ev-title{font-size:13.5px;font-weight:700;letter-spacing:-.02em;flex:1;min-width:0}
+.cs-ev-memo{font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px;white-space:pre-line}
+.cs-ev .row-actions{display:flex;gap:2px;margin-left:auto}
+.cs-empty{font-size:12.5px;color:var(--muted);padding:8px 0 6px;text-align:center}
+.cs-upcoming{margin-top:14px}
+.cs-upcoming h3{font-size:13.5px;font-weight:750;margin-bottom:8px;display:flex;align-items:center;gap:6px;padding:0 2px}
+.cs-up-item{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;padding:8px 2px;border-bottom:1px solid var(--line2);color:var(--ink)}
+.cs-up-item:last-child{border-bottom:0}
+.cs-up-item:hover .cs-up-title{color:var(--teal-700)}
+.cs-up-date{width:62px;flex-shrink:0;font-size:12px;font-weight:750;color:var(--teal-700);padding-top:1px;font-variant-numeric:tabular-nums}
+.cs-up-body{flex:1;min-width:0;display:block}
+.cs-up-title{font-size:13.5px;font-weight:650;line-height:1.4}
+.cs-up-memo{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:1px;white-space:pre-line}
+.badge.rally{background:#fdeceb;color:#a53a2b;border-color:#f3cfca}
+.badge.event{background:#fff4e2;color:#8a5d12;border-color:#f1dfc1}
+.mcell.sel{border-color:var(--ktu-orange);box-shadow:inset 0 0 0 1.5px var(--ktu-orange);background:#fffaf4}
+.mitem.c-meet{background:#e2f5fa;color:#0a6478}
+.mitem.c-train{background:#eef2f8;color:#274565}
+.mitem.c-rally{background:#fdeceb;color:#a53a2b}
+.mitem.c-event{background:#fff4e2;color:#8a5d12}
+.mitem.c-etc{background:#f4f6f6;color:var(--muted)}
+@media (min-width:720px){.cs-list{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){
+  .cs-guide{padding:10px 11px;gap:8px}
+  .cs-guide .cg-go-t{display:none}
+}
+
 </style>
 <script>
 /* =====================================================================
@@ -1450,7 +1509,10 @@ function ensureTrash(raw) {
     tasks: arrayOf(t.tasks), weekly: arrayOf(t.weekly), monthly: arrayOf(t.monthly),
     links: arrayOf(t.links), docs: arrayOf(t.docs), counsel: arrayOf(t.counsel),
     assistantLogs: arrayOf(t.assistantLogs), assistantOrders: arrayOf(t.assistantOrders),
-    assistantAutomations: arrayOf(t.assistantAutomations)
+    assistantAutomations: arrayOf(t.assistantAutomations),
+    councilProposals: arrayOf(t.councilProposals), councilBrags: arrayOf(t.councilBrags), councilPlaces: arrayOf(t.councilPlaces),
+    welfareMustApply: arrayOf(t.welfareMustApply), welfarePartners: arrayOf(t.welfarePartners),
+    formDocuments: arrayOf(t.formDocuments), councilEvents: arrayOf(t.councilEvents)
   };
 }
 function ensureDb(raw) {
@@ -1468,8 +1530,42 @@ function ensureDb(raw) {
     assistantLogs: ensureLogs(d.assistantLogs),
     assistantOrders: ensureOrders(d.assistantOrders),
     assistantAutomations: ensureAutomations(d.assistantAutomations),
+    councilProposals: ensureCouncilItems(d.councilProposals, 'proposals'),
+    councilBrags: ensureCouncilItems(d.councilBrags, 'brags'),
+    councilPlaces: ensureCouncilItems(d.councilPlaces, 'places'),
+    welfareMustApply: ensureCouncilItems(d.welfareMustApply, 'mustApply'),
+    welfarePartners: ensureCouncilItems(d.welfarePartners, 'partners'),
+    formDocuments: ensureCouncilItems(d.formDocuments, 'forms'),
+    councilEvents: ensureCouncilItems(d.councilEvents, 'events'),
     trash: ensureTrash(d.trash)
   };
+}
+/* 지회장 수첩 — 지회모임·지부복지·서식모음·월간 일정 */
+var COUNCIL_EVENT_CATS = ['회의', '연수', '집회', '행사', '기타'];
+function ensureCouncilItems(raw, kind) {
+  return arrayOf(raw).map(function (r) {
+    var title = txt(r.title).trim();
+    if (!title) return null;
+    var now = nowISO();
+    if (kind === 'events') {
+      var date = txt(r.date);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = todayYmd();
+      var cat = txt(r.category);
+      if (COUNCIL_EVENT_CATS.indexOf(cat) < 0) cat = '기타';
+      return {
+        id: txt(r.id) || uid('ce'), date: date, title: title, category: cat, memo: txt(r.memo),
+        createdAt: txt(r.createdAt) || now, updatedAt: txt(r.updatedAt)
+      };
+    }
+    var rec = {
+      id: txt(r.id) || uid('cs'), title: title, body: txt(r.body),
+      createdAt: txt(r.createdAt) || now, updatedAt: txt(r.updatedAt)
+    };
+    if (kind === 'brags') rec.branch = txt(r.branch).trim();
+    if (kind === 'partners' || kind === 'forms') rec.category = txt(r.category).trim();
+    if (kind === 'forms') rec.url = txt(r.url).trim();
+    return rec;
+  }).filter(Boolean);
 }
 /* 비서 업무 기록 — 유형: schedule(일정추가) · draft(답변초안) · other(기타) */
 var LOG_TYPES = ['schedule', 'draft', 'other'];
@@ -1603,6 +1699,10 @@ var state = {
   asstOpen: {},
   asstTab: 'logs',
   autoOpen: {},
+  councilTab: 'meetings',
+  councilBoard: 'proposals',
+  councilYm: todayYmd().slice(0, 7),
+  councilDate: todayYmd(),
   counselTimer: null,
   focusSel: null
 };
@@ -1749,6 +1849,7 @@ var ICON = {
   links: svg('<path d="M10.3 13.7a3.7 3.7 0 0 0 5.3 0l2.2-2.2a3.7 3.7 0 1 0-5.3-5.3l-1.2 1.2"/><path d="M13.7 10.3a3.7 3.7 0 0 0-5.3 0l-2.2 2.2a3.7 3.7 0 1 0 5.3 5.3l1.2-1.2"/>'),
   docs: svg('<path d="M6.2 3.6h7.1l4.5 4.5v12.3H6.2z"/><path d="M13.1 3.6v4.7h4.7M9.2 13h5.6M9.2 16.4h5.6"/>'),
   counsel: svg('<path d="M12 3.4l7.2 2.7v5.4c0 4.3-3 7.5-7.2 9-4.2-1.5-7.2-4.7-7.2-9V6.1z"/><path d="M9.4 11.7v1.9a2.6 2.6 0 0 0 5.2 0v-1.9"/><path d="M12 10.3v1.4"/>'),
+  council: svg('<path d="M4.6 19.4V9.6l7.4-4.2 7.4 4.2v9.8"/><path d="M3.4 19.4h17.2M9.2 19.4v-5.2h5.6v5.2"/><path d="M9.6 10.8h4.8"/>'),
   search: svg('<circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.2 4.2"/>'),
   gear: svg('<circle cx="12" cy="12" r="3.2"/><path d="M12 3.4v2.3M12 18.3v2.3M4.5 7.7l2 1.1M17.5 15.2l2 1.1M4.5 16.3l2-1.1M17.5 8.8l2-1.1"/>'),
   lock: svg('<rect x="4.8" y="10.4" width="14.4" height="9.8" rx="2.4"/><path d="M8.2 10.4V7.7a3.8 3.8 0 0 1 7.6 0v2.7"/>'),
@@ -1781,6 +1882,7 @@ var TABS = [
   { id: 'links', label: '업무링크', short: '링크', icon: ICON.links },
   { id: 'docs', label: '정보실', short: '정보', icon: ICON.docs },
   { id: 'counsel', label: '교권상담실', short: '상담', icon: ICON.counsel },
+  { id: 'council', label: '지회장 수첩', short: '지회', icon: ICON.council },
   { id: 'assistant', label: '비서 업무', short: '비서', icon: ICON.assistant },
   { id: 'search', label: '검색', short: '검색', icon: ICON.search }
 ];
@@ -1927,6 +2029,7 @@ function render(focusSel) {
     case 'links': html = viewLinks(); break;
     case 'docs': html = viewDocs(); break;
     case 'counsel': html = viewCounsel(); break;
+    case 'council': html = viewCouncil(); break;
     case 'assistant': html = viewAssistant(); break;
     case 'search': html = viewSearch(); break;
     default: html = viewToday();
@@ -3940,7 +4043,8 @@ function keepLocalDocFiles(map) {
 }
 function mergeSnapshot(remote) {
   var r = (remote && remote.data) ? remote.data : remote;
-  var cols = ['tasks', 'weekly', 'monthly', 'links', 'docs', 'counsel', 'assistantLogs', 'assistantOrders', 'assistantAutomations'];
+  var cols = ['tasks', 'weekly', 'monthly', 'links', 'docs', 'counsel', 'assistantLogs', 'assistantOrders', 'assistantAutomations',
+    'councilProposals', 'councilBrags', 'councilPlaces', 'welfareMustApply', 'welfarePartners', 'formDocuments', 'councilEvents'];
   var out = ensureDb(null);
   cols.forEach(function (c) {
     if (c === 'counsel' && !sync.counsel) {
@@ -3985,13 +4089,23 @@ function buildSyncPayload() {
     assistantLogs: db.assistantLogs,
     assistantOrders: db.assistantOrders,
     assistantAutomations: db.assistantAutomations,
+    councilProposals: db.councilProposals,
+    councilBrags: db.councilBrags,
+    councilPlaces: db.councilPlaces,
+    welfareMustApply: db.welfareMustApply,
+    welfarePartners: db.welfarePartners,
+    formDocuments: db.formDocuments,
+    councilEvents: db.councilEvents,
     roles: db.roles,
     rolesUpdatedAt: db.rolesUpdatedAt || '',
     trash: {
       tasks: db.trash.tasks, weekly: db.trash.weekly, monthly: db.trash.monthly,
       links: db.trash.links, docs: db.trash.docs,
       assistantLogs: db.trash.assistantLogs, assistantOrders: db.trash.assistantOrders,
-      assistantAutomations: db.trash.assistantAutomations
+      assistantAutomations: db.trash.assistantAutomations,
+      councilProposals: db.trash.councilProposals, councilBrags: db.trash.councilBrags, councilPlaces: db.trash.councilPlaces,
+      welfareMustApply: db.trash.welfareMustApply, welfarePartners: db.trash.welfarePartners,
+      formDocuments: db.trash.formDocuments, councilEvents: db.trash.councilEvents
     }
   };
   if (sync.counsel) {
@@ -4108,7 +4222,8 @@ function testSync() {
     if (r && r.ok === false) throw new Error(r.error || '거부되었습니다.');
     var n = 0;
     if (r && r.data) {
-      ['tasks', 'weekly', 'monthly', 'links', 'docs', 'counsel'].forEach(function (k) {
+      ['tasks', 'weekly', 'monthly', 'links', 'docs', 'counsel', 'assistantLogs', 'assistantOrders', 'assistantAutomations',
+        'councilProposals', 'councilBrags', 'councilPlaces', 'welfareMustApply', 'welfarePartners', 'formDocuments', 'councilEvents'].forEach(function (k) {
         if (Array.isArray(r.data[k])) n += r.data[k].length;
       });
     }
@@ -4130,7 +4245,10 @@ function exportData(includePersonal, includeCounsel) {
     data: {
       tasks: db.tasks, weekly: db.weekly, monthly: db.monthly,
       links: db.links, docs: db.docs, roles: db.roles, rolesUpdatedAt: db.rolesUpdatedAt || '', trash: db.trash,
-      assistantLogs: db.assistantLogs, assistantOrders: db.assistantOrders, assistantAutomations: db.assistantAutomations
+      assistantLogs: db.assistantLogs, assistantOrders: db.assistantOrders, assistantAutomations: db.assistantAutomations,
+      councilProposals: db.councilProposals, councilBrags: db.councilBrags, councilPlaces: db.councilPlaces,
+      welfareMustApply: db.welfareMustApply, welfarePartners: db.welfarePartners, formDocuments: db.formDocuments,
+      councilEvents: db.councilEvents
     }
   };
   if (includeCounsel) payload.data.counsel = db.counsel;
@@ -4343,7 +4461,8 @@ function trashItem(col, id) {
   return rec;
 }
 function nowISO() { return new Date().toISOString(); }
-function emptyTrash() { return { tasks: [], weekly: [], monthly: [], links: [], docs: [], counsel: [], assistantLogs: [], assistantOrders: [], assistantAutomations: [] }; }
+function emptyTrash() { return { tasks: [], weekly: [], monthly: [], links: [], docs: [], counsel: [], assistantLogs: [], assistantOrders: [], assistantAutomations: [],
+  councilProposals: [], councilBrags: [], councilPlaces: [], welfareMustApply: [], welfarePartners: [], formDocuments: [], councilEvents: [] }; }
 
 /* ────────────────────────── 추가 · 수정 ────────────────────────── */
 function addRoleTask(role, text) {
@@ -5092,6 +5211,353 @@ function cancelAutomationDelete(id) {
   saveDb(); render(); toast('삭제 요청을 취소했습니다.', 'ok');
 }
 
+/* ────────────────────────── 지회장 수첩 ────────────────────────── */
+var COUNCIL_GUIDE_URL = 'https://claude.ai/artifact/5o6YpUFnAhiSy9MCL54GnW';
+var COUNCIL_GROUPS = [
+  { id: 'meetings', label: '지회모임', desc: '다양한 지회모임 아이디어, 우리 지회 자랑, 모임 장소를 함께 모아둡니다.', boards: ['proposals', 'brags', 'places'] },
+  { id: 'welfare', label: '지부복지', desc: '놓치기 쉬운 신청 항목과 제휴업체 혜택을 정리해 둡니다.', boards: ['mustApply', 'partners'] },
+  { id: 'calendar', label: '월간일정', desc: '지부·지회·분회 일정을 한눈에 확인하세요.' },
+  { id: 'forms', label: '서식모음', desc: '휴가원, 출장신청서 같은 자주 쓰는 서식을 한곳에 모아둡니다. 항목을 누르면 파일이 새 창으로 열립니다.', boards: ['forms'] }
+];
+var COUNCIL_BOARDS = {
+  proposals: {
+    col: 'councilProposals', label: '모임 제안', addLabel: '모임 제안 남기기',
+    empty: '아직 등록된 지회모임 제안이 없어요.',
+    fields: [
+      { k: 'title', label: '제안 제목', type: 'text', required: true, max: 80, ph: '예: 학기말 부담 없이 즐기는 보드게임 모임' },
+      { k: 'body', label: '내용', type: 'textarea', max: 2000, ph: '모임 방식, 필요한 준비물, 추천 이유 등을 자유롭게 적어주세요.' }
+    ]
+  },
+  brags: {
+    col: 'councilBrags', label: '지회모임 자랑', addLabel: '우리 지회 자랑하기',
+    empty: '아직 등록된 지회모임 자랑이 없어요.', tagKey: 'branch',
+    fields: [
+      { k: 'title', label: '모임 제목', type: 'text', required: true, max: 80, ph: '예: 2학기 첫 회식, 다 같이 웃었어요' },
+      { k: 'branch', label: '지회명(선택)', type: 'text', max: 30, ph: '예: 광산구지회' },
+      { k: 'body', label: '자랑할 이야기', type: 'textarea', max: 2000, ph: '어떤 모임이었는지, 좋았던 점을 나눠주세요.' }
+    ]
+  },
+  places: {
+    col: 'councilPlaces', label: '장소 추천', addLabel: '장소 추천하기',
+    empty: '아직 추천된 모임 장소가 없어요.',
+    fields: [
+      { k: 'title', label: '장소 이름', type: 'text', required: true, max: 80, ph: '예: OO식당 별관룸' },
+      { k: 'body', label: '위치 / 인원 / 특징', type: 'textarea', max: 2000, ph: '대략적 위치, 수용 인원, 추천 이유, 가격대 등' }
+    ]
+  },
+  mustApply: {
+    col: 'welfareMustApply', label: '이럴 땐 꼭 신청하세요', addLabel: '신청 항목 추가',
+    empty: '아직 등록된 항목이 없어요.',
+    fields: [
+      { k: 'title', label: '이럴 때', type: 'text', required: true, max: 80, ph: '예: 육아휴직 들어가기 전' },
+      { k: 'body', label: '꼭 신청하세요', type: 'textarea', max: 2000, ph: '신청 항목, 신청처, 유의사항 등을 적어주세요.' }
+    ]
+  },
+  partners: {
+    col: 'welfarePartners', label: '제휴업체', addLabel: '제휴업체 추가',
+    empty: '아직 등록된 제휴업체가 없어요.', tagKey: 'category',
+    fields: [
+      { k: 'title', label: '업체명', type: 'text', required: true, max: 80, ph: '예: OO안경' },
+      { k: 'category', label: '분류(선택)', type: 'text', max: 30, ph: '예: 생활·건강' },
+      { k: 'body', label: '혜택 / 연락처', type: 'textarea', max: 2000, ph: '조합원 혜택, 위치, 연락처 등을 적어주세요.' }
+    ]
+  },
+  forms: {
+    col: 'formDocuments', label: '서식모음', addLabel: '서식 추가',
+    empty: '아직 등록된 서식이 없어요.', tagKey: 'category', linkKey: 'url', linkLabel: '서식 열기',
+    fields: [
+      { k: 'title', label: '서식명', type: 'text', required: true, max: 80, ph: '예: 연가·병가 신청서' },
+      { k: 'category', label: '분류(선택)', type: 'text', max: 30, ph: '예: 휴가·복무' },
+      { k: 'url', label: '파일 링크', type: 'url', required: true, max: 500, ph: '구글드라이브 등 공유 링크(https://...)' },
+      { k: 'body', label: '설명(선택)', type: 'textarea', max: 2000, ph: '작성 시 유의사항, 제출처 등을 적어주세요.' }
+    ]
+  }
+};
+function councilGroup(id) {
+  for (var i = 0; i < COUNCIL_GROUPS.length; i++) if (COUNCIL_GROUPS[i].id === id) return COUNCIL_GROUPS[i];
+  return COUNCIL_GROUPS[0];
+}
+function ceItemCls(cat) {
+  return { '회의': 'c-meet', '연수': 'c-train', '집회': 'c-rally', '행사': 'c-event' }[cat] || 'c-etc';
+}
+function ceBadgeCls(cat) {
+  if (cat === '회의') return 'badge navy';
+  if (cat === '집회') return 'badge rally';
+  if (cat === '행사') return 'badge event';
+  if (cat === '기타') return 'badge gray';
+  return 'badge';
+}
+function viewCouncil() {
+  var gid = state.councilTab || 'meetings';
+  if (!COUNCIL_BOARDS[state.councilBoard]) state.councilBoard = 'proposals';
+  var g = councilGroup(gid);
+  gid = g.id;
+  var h = '';
+  h += '<div class="view-head"><div><div class="view-title">지회장 수첩</div>' +
+    '<p class="view-sub">지회모임·지부복지·월간일정·서식모음을 함께 모아 둡니다</p></div></div>';
+
+  h += '<a class="card cs-guide" href="' + COUNCIL_GUIDE_URL + '" target="_blank" rel="noopener noreferrer">' +
+    '<span class="cg-ico">' + ICON.assistant + '</span>' +
+    '<span class="cg-txt"><span class="cg-t">교권도우미 <span class="badge gray">Claude 아티팩트</span></span>' +
+    '<span class="cg-s">분회·조합원의 학교 현장 문제를 근거 자료와 함께 묻고 답하는 AI 도우미 · 새 창에서 열립니다 (Claude 로그인이 필요할 수 있어요)</span></span>' +
+    '<span class="cg-go"><span class="cg-go-t">새 창</span>' + ICON.open + '</span></a>';
+
+  h += '<div class="seg asst-tabs cs-tabs" role="tablist" aria-label="지회장 수첩 보기">' +
+    COUNCIL_GROUPS.map(function (x) {
+      var on = x.id === gid;
+      return '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" class="' + (on ? 'active' : '') + '" data-act="cs-tab" data-group="' + x.id + '">' + esc(x.label) + '</button>';
+    }).join('') + '</div>';
+
+  h += '<p class="cs-desc">' + esc(g.desc) + '</p>';
+  if (g.boards) {
+    var cur = g.boards.indexOf(state.councilBoard) >= 0 ? state.councilBoard : g.boards[0];
+    state.councilBoard = cur;
+    if (g.boards.length > 1) {
+      h += '<div class="chips" style="margin-bottom:2px">' + g.boards.map(function (bk) {
+        var b = COUNCIL_BOARDS[bk];
+        var n = (db[b.col] || []).length;
+        return '<button type="button" class="chip' + (cur === bk ? ' active' : '') + '" data-act="cs-board" data-board="' + bk + '">' + esc(b.label) + ' <span class="n">' + n + '</span></button>';
+      }).join('') + '</div>';
+    }
+    h += councilBoardHtml(cur);
+  } else {
+    h += viewCouncilCalendar();
+  }
+  return h;
+}
+function councilBoardHtml(key) {
+  var b = COUNCIL_BOARDS[key];
+  if (!b) return '';
+  var rows = (db[b.col] || []).slice().sort(function (a, c) {
+    var x = txt(a.updatedAt || a.createdAt), y = txt(c.updatedAt || c.createdAt);
+    return x < y ? 1 : x > y ? -1 : 0;
+  });
+  var h = '<div class="cs-board-head"><h3>' + esc(b.label) + ' <span class="count">' + rows.length + '</span></h3>' +
+    '<button type="button" class="btn btn-sm btn-primary" data-act="cs-new" data-board="' + key + '">' + ICON.plus + ' ' + esc(b.addLabel) + '</button></div>';
+  if (!rows.length) return h + '<div class="card">' + emptyBox(b.empty, ICON.council) + '</div>';
+  h += '<div class="cs-list">' + rows.map(function (it) {
+    var tag = b.tagKey ? txt(it[b.tagKey]).trim() : '';
+    var url = b.linkKey ? normalizeUrl(it[b.linkKey]) : '';
+    var okUrl = !!url && /^https?:\/\//i.test(url);
+    var titleHtml = okUrl
+      ? '<a class="cs-card-title cs-card-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a>'
+      : '<div class="cs-card-title">' + esc(it.title) + '</div>';
+    return '<article class="card cs-card">' +
+      '<div class="cs-card-top">' + titleHtml +
+      (tag ? '<span class="badge gray">' + esc(tag) + '</span>' : '') + '</div>' +
+      (it.body ? '<p class="cs-card-body">' + esc(it.body) + '</p>' : '') +
+      (okUrl ? '<div class="cs-card-url">' + ICON.open + esc(hostOf(url)) + '</div>' : '') +
+      '<div class="cs-card-foot">' +
+      '<span class="cs-card-meta">' + fmtWhen(it.updatedAt || it.createdAt) + '</span>' +
+      '<span class="row-actions">' +
+      (okUrl ? '<a class="btn btn-sm btn-soft" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + ICON.open + ' ' + esc(b.linkLabel || '열기') + '</a>' : '') +
+      '<button type="button" class="icon-btn" data-act="cs-edit" data-board="' + key + '" data-id="' + esc(it.id) + '" aria-label="수정">' + ICON.edit + '</button>' +
+      '<button type="button" class="icon-btn danger" data-act="cs-del" data-board="' + key + '" data-id="' + esc(it.id) + '" aria-label="삭제">' + ICON.trash + '</button>' +
+      '</span></div></article>';
+  }).join('') + '</div>';
+  return h;
+}
+function openCouncilEditor(boardKey, id) {
+  var b = COUNCIL_BOARDS[boardKey];
+  if (!b) return;
+  var existing = id ? findIn(b.col, id) : null;
+  var d = existing || {};
+  var body = '<form id="csForm" autocomplete="off">';
+  b.fields.forEach(function (f, i) {
+    var fid = 'csF' + i;
+    var val = txt(d[f.k]);
+    body += '<div class="field"><label for="' + fid + '">' + esc(f.label) + (f.required ? '<span class="req">*</span>' : '') + '</label>';
+    if (f.type === 'textarea') {
+      body += '<textarea id="' + fid + '" class="textarea" rows="4" maxlength="' + (f.max || 2000) + '" placeholder="' + esc(f.ph || '') + '">' + esc(val) + '</textarea>';
+    } else {
+      body += '<input id="' + fid + '" class="input" maxlength="' + (f.max || 120) + '" value="' + esc(val) + '" placeholder="' + esc(f.ph || '') + '"' +
+        (f.type === 'url' ? ' inputmode="url" autocapitalize="off" spellcheck="false"' : '') + '>';
+    }
+    body += '</div>';
+  });
+  body += '<p class="err-txt" id="csErr"></p>' +
+    '<div class="row" style="justify-content:flex-end;gap:6px">' +
+    '<button type="button" class="btn" data-act="modal-close">취소</button>' +
+    '<button type="submit" class="btn btn-primary">' + (existing ? '저장' : '추가') + '</button></div></form>';
+  openModal({
+    title: b.label + (existing ? ' 수정' : ' 추가'),
+    body: body,
+    onMount: function (m) {
+      on(qs('#csForm', m), 'submit', function (ev) {
+        ev.preventDefault();
+        var vals = {}, err = '';
+        b.fields.forEach(function (f, i) {
+          var el = qs('#csF' + i, m);
+          var v = txt(el ? el.value : '').trim();
+          if (f.type === 'url' && v) v = normalizeUrl(v);
+          if (f.required && !v) err = err || (f.label + ' 항목을 입력해 주세요.');
+          if (f.type === 'url' && v && !/^https?:\/\//i.test(v)) err = err || '파일 링크는 https://로 시작하는 주소를 넣어 주세요.';
+          vals[f.k] = v;
+        });
+        if (err) { qs('#csErr', m).textContent = err; return; }
+        var now = nowISO();
+        if (existing) {
+          Object.keys(vals).forEach(function (k) { existing[k] = vals[k]; });
+          existing.updatedAt = now;
+        } else {
+          var rec = { id: uid('cs'), createdAt: now, updatedAt: now };
+          Object.keys(vals).forEach(function (k) { rec[k] = vals[k]; });
+          db[b.col].push(rec);
+        }
+        saveDb();
+        closeModal();
+        render();
+        toast(existing ? b.label + '을(를) 수정했습니다.' : b.label + '을(를) 추가했습니다.', 'ok');
+      });
+    }
+  });
+}
+function deleteCouncilItem(boardKey, id) {
+  var b = COUNCIL_BOARDS[boardKey];
+  if (!b) return;
+  var it = findIn(b.col, id);
+  if (!it) return;
+  confirmAction('이 항목을 지울까요?<br><b>' + esc(it.title) + '</b>', function () {
+    trashItem(b.col, id); saveDb(); render(); toast('지웠습니다.');
+  }, { danger: true, yes: '지우기' });
+}
+function councilEventsOf(date) {
+  return db.councilEvents.filter(function (e) { return e.date === date; })
+    .sort(function (a, b) { return txt(a.createdAt) < txt(b.createdAt) ? -1 : txt(a.createdAt) > txt(b.createdAt) ? 1 : 0; });
+}
+function councilSetMonth(ym) {
+  state.councilYm = /^\d{4}-\d{2}$/.test(ym) ? ym : todayYmd().slice(0, 7);
+  if (txt(state.councilDate).slice(0, 7) !== state.councilYm) {
+    state.councilDate = state.councilYm === todayYmd().slice(0, 7) ? todayYmd() : monthStart(state.councilYm);
+  }
+}
+function viewCouncilCalendar() {
+  var ym = state.councilYm || todayYmd().slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(ym)) ym = todayYmd().slice(0, 7);
+  var first = parseYmd(monthStart(ym));
+  var y = first.getFullYear(), mo = first.getMonth();
+  var startDow = new Date(y, mo, 1).getDay();
+  var total = daysInMonth(ym);
+  var today = todayYmd();
+  var sel = state.councilDate || today;
+  var h = '<div class="month-head">' +
+    '<button type="button" class="icon-btn" data-act="ce-prev" aria-label="이전 달">' + ICON.chevL + '</button>' +
+    '<div class="month-title">' + y + '. ' + (mo + 1) + '</div>' +
+    '<button type="button" class="icon-btn" data-act="ce-next" aria-label="다음 달">' + ICON.chevR + '</button>' +
+    '<button type="button" class="btn btn-sm" data-act="ce-this" style="margin-left:auto">이번 달</button></div>';
+  h += '<div class="mgrid">';
+  for (var w = 0; w < 7; w++) h += '<div class="dow' + (w === 0 ? ' sun' : w === 6 ? ' sat' : '') + '">' + DOW[w] + '</div>';
+  var cellCount = Math.ceil((startDow + total) / 7) * 7;
+  for (var i = 0; i < cellCount; i++) {
+    var dnum = i - startDow + 1;
+    var dateObj = new Date(y, mo, dnum);
+    var ds = ymd(dateObj);
+    var out = dnum < 1 || dnum > total;
+    var evs = out ? [] : councilEventsOf(ds);
+    var dw = dateObj.getDay();
+    h += '<div class="mcell' + (out ? ' out' : '') + (dw === 0 ? ' sun' : dw === 6 ? ' sat' : '') + (ds === today ? ' today' : '') + (ds === sel ? ' sel' : '') + '"' +
+      ' data-act="ce-cell" data-date="' + ds + '" role="button" tabindex="0" aria-label="' + esc(fmtKo(ds)) + ' 일정">' +
+      '<div class="dnum"><span class="n">' + dateObj.getDate() + '</span>' +
+      (ds === today ? '<span class="wk">오늘</span>' : (evs.length ? '<span class="wk">' + evs.length + '</span>' : '')) + '</div>';
+    evs.slice(0, 2).forEach(function (e) {
+      h += '<div class="mitem ' + ceItemCls(e.category) + '" title="' + esc(e.title) + '">' + esc(e.title) + '</div>';
+    });
+    if (evs.length > 2) h += '<div class="mitem c-etc">+' + (evs.length - 2) + '건</div>';
+    h += '</div>';
+  }
+  h += '</div>';
+
+  var dayEvs = councilEventsOf(sel);
+  h += '<div class="card cs-day" style="margin-top:12px">' +
+    '<div class="cs-day-head"><h3>' + esc(fmtKo(sel)) + ' 일정</h3>' +
+    '<button type="button" class="btn btn-sm btn-primary" data-act="ce-new" data-date="' + esc(sel) + '">' + ICON.plus + ' 일정 추가</button></div>';
+  if (!dayEvs.length) {
+    h += '<p class="cs-empty">이 날짜에는 등록된 일정이 없습니다.</p>';
+  } else {
+    dayEvs.forEach(function (e) {
+      h += '<div class="cs-ev"><div class="cs-ev-top"><span class="' + ceBadgeCls(e.category) + '">' + esc(e.category || '기타') + '</span>' +
+        '<b class="cs-ev-title">' + esc(e.title) + '</b>' +
+        '<span class="row-actions">' +
+        '<button type="button" class="icon-btn" data-act="ce-edit" data-id="' + esc(e.id) + '" aria-label="수정">' + ICON.edit + '</button>' +
+        '<button type="button" class="icon-btn danger" data-act="ce-del" data-id="' + esc(e.id) + '" aria-label="삭제">' + ICON.trash + '</button>' +
+        '</span></div>' + (e.memo ? '<p class="cs-ev-memo">' + esc(e.memo) + '</p>' : '') + '</div>';
+    });
+  }
+  h += '</div>';
+
+  var upcoming = db.councilEvents.filter(function (e) { return e.date >= today; })
+    .sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      return txt(a.createdAt) < txt(b.createdAt) ? -1 : 1;
+    }).slice(0, 20);
+  h += '<div class="cs-upcoming"><h3>다가오는 일정 <span class="count">' + upcoming.length + '</span></h3>';
+  if (!upcoming.length) {
+    h += '<p class="cs-empty">다가오는 일정이 없습니다.</p>';
+  } else {
+    h += '<div class="card" style="padding:4px 12px">';
+    upcoming.forEach(function (e) {
+      var dd = parseYmd(e.date);
+      h += '<button type="button" class="cs-up-item" data-act="ce-jump" data-date="' + esc(e.date) + '">' +
+        '<span class="cs-up-date">' + (dd.getMonth() + 1) + '/' + dd.getDate() + ' (' + DOW[dd.getDay()] + ')</span>' +
+        '<span class="cs-up-body"><span class="cs-up-title">' + esc(e.title) + '</span> ' +
+        '<span class="' + ceBadgeCls(e.category) + '">' + esc(e.category || '기타') + '</span>' +
+        (e.memo ? '<span class="cs-up-memo" style="display:block">' + esc(e.memo) + '</span>' : '') + '</span></button>';
+    });
+    h += '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+function openCouncilEventEditor(id, date) {
+  var existing = id ? findIn('councilEvents', id) : null;
+  var d = existing || { date: date || state.councilDate || todayYmd(), title: '', category: '회의', memo: '' };
+  var cat = COUNCIL_EVENT_CATS.indexOf(d.category) >= 0 ? d.category : '기타';
+  var opts = COUNCIL_EVENT_CATS.map(function (c) {
+    return '<option value="' + esc(c) + '"' + (c === cat ? ' selected' : '') + '>' + esc(c) + '</option>';
+  }).join('');
+  openModal({
+    title: existing ? '일정 수정' : '일정 추가',
+    body: '<form id="ceForm" autocomplete="off">' +
+      '<div class="inline-fields">' +
+      '<div class="field"><label for="ceDate">날짜<span class="req">*</span></label>' +
+      '<input id="ceDate" class="input" type="date" value="' + esc(d.date) + '"></div>' +
+      '<div class="field"><label for="ceCat">구분</label>' +
+      '<select id="ceCat" class="select">' + opts + '</select></div></div>' +
+      '<div class="field"><label for="ceTitle">일정 제목<span class="req">*</span></label>' +
+      '<input id="ceTitle" class="input" maxlength="80" value="' + esc(d.title) + '" placeholder="예: 지회 정기모임"></div>' +
+      '<div class="field"><label for="ceMemo">메모 (선택)</label>' +
+      '<textarea id="ceMemo" class="textarea" rows="3" placeholder="장소, 준비물, 참고사항 등">' + esc(d.memo) + '</textarea></div>' +
+      '<p class="err-txt" id="ceErr"></p>' +
+      '<div class="row" style="justify-content:flex-end;gap:6px">' +
+      '<button type="button" class="btn" data-act="modal-close">취소</button>' +
+      '<button type="submit" class="btn btn-primary">' + (existing ? '저장' : '등록') + '</button></div></form>',
+    onMount: function (m) {
+      on(qs('#ceForm', m), 'submit', function (ev) {
+        ev.preventDefault();
+        var dt = txt(qs('#ceDate', m).value).trim();
+        var title = txt(qs('#ceTitle', m).value).trim();
+        var c2 = txt(qs('#ceCat', m).value);
+        var memo = txt(qs('#ceMemo', m).value).trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dt)) { qs('#ceErr', m).textContent = '날짜를 선택해 주세요.'; return; }
+        if (!title) { qs('#ceErr', m).textContent = '일정 제목을 입력해 주세요.'; return; }
+        if (COUNCIL_EVENT_CATS.indexOf(c2) < 0) c2 = '기타';
+        var now = nowISO();
+        if (existing) {
+          existing.date = dt; existing.title = title; existing.category = c2; existing.memo = memo; existing.updatedAt = now;
+        } else {
+          db.councilEvents.push({ id: uid('ce'), date: dt, title: title, category: c2, memo: memo, createdAt: now, updatedAt: now });
+        }
+        councilSetMonth(dt.slice(0, 7));
+        state.councilDate = dt;
+        saveDb();
+        closeModal();
+        render();
+        toast(existing ? '일정을 수정했습니다.' : '일정을 추가했습니다.', 'ok');
+      });
+    }
+  });
+}
+
 /* ────────────────────────── 동작 처리 ────────────────────────── */
 function handleAction(act, el, ev) {
   var id = el.getAttribute('data-id') || '';
@@ -5319,6 +5785,41 @@ function handleAction(act, el, ev) {
       break;
     }
     case 'counsel-filter': state.counselType = el.getAttribute('data-type'); render(); break;
+    case 'cs-tab': {
+      var csg = councilGroup(el.getAttribute('data-group') || 'meetings');
+      state.councilTab = csg.id;
+      if (csg.boards && csg.boards.indexOf(state.councilBoard) < 0) state.councilBoard = csg.boards[0];
+      render();
+      break;
+    }
+    case 'cs-board': {
+      var csb = el.getAttribute('data-board') || '';
+      if (COUNCIL_BOARDS[csb]) state.councilBoard = csb;
+      render();
+      break;
+    }
+    case 'cs-new': openCouncilEditor(el.getAttribute('data-board') || state.councilBoard, ''); break;
+    case 'cs-edit': openCouncilEditor(el.getAttribute('data-board') || '', id); break;
+    case 'cs-del': deleteCouncilItem(el.getAttribute('data-board') || '', id); break;
+    case 'ce-prev': councilSetMonth(addMonths(state.councilYm || todayYmd().slice(0, 7), -1)); render(); break;
+    case 'ce-next': councilSetMonth(addMonths(state.councilYm || todayYmd().slice(0, 7), 1)); render(); break;
+    case 'ce-this': councilSetMonth(todayYmd().slice(0, 7)); state.councilDate = todayYmd(); render(); break;
+    case 'ce-cell':
+      if (date) { councilSetMonth(date.slice(0, 7)); state.councilDate = date; render(); }
+      break;
+    case 'ce-jump':
+      if (date) { councilSetMonth(date.slice(0, 7)); state.councilDate = date; render(); }
+      break;
+    case 'ce-new': openCouncilEventEditor('', date || state.councilDate); break;
+    case 'ce-edit': openCouncilEventEditor(id, ''); break;
+    case 'ce-del': {
+      var cev = findIn('councilEvents', id);
+      if (!cev) break;
+      confirmAction('이 일정을 지울까요?<br><b>' + esc(cev.title) + '</b><br><span class="tiny">' + esc(fmtKo(cev.date)) + ' · ' + esc(cev.category || '기타') + '</span>', function () {
+        trashItem('councilEvents', id); saveDb(); render(); toast('지웠습니다.');
+      }, { danger: true, yes: '지우기' });
+      break;
+    }
     case 'alog-tab': {
       var asstMode = el.getAttribute('data-mode');
       state.asstTab = (asstMode === 'orders' || asstMode === 'automations') ? asstMode : 'logs';
